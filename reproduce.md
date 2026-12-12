@@ -476,3 +476,5 @@ python3 -BS checks/chain_last.py --triangle
 运行 `python3 -BS checks/test_coarse_recovery.py` 检验[第 10 节](light.md)用原供需和较小最大流恢复的路径。近似势由慢算法生成，此项不测试求势时间。
 
 运行 `python3 -BS checks/test_direct_recovery.py` 复核[原图势归约](direct.md)，含并列平行路和大小检查。
+
+运行 `python3 -BS checks/test_price_repair.py` 和 `python3 -BS checks/test_recursive_price.py` 核查[价格修复](price_repair.md)及[批量移势](price_batch.md)。前者在子图上调用独立增广法，后者只用自身解子图。另可运行 `python3 -BS checks/price_stress.py` 对照[压力记录](evidence/price_stress.txt)，它未纳入默认回归。

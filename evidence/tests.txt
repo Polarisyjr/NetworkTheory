@@ -299,6 +299,19 @@ checks/test_prefix_work.py
 depth, steps, changes, reports 2 229 458 885 install, redraw, spill, net, fresh [(36, 3, 16, 882, 201), (68, 4, 28, 796, 73)]
 depth, steps, changes, reports 3 256 401 3118 install, redraw, spill, net, fresh [(36, 0, 24, 2074, 231), (65, 0, 29, 977, 6), (100, 0, 35, 668, 1)]
 
+checks/test_price_repair.py
+minimum defect [('calls', 138), ('checked', 2400), ('cores', 172), ('positive', 2290)]
+price jumps [('batch_jumps', 705), ('checked', 1320), ('faster', 141), ('hard_jumps', 655), ('hard_slower', 0), ('jumps', 867), ('max', 5), ('multiple', 211), ('pooled_jumps', 634), ('pooled_slower', 0), ('scales_jumps', 637), ('scales_slower', 0), ('series_jumps', 634), ('series_slower', 0), ('slower', 0), ('sweep_jumps', 662), ('sweep_slower', 0), ('tree_jumps', 696), ('tree_slower', 0)]
+common q, jumps, gap, batch, tree [(5, 2, 3, 1, 1), (38, 8, 36, 1, 1), (138, 16, 136, 1, 1), (530, 32, 528, 1, 1), (2082, 64, 2080, 1, 1)]
+heavy q, jumps, gap, batch, tree [(5, 2, 3, 1, 1), (38, 8, 36, 7, 1), (138, 16, 136, 15, 1), (530, 32, 528, 31, 1), (2082, 64, 2080, 63, 1)]
+random common q, jumps, batch, tree [(5, 2, 1, 1), (38, 8, 1, 1), (138, 16, 1, 1), (530, 32, 1, 1), (2082, 64, 1, 1)]
+merged q, tree, sweep, hard [(10, 2, 1, 1), (26, 4, 1, 1), (82, 8, 1, 1), (290, 16, 1, 1), (1090, 32, 1, 1)]
+offset q, tree, sweep, hard [(10, 2, 1, 1), (26, 4, 1, 1), (82, 8, 1, 1), (290, 16, 1, 1), (1090, 32, 1, 1)]
+shortcut q, sweep, hard, clock, scales, pooled, series [(20, 2, 2, 1, 1, 1, 1), (54, 4, 4, 1, 1, 1, 1), (170, 8, 6, 1, 1, 1, 1), (594, 16, 10, 1, 1, 1, 1), (2210, 32, 11, 1, 1, 1, 1)]
+half q, sweep, hard, clock, scales, pooled, series [(20, 2, 2, 2, 1, 1, 1), (54, 3, 3, 2, 1, 1, 1), (170, 7, 7, 4, 1, 1, 1), (594, 15, 13, 8, 1, 1, 1), (2210, 31, 27, 16, 1, 1, 1)]
+split q, sweep, hard, clock, scales, pooled, series [(35, 2, 2, 2, 2, 1, 1), (117, 4, 4, 4, 4, 1, 1), (425, 8, 8, 8, 8, 1, 1), (1617, 16, 16, 16, 16, 1, 1)]
+lanes q, sweep, hard, clock, scales, pooled, series [(48, 2, 2, 2, 2, 2, 1), (174, 4, 4, 4, 4, 4, 1), (666, 8, 8, 8, 8, 8, 1), (2610, 16, 16, 16, 16, 16, 1)]
+
 checks/test_project.py
 parallel alternatives, layers active/all: [9, 2]
 parallel alternatives, smooth active/all: [9, 2]
@@ -355,6 +368,12 @@ controlled entry [('weight', 1), ('failure', 1), ('alerts', (0, 1)), ('weight', 
 verified rows and splits 20 40
 prefix 1024 stage -88 [('move0', 431), ('move1', 171), ('move2', 422), ('double', 12), ('all_cuts', 3619), ('reported', 12647), ('weight', 6), ('redraw0', 0), ('redraw1', 0), ('overflow', 95), ('nonzero', 961), ('boundary', 9349), ('probes', 64858)]
 verified rows and splits 208 848
+
+checks/test_recursive_price.py
+recursive random [('attempts', 360), ('checked', 360), ('jumps', 301), ('max', 3)]
+recursive ties [('attempts', 3), ('child', 1), ('jumps', 2), ('max', 1), ('oversize', 1)]
+recursive lanes [(2, 48, 1), (4, 174, 1), (8, 666, 1), (16, 2610, 1)]
+recursive budget guards [('attempts', 2), ('jumps', 4), ('max', 4), ('timeout', 1)]
 
 checks/test_redistribute.py
 arbitrary stale residuals, passed, unresolved, isolated risk 39 2961 0
