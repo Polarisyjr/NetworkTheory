@@ -17,9 +17,9 @@ def drain(p,selected):
     return .5*(p/(2+hypot(2,p)))
 
 
-def trial(h,prefix):
-    u = DELTA/(16*(h+1)**2)
-    count = 1024*(h+1)**3/(DELTA**2)
+def trial(h,prefix,delta=DELTA):
+    u = delta/(16*(h+1)**2)
+    count = 1024*(h+1)**3/(delta**2)
 
     def shoot(tail):
         p = flow = tail
@@ -34,7 +34,7 @@ def trial(h,prefix):
         # Difference of derivatives without subtraction of close values.
         if t>=1/4:
             return float('inf'),p,t,moved
-        residual = t/(.25*(.25-t))+t/(.75*(.75+t))+u*p-DELTA*8/3
+        residual = t/(.25*(.25-t))+t/(.75*(.75+t))+u*p-delta*8/3
         return residual,p,t,moved
 
     lo,hi = 0.,64.*(h+1)**2
@@ -47,14 +47,14 @@ def trial(h,prefix):
         else:
             lo = mid
     residual,p,t,moved = shoot(lo)
-    assert abs(residual)<1e-12 and p<43*(h+1)**2 and 0<t<DELTA/2
+    assert abs(residual)<1e-12 and p<43*(h+1)**2 and 0<t<delta/2
     return moved,lo
 
 
-def run(h):
+def run(h,delta=DELTA):
     prefix = calls = largest = 0
     while True:
-        new,tail = trial(h,prefix)
+        new,tail = trial(h,prefix,delta)
         calls += 1
         if new==prefix:
             assert prefix==h and tail>1

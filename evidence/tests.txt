@@ -47,8 +47,24 @@ length, trials, maximum new drains 256 9 34
 length, trials, maximum new drains 512 16 36
 length, trials, maximum new drains 1024 29 38
 
+checks/test_barrier_lift.py
+signed double covers 400
+length, inverse row-sum test 8 1.995
+length, inverse row-sum test 32 7.457
+length, inverse row-sum test 128 29.279
+length, inverse row-sum test 512 116.562
+length, inverse row-sum test 2048 465.69
+
 checks/test_barrier_reduce.py
 Schur comparisons, contractions, uncorrected residuals above 1e-5 200 2600 200
+
+checks/test_barrier_screen.py
+path length, nonempty screen rounds 32 4
+path length, nonempty screen rounds 128 6
+path length, nonempty screen rounds 512 8
+path length, nonempty screen rounds 1024 9
+same-step sequential trials and max new 29 38
+mixed systems, marked rows 20 110
 
 checks/test_batches.py
 forced waves, merges, joint steps, incidence 64 63 178 1074
