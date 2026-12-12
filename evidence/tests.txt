@@ -349,6 +349,22 @@ row limit 96 [('cuts', 41205), ('deletes', 990), ('flush', 36), ('ghost', 25372)
 checks/test_pins.py
 M132 [('deep', 433), ('deleted', 681), ('empty', 5424), ('moved', 1833), ('pins', 940), ('redraw_over_pin', 473), ('steps', 1000), ('terminal', 420)]
 
+checks/test_pivot.py
+direct, batched nodes, imbalance cases, partial, over budget 4200 1077 531 130 34
+Hall integration, positive gains 1200 95
+seven chains, root phases, splits, local work 3 3 3 1284
+seven chains, root phases, splits, local work 5 5 3 3580
+seven chains, root phases, splits, local work 8 8 3 9184
+two hubs, fallback, flat correction, recursive correction 8 16 8 0
+overlap, unweighted phases, weighted fallback work 8 8 920
+fan, rejections, tail, layers, early corrections 8 4 6 2 2
+two hubs, fallback, flat correction, recursive correction 16 32 16 0
+overlap, unweighted phases, weighted fallback work 16 16 3376
+fan, rejections, tail, layers, early corrections 16 4 14 2 2
+two hubs, fallback, flat correction, recursive correction 32 64 32 0
+overlap, unweighted phases, weighted fallback work 32 32 12896
+fan, rejections, tail, layers, early corrections 32 4 30 2 2
+
 checks/test_prefix_work.py
 depth, steps, changes, reports 2 229 458 885 install, redraw, spill, net, fresh [(36, 3, 16, 882, 201), (68, 4, 28, 796, 73)]
 depth, steps, changes, reports 3 256 401 3118 install, redraw, spill, net, fresh [(36, 0, 24, 2074, 231), (65, 0, 29, 977, 6), (100, 0, 35, 668, 1)]

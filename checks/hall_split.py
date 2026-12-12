@@ -155,13 +155,17 @@ def unrestricted(a,b,g,x):
 
 
 def assign(a,b,g,*,probe=2,adaptive=True,refund=True,anchor=True,
-           broad=True,order=None,stats=None,trace=None):
+           broad=True,order=None,stats=None,trace=None,junction=None,prior=False):
     """Maximize assignment subject to upper bounds on both sides and edges."""
     if stats is None:
         stats = {}
     assert probe is None or probe>=0
     stats.update(scan=0,phases=0,active=0,joins=0,depth=0,volume=0,peak=0,
                  repairs=0,max_gap=0,paid=0,skips=0,moved=0,broad_gain=0,gain=0,unfilled=0,leaves=[])
+    stats['prior_hits'] = 0
+    if junction is not None:
+        from pivot import residual,route,project
+        stats.update(pivot={},pivot_gain=0)
     if order is None:
         order = list(range(len(b)))
     assert sorted(order)==list(range(len(b)))
@@ -182,9 +186,9 @@ def assign(a,b,g,*,probe=2,adaptive=True,refund=True,anchor=True,
         if not total or not sum(b):
             return finish(0,prefix)
         def improve(x,stop):
-            n,h,y = network(a,b,g,x)
+            n,net,y = network(a,b,g,x)
             log = []
-            F,cut = advance(n,h,y,sum(x),log,stop,stats)
+            F,cut = advance(n,net,y,sum(x),log,stop,stats)
             return F,y[:len(g)],cut,log
 
         F,x,cut,first = improve(prefix,None if len(b)<=1 else probe)
@@ -203,7 +207,28 @@ def assign(a,b,g,*,probe=2,adaptive=True,refund=True,anchor=True,
         def place(child):
             a1,b1,g1,index = child
             cols = order[k:] if child is right else order[:k]
-            y,z = rec(a1,b1,g1,list(range(len(b1))),depth+1,[labels[i] for i in cols])
+            names = [labels[i] for i in cols]
+            candidate = None
+            if prior and child is right:
+                # Try the input-order greedy allocation, then one broad phase.
+                # Saturation of either side is an optimality certificate.
+                u,v = a1[:],b1[:]
+                trial = []
+                for i,j,c in g1:
+                    w = min(c,u[i],v[j])
+                    trial.append(w)
+                    u[i] -= w
+                    v[j] -= w
+                _,trial = unrestricted(a1,b1,g1,trial)
+                if sum(trial)==min(sum(a1),sum(b1)):
+                    candidate = trial
+            if candidate is None:
+                y,z = rec(a1,b1,g1,list(range(len(b1))),depth+1,names)
+            else:
+                y,z = sum(candidate),candidate
+                stats['prior_hits'] += 1
+                stats['unfilled'] += sum(b1)-y
+                stats['leaves'].append((names,sum(b1)-y))
             if child is right and refund and anchor:
                 stats["moved"] += protect(a1,b1,g1,z)
             for i,w in zip(index,z):
@@ -237,7 +262,16 @@ def assign(a,b,g,*,probe=2,adaptive=True,refund=True,anchor=True,
             F += delta
             stats['broad_gain'] += delta
         gap = upper-F
-        if gap:
+        if gap and junction is not None:
+            n,net,y = network(a,b,g,x)
+            arcs,refs = residual(n,net,y)
+            delta,f = route(n,arcs,stats=stats['pivot'],**junction)
+            project(net,refs,y,f)
+            x = y[:len(g)]
+            assert sum(x)==F+delta<=upper
+            stats['pivot_gain'] += delta
+            result,log = F+delta,[]
+        elif gap:
             result,x,cut,log = improve(x,None)
             assert cut is not None and result<=upper
         else:
@@ -261,6 +295,8 @@ def assign(a,b,g,*,probe=2,adaptive=True,refund=True,anchor=True,
     F,x = rec(a,b,g,order,0,list(range(len(b))))
     stats['leaves'].reverse()
     assert stats['repairs']+stats['broad_gain']<=stats['gain']==stats['unfilled']-(sum(b)-F)
+    if junction is not None:
+        assert stats['pivot_gain']+stats['broad_gain']<=stats['gain']
     return F,x
 
 
