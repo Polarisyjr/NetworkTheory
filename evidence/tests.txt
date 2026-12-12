@@ -416,6 +416,10 @@ full-cut checks, support flips, rereads 768 257 2910
 prescribed starts, steps, flips 30 1939 32
 zero-start geometric phases 3 28
 
+checks/test_random_curve.py
+exact cut checks, events, recross 28 3656 4
+unit cube vertices, arcs, value, events 8 11 1 336
+
 checks/test_rank.py
 M142 [('forest', 1720), ('rejected', 14660), ('subsets', 16380)]
 length six [('cyclic', 1), ('forest', 62), ('subsets', 63)]

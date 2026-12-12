@@ -506,3 +506,7 @@ python3 -BS checks/chain_last.py --triangle
 运行 `python3 -BS checks/test_hall_split.py` 检查[按列合并](hall_split.md)。1,200 个矩形分配问题穷举列集，2,000 张有向图穷举源汇割并逐叶核对计费，其中 40 张把容量左移 100 位。另对照[三条链共享出口和起点交换](hall_limits.md)。输出的扫描量只计最短路例程，数组给出配对图的根修复轮数。最后一行检查成对右点图族的 603 个点序，含三组达到下界的顺序。
 
 运行 `python3 -BS checks/test_pivot.py` 检查[绕行分割](pivot.md)及[四组实例](pivot_examples.md)。4,200 张有向图对照枚举割，其中前 1,200 张另用按列分配联合求解。统计包含多点分割、部分修复和超预算转到直接求解的情形。实例输出区分根扫描次数、局部阶段数和按子图大小加权的工作量。
+
+运行 `python3 -BS checks/test_random_curve.py` 检查[随机分段二次路径](random_curve.md)。28 张有理数精确求解的小图与一个单位立方体逐段核对驻点、守恒，最终与枚举割比较。`recross` 为总切换次数扣除各坐标阈值序号的净变化绝对值，离开再返回一次计二。
+
+可选运行 `OPENBLAS_NUM_THREADS=1 python3 -Bu checks/curve_grid.py`，需要 NumPy。[记录](evidence/curve_grid.txt)含单点源汇和整面源汇两种三维网格。最后一列是参数值，浮点求解在整数流割证书通过时提前退出，事件计数不作严格回归要求。
