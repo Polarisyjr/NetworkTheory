@@ -14,6 +14,7 @@ def slow(d,c):
         dist[s] = 0
         prev = {}
         for _ in range(n):
+            changed = False
             for e,(u,v,w) in enumerate(c):
                 for i,j,z in ((u,v,1),(v,u,-1)):
                     if dist[i] is not None and (z==1 or f[e]):
@@ -21,6 +22,9 @@ def slow(d,c):
                         if dist[j] is None or dist[j]>new:
                             dist[j] = new
                             prev[j] = i,e,z
+                            changed = True
+            if not changed:
+                break
         t = min((i for i in range(n) if r[i]<0),key=dist.__getitem__)
         amount = min(r[s],-r[t])
         v = t

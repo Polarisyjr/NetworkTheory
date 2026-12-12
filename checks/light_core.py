@@ -5,7 +5,7 @@ names 0..n-1. Each edge has its own position, including parallel edges.
 from collections import deque
 
 
-def reduce_core(d,edges):
+def reduce_core(d,edges,*,kernel=None):
     n = len(d)
     assert n>0 and sum(d)==0
     adj = [set() for _ in range(n)]
@@ -106,7 +106,14 @@ def reduce_core(d,edges):
     for p,_,il,ih,anchor,way,cap in paths:
         arcs.append((p[0],p[-1]) if way>0 else (p[-1],p[0]))
         bounds.append(total+1 if cap is None else cap)
-    x,cut = solve(demand,arcs,bounds,[p[-1] for p in paths])
+    if kernel is None:
+        x,cut = solve(demand,arcs,bounds,[p[-1] for p in paths])
+    else:
+        # For original supply on the two-choice graph any feasible
+        # integral solution is sufficient, even with cyclic support.
+        x,cut = kernel(demand,arcs,bounds,[p[-1] for p in paths]),None
+        if x is None:
+            return None,None,len(paths)
     if cut is not None:
         result = set(cut)
         for p,_,il,ih,_,_,_ in paths:

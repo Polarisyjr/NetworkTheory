@@ -472,3 +472,7 @@ python3 -BS checks/chain_last.py --triangle
 ~~~
 
 研究分支另用 [高权图实验](checks/test_light_core.py) 检查有向转运、闭集、提前恢复、稠密例和第 9 节的反向归约。单独复现可运行 `python3 -BS checks/test_light_core.py`。详见[静态判别](light.md)。
+
+运行 `python3 -BS checks/test_coarse_recovery.py` 检验[第 10 节](light.md)用原供需和较小最大流恢复的路径。近似势由慢算法生成，此项不测试求势时间。
+
+运行 `python3 -BS checks/test_direct_recovery.py` 复核[原图势归约](direct.md)，含并列平行路和大小检查。

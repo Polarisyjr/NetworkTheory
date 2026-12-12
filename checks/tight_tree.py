@@ -89,6 +89,10 @@ def decode(n,a,s,t,b,c,tight):
     f = tree_flow(b,c,tight)
     if f is None:
         return None
+    return verify_transport(n,a,s,t,f)
+
+
+def verify_transport(n,a,s,t,f):
     x = f[:2*len(a):2]
     F = f[2*len(a)]
     if div(n,a,x)!=[F*((i==s)-(i==t)) for i in range(n)]:

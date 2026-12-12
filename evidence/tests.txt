@@ -78,6 +78,9 @@ checks/test_closure.py
 dynamic closure tests, strict reductions with retained rows 5000 268
 sum of selected peaks, all peaks, builds, exits without seeds, joint moves [41, 54, 18, 28, 3]
 
+checks/test_coarse_recovery.py
+coarse recovery [('checked', 420), ('child_arcs', 18), ('children', 3), ('forced', 3), ('guard', 3)]
+
 checks/test_cohorts.py
 one dense block [('born', 1725), ('cross', 35), ('cuts', 65534), ('flush', 12), ('ghost_time', 5761), ('internal', 16), ('retire', 2)] [('boundary', 35), ('deletes', 413), ('down', 2048), ('negative', 87), ('ports', 413), ('push', 11660), ('starts', 3072), ('trims', 1), ('up', 17920), ('variation', 27728), ('volume', 1024)]
 
@@ -144,6 +147,9 @@ r, reduced first-stage steps and final middle flow 32 (250211, 0.00079663)
 
 checks/test_diffusion.py
 49 exact projection trials, sweeps, averages, trim volume 53 1267 8
+
+checks/test_direct_recovery.py
+direct [('checked', 450), ('child', 1), ('positive', 128)]
 
 checks/test_epoch_reset.py
 reads, steps, ticks, cumulative edits 4 3 6 [2, 4, 6]
