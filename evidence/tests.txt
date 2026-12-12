@@ -226,6 +226,20 @@ checks/test_groups.py
 seeds, initial square cost, total after merging and splitting 256 512 3560
 100 input potentials, moves and joint moves 19200 83
 
+checks/test_hall_split.py
+rectangles, displaced units, full BFS prefixes 1200 1538 826
+directed cuts, joins, gain, broad gain, repair phases 2000 2657 48170722808672717256874721806592 1501 221
+three lanes, peak before, after, scans before, after 4 3 0 10153 6144
+hidden choices, broad, root repairs 4 False [3, 1]
+hidden choices, broad, root repairs 4 True [0, 0]
+three lanes, peak before, after, scans before, after 8 7 0 56525 24324
+hidden choices, broad, root repairs 8 False [8, 0]
+hidden choices, broad, root repairs 8 True [0, 0]
+three lanes, peak before, after, scans before, after 12 11 0 163377 75742
+hidden choices, broad, root repairs 12 False [12, 0]
+hidden choices, broad, root repairs 12 True [0, 0]
+twin pairs, orders checked [3, 8, 32] 603
+
 checks/test_heights.py
 outside port trim, crossing count, ticks, forced full height 8 1 590 2080
 smooth, small histories, stable checks, audited ticks 2079 144 186 82802
