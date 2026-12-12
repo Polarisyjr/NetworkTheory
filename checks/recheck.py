@@ -36,7 +36,7 @@ def cases(full=False):
         yield [name],log[:end]
         log = log[end:]
     if full:
-        for item,opts in [('single',[])]:
+        for item,opts in [('single',[]),('triangle',['--triangle'])]:
             yield ['checks/chain_last.py',*opts],(ROOT/'evidence'/('last_'+item+'.txt')).read_text()
 
 

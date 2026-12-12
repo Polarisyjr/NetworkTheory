@@ -468,4 +468,5 @@ python3 -BS checks/test_record_chain.py
 python3 -BS checks/recheck.py --jobs 6
 python3 -BS checks/recheck.py --jobs 6 --full
 python3 -BS checks/chain_last.py
+python3 -BS checks/chain_last.py --triangle
 ~~~

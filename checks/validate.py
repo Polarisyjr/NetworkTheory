@@ -134,6 +134,7 @@ def main():
     single = [(0,1,3)]
     triangle = [(0,1,4),(1,2,2),(0,2,1)]
     last_certificate('single',2,single,111)
+    last_certificate('triangle',3,triangle,109)
     integrated = tests.split('checks/test_integrated.py\n',1)[1].split('\n\n',1)[0]
     cones = (ROOT / 'evidence' / 'cones.txt').read_text().strip()
     for version,group in (('integrated',integrated), ('cones',cones)):
