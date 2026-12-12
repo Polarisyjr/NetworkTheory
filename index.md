@@ -516,6 +516,63 @@ M 编号沿用来源。每一项只覆盖链接中的声明，图构造、轨迹
 - theorem [sum_bound](proofs/M100_Escalation.lean#L18)
 - theorem [exit_bound](proofs/M100_Escalation.lean#L32)
 
+## [M101](proofs/M101_Tight.lean)　扰动余量、费用隔离的单边比较、字典序与共移取整。
+
+- theorem [restore](proofs/M101_Tight.lean#L5)
+- theorem [balance](proofs/M101_Tight.lean#L11)
+- theorem [isolate](proofs/M101_Tight.lean#L17)
+- theorem [lex](proofs/M101_Tight.lean#L20)
+- theorem [round](proofs/M101_Tight.lean#L26)
+
+## [M102](proofs/M102_Shift.lean)　远阶段见证、近阶段误差、一次有效步增益和最后缩放。
+
+- theorem [witness](proofs/M102_Shift.lean#L5)
+- theorem [early](proofs/M102_Shift.lean#L8)
+- theorem [progress](proofs/M102_Shift.lean#L12)
+- theorem [rescale](proofs/M102_Shift.lean#L35)
+
+## [M103](proofs/M103_Rooted.lean)　两割上界、根投影的三角不等式与嵌套段代表。
+
+- theorem [two_sides](proofs/M103_Rooted.lean#L5)
+- theorem [project](proofs/M103_Rooted.lean#L9)
+- theorem [nested](proofs/M103_Rooted.lean#L15)
+
+## [M104](proofs/M104_Chain.lean)　单链总变差递推、安装期望的标量放缩和失败含义。
+
+- theorem [propagate](proofs/M104_Chain.lean#L5)
+- theorem [sample](proofs/M104_Chain.lean#L19)
+- theorem [fail](proofs/M104_Chain.lean#L25)
+
+## [M105](proofs/M105_Scale.lean)　压缩残项、窗口计费中的比例约消和三级幂指数。
+
+- theorem [residual](proofs/M105_Scale.lean#L5)
+- theorem [edit](proofs/M105_Scale.lean#L13)
+- theorem [exponent](proofs/M105_Scale.lean#L23)
+
+## [M106](proofs/M106_Diffusion.lean)　扫描阈值、保留的平方和、平均下降和修剪余量。
+
+- theorem [threshold](proofs/M106_Diffusion.lean#L5)
+- theorem [sweep](proofs/M106_Diffusion.lean#L10)
+- theorem [decrease](proofs/M106_Diffusion.lean#L14)
+- theorem [trim](proofs/M106_Diffusion.lean#L22)
+
+## [M107](proofs/M107_Balls.lean)　逐档幸存边、直径递推、例外计数及向上取整成本。
+
+- theorem [survive](proofs/M107_Balls.lean#L5)
+- theorem [diameter](proofs/M107_Balls.lean#L13)
+- theorem [excess](proofs/M107_Balls.lean#L19)
+- theorem [round_cost](proofs/M107_Balls.lean#L24)
+
+## [M108](proofs/M108_Game.lean)　有限自适应博弈中的逐层升级、后缀重置与越过顶层的概率界。
+
+- theorem [bounds](proofs/M108_Game.lean#L30)
+- theorem [fee_nonneg](proofs/M108_Game.lean#L40)
+- theorem [average](proofs/M108_Game.lean#L54)
+- theorem [cascade_bound](proofs/M108_Game.lean#L81)
+- theorem [replace](proofs/M108_Game.lean#L133)
+- theorem [adaptive](proofs/M108_Game.lean#L163)
+- theorem [escape](proofs/M108_Game.lean#L177)
+
 ## [Repairs](proofs/Repairs.lean)　差距收缩及归纳、剪枝的零成本标量例、割比比较与分时高度关系。
 
 - theorem [asym_gap_contraction](proofs/Repairs.lean#L7)

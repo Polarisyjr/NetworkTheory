@@ -1,6 +1,6 @@
 # M101　用一个近最优对偶势恢复整数最大流
 
-[路线图](README.md) · [构造与验算](checks/tight_tree.py) · [独立小图对照](checks/test_tight_tree.py)
+[路线图](README.md) · [局部机证](proofs/M101_Tight.lean) · [构造与验算](checks/tight_tree.py) · [独立小图对照](checks/test_tight_tree.py)
 
 **目的。** 对单链选树算法，找不到有效更新不能推出所有割都已通过，因而不能直接使用 [M65](lagged.md) 的末次修复。这里改用带正整数费用的无容量转运问题。只要求给出一个可行对偶势，目标值距最优严格小于一。用随机整数费用和确定的供需扰动，以常数成功率从紧边读出最优流。能直接用原图上的流割等值验算。转运与对偶算法的背景见 <https://arxiv.org/pdf/2407.10830> 第 6 节和附录 B。以下单独推导恢复论证。
 

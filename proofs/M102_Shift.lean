@@ -20,9 +20,11 @@ theorem progress (r C J η Δ : ℝ) (hp : 0 < J) (hc : 0 < C) (ht : 0 < η)
     have u : η^2*C^2 ≤ η*C/(8*J) := by
       convert m using 1 <;> ring
     have v : η*C/J < η*r := by
-      convert hh using 1 <;> ring
+      convert hh using 1
+      ring
     have w : η*r-η*C/(16*J)-η^2*C^2 ≤ Δ := by
-      convert he using 1 <;> ring
+      convert he using 1
+      ring
     have hw : η*C/(16*J) = η*C/J/16 := by ring
     have hu : η*C/(8*J) = η*C/J/8 := by ring
     have hk : η*C/(2*J) = η*C/J/2 := by ring

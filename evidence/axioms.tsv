@@ -274,6 +274,39 @@ M100	theorem	Route1.Escalation.reach	propext, Classical.choice, Quot.sound
 M100	theorem	Route1.Escalation.charge	propext, Classical.choice, Quot.sound
 M100	theorem	Route1.Escalation.sum_bound	propext, Classical.choice, Quot.sound
 M100	theorem	Route1.Escalation.exit_bound	propext, Classical.choice, Quot.sound
+M101	theorem	Route1.Tight.restore	propext, Classical.choice, Quot.sound
+M101	theorem	Route1.Tight.balance	propext, Classical.choice, Quot.sound
+M101	theorem	Route1.Tight.isolate	propext, Classical.choice, Quot.sound
+M101	theorem	Route1.Tight.lex	propext, Classical.choice, Quot.sound
+M101	theorem	Route1.Tight.round	propext, Classical.choice, Quot.sound
+M102	theorem	Route1.Shift.witness	propext, Classical.choice, Quot.sound
+M102	theorem	Route1.Shift.early	propext, Classical.choice, Quot.sound
+M102	theorem	Route1.Shift.progress	propext, Classical.choice, Quot.sound
+M102	theorem	Route1.Shift.rescale	propext, Classical.choice, Quot.sound
+M103	theorem	Route1.Rooted.two_sides	propext, Classical.choice, Quot.sound
+M103	theorem	Route1.Rooted.project	propext, Classical.choice, Quot.sound
+M103	theorem	Route1.Rooted.nested	propext, Quot.sound
+M104	theorem	Route1.Chain.propagate	propext, Classical.choice, Quot.sound
+M104	theorem	Route1.Chain.sample	propext, Classical.choice, Quot.sound
+M104	theorem	Route1.Chain.fail	propext, Classical.choice, Quot.sound
+M105	theorem	Route1.Scale.residual	propext, Classical.choice, Quot.sound
+M105	theorem	Route1.Scale.edit	propext
+M105	theorem	Route1.Scale.exponent	propext
+M106	theorem	Route1.Diffusion.threshold	propext, Classical.choice, Quot.sound
+M106	theorem	Route1.Diffusion.sweep	propext, Classical.choice, Quot.sound
+M106	theorem	Route1.Diffusion.decrease	propext, Classical.choice, Quot.sound
+M106	theorem	Route1.Diffusion.trim	propext, Classical.choice, Quot.sound
+M107	theorem	Route1.Balls.survive	propext
+M107	theorem	Route1.Balls.diameter	propext, Classical.choice, Quot.sound
+M107	theorem	Route1.Balls.excess	propext, Classical.choice, Quot.sound
+M107	theorem	Route1.Balls.round_cost	propext, Classical.choice, Quot.sound
+M108	theorem	Route1.Game.bounds	propext, Classical.choice, Quot.sound
+M108	theorem	Route1.Game.fee_nonneg	propext, Classical.choice, Quot.sound
+M108	theorem	Route1.Game.average	propext, Classical.choice, Quot.sound
+M108	theorem	Route1.Game.cascade_bound	propext, Classical.choice, Quot.sound
+M108	theorem	Route1.Game.replace	propext, Classical.choice, Quot.sound
+M108	theorem	Route1.Game.adaptive	propext, Classical.choice, Quot.sound
+M108	theorem	Route1.Game.escape	propext, Classical.choice, Quot.sound
 Repairs	theorem	Route1.Repairs.asym_gap_contraction	propext, Classical.choice, Quot.sound
 Repairs	theorem	Route1.Repairs.geometric_gap	propext, Classical.choice, Quot.sound
 Repairs	theorem	Route1.Repairs.pruning_premises_allow_zero	propext, Classical.choice, Quot.sound

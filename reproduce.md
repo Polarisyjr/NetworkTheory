@@ -13,7 +13,7 @@ diff -u evidence/axioms.tsv "$RUN/axioms.tsv"
 python3 -B checks/validate.py
 ~~~
 
-[Lean 检查器](checks/lean.py) 只读取 proofs 下的独立源文件，在每个文件末尾追加公开声明的公理查询，检查编译结果、警告、占位符和公理依赖。本版从历史材料中选取 73 条主定理，另有 5 条修订定理、M49 至 M100 的 186 条定理及 16 条公开辅助引理，共 280 条公开声明。一条私有引理随文件编译。允许的公理为 propext、Classical.choice、Quot.sound。
+[Lean 检查器](checks/lean.py) 只读取 proofs 下的独立源文件，在每个文件末尾追加公开声明的公理查询，检查编译结果、警告、占位符和公理依赖。本版从历史材料中选取 73 条主定理，另有 5 条修订定理、M49 至 M108 的 219 条定理及 16 条公开辅助引理，共 313 条公开声明。一条私有引理随文件编译。允许的公理为 propext、Classical.choice、Quot.sound。
 
 [一致性检查](checks/validate.py) 核对现行模块清单、索引行号、文档链接和公理记录。它不能取代 Lean 重放。修改经过审阅的声明后，可用以下命令生成索引。
 
@@ -91,7 +91,7 @@ for casefile in checks/test_*.py; do python3 -B "$casefile"; done
 python3 -B checks/validate.py
 ~~~
 
-M71 的指定精度检查在同一个 [test_transport.py](checks/test_transport.py) 的 high_precision 中，使用 $P=64L$。各脚本的本轮输出保存在[回放记录](evidence/tests.txt)，不作为定理证明。截至 M103 的 41 个脚本均用系统 Python 3.8 加 -BS 完整重放。
+M71 的指定精度检查在同一个 [test_transport.py](checks/test_transport.py) 的 high_precision 中，使用 $P=64L$。各脚本的本轮输出保存在[回放记录](evidence/tests.txt)，不作为定理证明。含选树对照的 47 个脚本均用系统 Python 3.8 加 -BS 完整重放。
 
 运行 python3 -B checks/test_tail.py 可用分组算术检查[反例 J](barriers.md)，无需实际分配数千万条重复弧。
 
@@ -172,12 +172,23 @@ python3 -B checks/test_family.py
 
 运行 python3 -BS checks/test_ordered.py，核对[四层分块与端点改名](checks/test_ordered.py)。底层只合并平行边，未实现文献中的随机数据结构。
 
-## M98–104 单链候选的子测试
+## M98–107 单链候选的子测试
 
 - [M98](checks/test_relay.py) 检查删线补偿与每个起点的区间误差。
 - [M99](checks/test_butterfly.py) 和[整数剪枝](checks/test_unit_prune.py) 分别检查槽网络与高度不变量。
 - [M100](checks/test_escalation.py) 枚举小规模自适应博弈及升级硬币。
 - [M101](checks/test_tight_tree.py) 用慢速最短增广和原图全割枚举核对恢复。 [M102](checks/test_shift_dual.py) 以全割枚举核对对偶迭代。
-- [M103](checks/test_rooted.py) 重算真实根和保留边侧。上述检查不等同于 M104 的多层联合实现。
+- [M103](checks/test_rooted.py) 重算真实根和保留边侧。[M104](checks/test_single_chain.py) 回放三层森林和精确商图的 1,680 次查询，未同时运行 M97–100 的全部结构。
+
+- [两层时钟](checks/test_chain_relay.py) 检查 720 次随机势步，含 11,140 次删线，权重档固定。按真实原弧量核对区间上界。
+- [M106](checks/test_diffusion.py) 在 49 个小图上使用显式矩阵和放宽的扫描参数，直接核验方差和原图割条件，另测一次带外部端口的修剪。没有跑理论轮数。
+- [M107](checks/test_bfs_tree.py) 对 25 个树族做 294 轮整数乘权，按基本割与树路分别计算伸展。另用长路径检查分档幸存数。小图用的是专门的测试参数。
+
+- [单层求解器](checks/test_chain_solver.py) 保留一次无证书返回，用独立增广求得的最优值诊断差距。两种取树方法的结果分开记录。耗时可达数分钟。
+- [反例 N](checks/test_tree_shortcuts.py) 枚举三角形的六种顺序。在路径加匹配图中删除贡献最大的 $r$ 项，比较剩余总变差和原图总变差。
 
 均用 python3 -BS 加对应脚本路径运行。
+
+## M108 的有限自适应博弈
+
+开头的 Lean 重放包含 [M108](proofs/M108_Game.lean) 的 7 条定理。可从 `escape` 回溯到 `adaptive` 和 `cascade_bound`，分别核对初始预算、整段运行和单次升级。模型与图算法的对应关系见[有限博弈证明](game.md)。

@@ -3,7 +3,7 @@ from collections import defaultdict
 
 
 class Prune:
-    def __init__(self,deg,edges,b):
+    def __init__(self,deg,edges,b,outside=None):
         self.g = deg
         self.a = edges
         self.b = b
@@ -14,16 +14,23 @@ class Prune:
             assert u!=v
             self.inc[u].append((e,v,1))
             self.inc[v].append((e,u,-1))
-        assert all(0<len(row)<=d for d,row in zip(deg,self.inc))
+        self.outside = list(outside) if outside is not None else [0]*len(deg)
+        assert len(self.outside)==len(deg)
+        assert all(d>0 and 0<=k<=d-len(row)
+                   for d,row,k in zip(deg,self.inc,self.outside))
         self.H = 8*b*(1+sum(deg).bit_length())
         self.h = [0]*len(deg)
-        self.q = [0]*len(deg)
+        self.q = [b*k for k in self.outside]
         self.f = [0]*len(edges)
         self.ptr = [0]*len(deg)
         self.full = {}
         self.vol = defaultdict(int)
         self.bucket = defaultdict(set)
         self.deleted = self.pushes = self.removed = self.band = self.long = 0
+
+        for u in self.live:
+            self.mark(u)
+        self.stabilize()
 
     def mark(self,u):
         if self.q[u]>self.g[u]:
@@ -39,6 +46,9 @@ class Prune:
         self.q[v] += self.b-self.f[e]
         self.mark(u)
         self.mark(v)
+        return self.stabilize()
+
+    def stabilize(self):
         removed = []
         while self.full:
             u,_ = self.full.popitem()
@@ -104,7 +114,7 @@ class Prune:
     def audit(self):
         mass = 0
         for u in self.live:
-            d = sum(self.b+s*self.f[i] for i,v,s in self.inc[u] if i not in self.arcs)
+            d = self.b*self.outside[u]+sum(self.b+s*self.f[i] for i,v,s in self.inc[u] if i not in self.arcs)
             assert self.q[u]==d-sum(s*self.f[i] for i,v,s in self.inc[u])
             assert 0<=self.q[u]<=self.g[u]
             if self.h[u]:
@@ -114,5 +124,5 @@ class Prune:
                     assert v in self.live and abs(self.f[i])<=self.b
                     assert self.h[u]<=self.h[v]+1 or s*self.f[i]==self.b
             mass += self.q[u]
-        assert 4*mass+3*self.removed<=8*self.b*self.deleted
-        assert self.pushes<=8*self.H*self.b*self.b*self.deleted
+        assert 4*mass+3*self.removed<=4*self.b*(2*self.deleted+sum(self.outside))
+        assert self.pushes<=8*self.H*self.b*self.b*(self.deleted+sum(self.outside))

@@ -5,10 +5,6 @@ from rooted import Rooted
 from conflicts import maxflow
 
 
-def edges(g):
-    return [(u,v,w) for (u,v),w in g.items()]
-
-
 def tv(g,x):
     return sum(w*abs(x[u]-x[v]) for (u,v),w in g.items())
 

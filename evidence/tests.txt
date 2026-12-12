@@ -1,4 +1,3 @@
-
 checks/test_absorb.py
 exhaustive labels and cut checks, accepted 450 215
 dense layered widths, order and max label 1026 5
@@ -33,8 +32,19 @@ current and failed boundary checks 7130 934
 prescribed start, real waves, merges, joint steps 2 1 24
 110 trajectories, waves, merges, joint steps, stale groups, stale boundaries [77, 0, 870, 6, 0]
 
+checks/test_bfs_tree.py
+tree-family instances, rounds, exceptions, path survivors 25 294 16 126
+
 checks/test_butterfly.py
 all cuts, live endpoint checks, without alert 1939 6485 6227
+
+checks/test_chain_relay.py
+forest 1, forest 2, bottom, wires deleted, silent, cache changed, other reads 223 143 354 11140 237 2895 15980
+
+checks/test_chain_solver.py
+2 arbitrary (3, [3], {0}) [('bottom', 913), ('cache', 247404), ('delayed', 341116), ('forest', 173295), ('mark', 1975), ('moves', 174208), ('redraw', 803), ('rewires', 18618), ('scale', 1200), ('stop', 217)]
+3 arbitrary None [('bottom', 455), ('cache', 784797), ('delayed', 616215), ('dual_gap', 13479851), ('forest', 458008), ('mark', 5298), ('moves', 458463), ('optimal_tight', 7), ('recovery_at_optimum', 1), ('redraw', 709), ('rewires', 46969), ('scale', 2947), ('stop', 265)]
+3 maximum (3, [2, 2, 1], {0, 1}) [('bottom', 2113), ('cache', 727879), ('delayed', 1237539), ('forest', 458098), ('mark', 4460), ('moves', 460211), ('redraw', 578), ('rewires', 53416), ('scale', 2985), ('stop', 265)]
 
 checks/test_circuit.py
 enumerated updates and leaf rereads 2400 7219
@@ -85,6 +95,9 @@ r, reduced first-stage steps and final middle flow 4 (31479, 0.00079659)
 r, reduced first-stage steps and final middle flow 8 (62743, 0.00079664)
 r, reduced first-stage steps and final middle flow 16 (125242, 0.00079664)
 r, reduced first-stage steps and final middle flow 32 (250211, 0.00079663)
+
+checks/test_diffusion.py
+49 exact projection trials, sweeps, averages, trim volume 53 1267 8
 
 checks/test_escalation.py
 levels, states, optimal escape probability 1 112 1913251180722100607863/136157723851059414171648
@@ -195,6 +208,9 @@ connected growth cycle, signed peak 1024 1
 exact comparisons, separated, rows examined, released 960 758 5458 1021
 150 stages, checks, steps, largest component 72 7 10
 
+checks/test_single_chain.py
+1680 joint checks, forest levels 1–3, terminal, stalled 885 237 67 306 185
+
 checks/test_stamped.py
 checks, relaxed-only, retained row updates, new stamps, joins 2400 70 2556 219 267
 successive cache changes after nonzero stamp, retained rows 240 480
@@ -213,6 +229,10 @@ m, epochs, moves, positive interactions, final anchor/K 50 40 23442 0.109622 0.5
 OK: 30 short trajectories
 exact calls Counter({'weak': 13, 'cut': 1})
 M71, precision factor, peak excess, anchor/K, moves 2560 17.999965 0.5 229503
+
+checks/test_tree_shortcuts.py
+triangle, sum over 6 orders 8216
+min forest TV after r deletions, graph TV (12, 6) (38, 14) (116, 30) (380, 62) (1340, 126) (4988, 254) (19196, 510) (75260, 1022)
 
 checks/test_treecheck.py
 exact tree recomputations, passes 7200 2534
