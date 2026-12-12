@@ -10,7 +10,7 @@ class Retry(Exception):
     pass
 
 
-def run(n,arcs,rng,K,tries=1,stats=None):
+def run(n,arcs,rng,K,tries=1,stats=None,*,radius=False):
     assert n>=2 and K>0 and tries>0
     if stats is None:
         stats = Counter()
@@ -38,13 +38,13 @@ def run(n,arcs,rng,K,tries=1,stats=None):
                 raise Retry
             assert sum(w for u,v,w in edges)<=6*U
             stats['child']+=1
-            result = run(nodes,edges,rng,K,tries,stats)
+            result = run(nodes,edges,rng,K,tries,stats,radius=radius)
             if result is None:
                 raise Retry
             return result
 
         try:
-            sol,log = repair(n,g,cost,1,y,1,child,batch=True,hard='series',limit=K)
+            sol,log = repair(n,g,cost,1,y,1,child,batch=True,hard='series',limit=K,radius=radius)
         except Retry:
             continue
         if sol is None:

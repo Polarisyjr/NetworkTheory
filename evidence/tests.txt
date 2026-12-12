@@ -299,6 +299,12 @@ checks/test_prefix_work.py
 depth, steps, changes, reports 2 229 458 885 install, redraw, spill, net, fresh [(36, 3, 16, 882, 201), (68, 4, 28, 796, 73)]
 depth, steps, changes, reports 3 256 401 3118 install, redraw, spill, net, fresh [(36, 0, 24, 2074, 231), (65, 0, 29, 977, 6), (100, 0, 35, 668, 1)]
 
+checks/test_price_guards.py
+guards q, budget, largest advance, radius first, radius jumps [(259, 1, 2, 32, 2), (259, 1, 2, 32, 2), (899, 2, 2, 64, 2), (899, 2, 2, 64, 2), (3331, 3, 2, 128, 2), (3331, 3, 2, 128, 2)]
+
+checks/test_price_radius.py
+price radius [('all_shifts', 275), ('cuts', 700), ('self', 400)]
+
 checks/test_price_repair.py
 minimum defect [('calls', 138), ('checked', 2400), ('cores', 172), ('positive', 2290)]
 price jumps [('batch_jumps', 705), ('checked', 1320), ('faster', 141), ('hard_jumps', 655), ('hard_slower', 0), ('jumps', 867), ('max', 5), ('multiple', 211), ('pooled_jumps', 634), ('pooled_slower', 0), ('scales_jumps', 637), ('scales_slower', 0), ('series_jumps', 634), ('series_slower', 0), ('slower', 0), ('sweep_jumps', 662), ('sweep_slower', 0), ('tree_jumps', 696), ('tree_slower', 0)]

@@ -318,7 +318,7 @@ def jump(n,edges,x,b,price):
     raise AssertionError('zero circulation always feasible')
 
 
-def repair(n,edges,cost,L,y,T,child,*,batch=False,tree=False,sweep=False,hard=False,limit=None):
+def repair(n,edges,cost,L,y,T,child,*,batch=False,tree=False,sweep=False,hard=False,limit=None,audit=None,radius=False):
     """Returns optimal circulation for rounded reduced costs and a phase trace.
     The last arc is the return arc. y and T represent initial potential y/T.
     """
@@ -347,6 +347,8 @@ def repair(n,edges,cost,L,y,T,child,*,batch=False,tree=False,sweep=False,hard=Fa
     state = closest(p,lower)
     while True:
         price,x,b,deficit,count,size = state
+        if audit is not None:
+            audit(tuple(p),tuple(x),tuple(b))
         assert not log or deficit<log[-1][0]
         if not deficit:
             log.append((0,0,count,size))
@@ -356,6 +358,17 @@ def repair(n,edges,cost,L,y,T,child,*,batch=False,tree=False,sweep=False,hard=Fa
         if limit is not None and len(log)>=limit:
             return None,log
         (step,delta),(wide,t,gain),forest = jump(n,edges,x,b,price)
+        if radius:
+            plan = radius_step(n,edges,x,b,price,-lower,delta)
+            if plan:
+                proposal,change,count_fixed = plan
+                candidate = [a+z for a,z in zip(p,proposal)]
+                trial = closest(candidate,lower+change)
+                assert trial[3]<=deficit-count_fixed
+                log.append((deficit,max(proposal),count,size))
+                lower += change
+                p,state = candidate,trial
+                continue
         if tree or sweep or hard:
             proposal = forest(-lower if sweep or hard else None,hard)
             if proposal is not None and max(proposal)<=-lower:
@@ -425,3 +438,117 @@ def series_shift(b,end,adj):
                for v,w,c in row)==sum(c*max(0,result[u]-result[v]-w)
                                       for (u,v,c),w in zip(g,price))
     return result
+
+
+def radius_step(n,edges,x,b,price,budget,delta):
+    """Two imbalance sites. Optimize one bounded shift on components
+    with unit entrance or unit exit. Return None if not applicable.
+    """
+    roots = [v for v,z in enumerate(b) if z>0]
+    sinks = [v for v,z in enumerate(b) if z<0]
+    if len(roots)!=1 or len(sinks)!=1:
+        return None
+    root,sink = roots[0],sinks[0]
+    d = b[root]
+    adj,rev = [[] for _ in b],[[] for _ in b]
+    for (u,v,w),f,c in zip(edges,x,price):
+        for a,j,cap,length in ((u,v,w-f,c),(v,u,f,-c)):
+            if cap and a!=sink and j!=root and a!=j:
+                assert length>=0
+                adj[a].append((j,length,cap))
+                rev[j].append((a,length,cap))
+
+    def distances(start,graph,allowed=None):
+        dist = {start:0}
+        todo = [(0,start)]
+        while todo:
+            z,u = heappop(todo)
+            if z!=dist[u]:
+                continue
+            for v,w,_ in graph[u]:
+                if allowed is not None and v not in allowed:
+                    continue
+                a = z+w
+                if v not in dist or a<dist[v]:
+                    dist[v] = a
+                    heappush(todo,(a,v))
+        return dist
+
+    dist = distances(root,adj)
+    assert dist[sink]==delta
+    # Grow the open radius. Once a component has two units on both
+    # boundaries, larger radii keep that obstruction.
+    par = list(range(n))
+    size = [1]*n
+    enter,leave = [0]*n,[0]*n
+    def find(v):
+        while v!=par[v]:
+            par[v] = par[par[v]]
+            v = par[v]
+        return v
+
+    live = set()
+    R = budget
+    for a,u in sorted((a,v) for v,a in dist.items() if v not in (root,sink)):
+        if a>=R:
+            break
+        live.add(u)
+        enter[u] = sum(cap for v,_,cap in rev[u] if v==root)
+        leave[u] = sum(cap for v,_,cap in adj[u] if v==sink)
+        for v,_,_ in adj[u]+rev[u]:
+            if v not in live:
+                continue
+            i,j = find(u),find(v)
+            if i==j:
+                continue
+            if size[i]<size[j]:
+                i,j = j,i
+            par[j] = i
+            size[i] += size[j]
+            enter[i] += enter[j]
+            leave[i] += leave[j]
+        i = find(u)
+        if min(enter[i],leave[i])>1:
+            R = a
+            break
+    if R<=delta:
+        return None
+    # Reconstruct strict sublevel components, excluding ties at R.
+    live = {v for v,a in dist.items() if v not in (root,sink) and a<R}
+    back = distances(sink,rev,live)
+    gates = [(w,c) for v,w,c in adj[root] if v==sink]
+    backwards = set()
+    while live:
+        component = [live.pop()]
+        for u in component:
+            for v,_,_ in adj[u]+rev[u]:
+                if v in live:
+                    live.remove(v)
+                    component.append(v)
+        entries = [(v,w,c) for v in component for u,w,c in rev[v] if u==root]
+        exits = [(u,w,c) for u in component for v,w,c in adj[u] if v==sink]
+        if sum(c for u,w,c in exits)<=1:
+            gates.extend((dist[u]+w,c) for u,w,c in exits)
+        else:
+            assert sum(c for v,w,c in entries)==1
+            backwards.update(component)
+            gates.extend((back[v]+w,c) for v,w,c in entries if v in back)
+
+    t,covered = R,0
+    for a,c in sorted(gates):
+        covered+=c
+        if covered>=d:
+            t = min(t,a)
+            break
+    if t<=delta:
+        return None
+    shift = [0]*n
+    for u,a in dist.items():
+        if u!=sink:
+            shift[u] = max(0,t-a)
+            if u in backwards:
+                shift[u] = min(shift[u],back.get(u,t))
+    gain = d*t-sum(c*max(0,t-a) for a,c in gates)
+    count = min(d,sum(c for a,c in gates if a<=t))
+    assert count and gain>=d*delta
+    return shift,gain,count
