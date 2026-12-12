@@ -512,3 +512,5 @@ python3 -BS checks/chain_last.py --triangle
 可选运行 `OPENBLAS_NUM_THREADS=1 python3 -Bu checks/curve_grid.py`，需要 NumPy。[记录](evidence/curve_grid.txt)含单点源汇和整面源汇两种三维网格。最后一列是参数值，浮点求解在整数流割证书通过时提前退出，事件计数不作严格回归要求。
 
 运行 `python3 -BS checks/test_curve_locality.py` 核对[多步传播界](curve_locality.md)，覆盖 120 个有理数算例、720 步局部改权和 120 次离开邻域再返回。运行 `python3 -BS checks/test_curve_tail.py` 核对[小影响同向累积](curve_tail.md)，这是浮点诊断。可选运行 `OPENBLAS_NUM_THREADS=1 python3 -Bu checks/curve_influence.py` 重做重复分层的[网格测试](evidence/curve_influence.txt)，需要 NumPy。`off` 是退出激活的次数，`pairs_1e-3` 是加权相对影响至少千分之一的配对数，`jump` 是时间加权速度跳变范数之和，`relative` 和 `weighted` 分别为未加权及按接收边加权的相对影响之和。能量只积分到最后一次切换。
+
+运行 `python3 -BS checks/test_barrier_reduce.py` 检查[静态消元](barrier_reduce.md)，以及 `python3 -BS checks/test_barrier_chain.py` 检查[顺次选择下界](barrier_chain.md)。两个程序都是浮点诊断。可选用 NumPy 运行 `OPENBLAS_NUM_THREADS=1 python3 -Bu checks/barrier_grid.py` 复算[批量选择网格](evidence/barrier_grid.txt)。`steps` 是参数采样点数，`trials` 包括每个采样点的首次试算及重试，`sum_selected` 为各次试算前集合大小之和，`false_positive` 统计已入选但本段终点移动低于检测线的边次。程序用稠密求解并在流割验收成功后提前停止。

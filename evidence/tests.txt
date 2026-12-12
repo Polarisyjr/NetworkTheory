@@ -39,6 +39,17 @@ depth, K, R, J, failures, forced pass, states, worst escape 3 2 5 3000 376 176 2
 depth, K, R, J, failures, forced pass, states, worst escape 3 4 1 240 724 26 408 36846538812851359/7205759403792793600
 depth, K, R, J, failures, forced pass, states, worst escape 2 22 2 150 292 0 185 5061831202674215895517485266990596873022354779785711508469983005181157/1413477651822707463666638000594334812661987117500495166497284961034095820800000000
 
+checks/test_barrier_chain.py
+length, trials, maximum new drains 32 3 28
+length, trials, maximum new drains 64 4 30
+length, trials, maximum new drains 128 6 32
+length, trials, maximum new drains 256 9 34
+length, trials, maximum new drains 512 16 36
+length, trials, maximum new drains 1024 29 38
+
+checks/test_barrier_reduce.py
+Schur comparisons, contractions, uncorrected residuals above 1e-5 200 2600 200
+
 checks/test_batches.py
 forced waves, merges, joint steps, incidence 64 63 178 1074
 current and failed boundary checks 7130 934
