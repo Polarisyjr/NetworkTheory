@@ -468,6 +468,7 @@ python3 -BS checks/test_record_chain.py
 python3 -BS checks/recheck.py --jobs 6
 python3 -BS checks/recheck.py --jobs 6 --full
 python3 -BS checks/chain_last.py
+python3 -BS checks/chain_last.py --triangle
 ~~~
 
 研究分支另用 [高权图实验](checks/test_light_core.py) 检查有向转运、闭集、提前恢复、稠密例和第 9 节的反向归约。单独复现可运行 `python3 -BS checks/test_light_core.py`。详见[静态判别](light.md)。

@@ -1,0 +1,4 @@
+n, arcs, seed, b, stages, resets 3 [(0, 1, 4), (1, 2, 2), (0, 2, 1)] 109 23 277 70
+value, flow, side 3 [2, 2, 1] [0, 1]
+audited steps 343484
+[('move0', 137106), ('move1', 54036), ('move2', 152342), ('redraw0', 628), ('redraw1', 1717), ('promote', 1182), ('overflow', 41890), ('weight', 3607), ('blocks', 640082), ('reported', 5445026), ('augmentations', 2352692), ('routed', 5244), ('0_checks', 1936399), ('1_checks', 3877699), ('0_refresh', 88577), ('1_refresh', 117153)]
