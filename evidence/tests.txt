@@ -260,6 +260,17 @@ kernel certificates, independent original cuts 251 240
 arbitrary starting potentials, steps, kernel steps, peak 120 14858 7745 7
 M65 example, full phases 6 8699
 
+checks/test_local_reversal.py
+incremental full 311 [('cases', 1200), ('cuts', 626), ('phases', 1102), ('raised', 0), ('saved', 540)]
+incremental hybrid 312 [('cases', 1200), ('cuts', 605), ('phases', 1119), ('raised', 0), ('saved', 478)]
+incremental pull 313 [('cases', 1200), ('cuts', 630), ('phases', 930), ('raised', 0), ('saved', 428)]
+incremental pull 314 [('cases', 1200), ('cuts', 598), ('phases', 1088), ('raised', 7012), ('saved', 457)]
+blocks, arcs, phases, full vs hybrid, changed, stale, deferred, stored
+(4, 2348, 6, 6138, 2764, 725, 79, 7005, 4128)
+(8, 9176, 10, 32346, 10520, 2287, 171, 26799, 15032)
+(16, 36272, 20, 194088, 41008, 9174, 429, 108766, 57198)
+(32, 144224, 38, 1298982, 161888, 36429, 1135, 434209, 222932)
+
 checks/test_local_rooted.py
 recursive trees n=2..5, histories, sides, large detachments 7135 17855 3917
 12 five-level runs [('activation', 1382), ('excess', 43708), ('fresh', 3832), ('install', 245), ('nonzero', 8806), ('old', 5381), ('renamed', 2284), ('requests', 9213), ('samples', 245), ('sides', 31402), ('table_edits', 52057)]
@@ -486,6 +497,14 @@ random checks: Counter({'flow': 1540, 'cut': 460})
 checks/test_shift_dual.py
 exact transshipment values, dual steps 28 155032
 one arc, steps, exact max flow 102975 3
+
+checks/test_shore.py
+1350 cut checks, contractions 1244
+blocks, arcs, phases, label changes, reduced arcs, phases, changes
+(2, 1446, 4, 4029, 54, 1, 31)
+(4, 5036, 6, 17966, 128, 1, 75)
+(8, 18648, 10, 100884, 276, 1, 163)
+(16, 71600, 20, 785325, 572, 1, 339)
 
 checks/test_signed.py
 connected growth cycle, signed peak 1024 1
