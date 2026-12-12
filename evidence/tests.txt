@@ -436,6 +436,11 @@ retirements, direct moves, second-tier alarms 320 3817 11324
 same final potential, square charges before and after 144 36
 changing support, builds, joint moves 2 5
 
+checks/test_reversal.py
+cuts, reversals, surcharges (1080, 488, 77)
+comb k, per arc, per batch [(8, 2, 2), (16, 4, 2), (32, 8, 2), (64, 16, 2)]
+snakes k, arcs, phases [(8, 920, 3), (16, 3376, 4), (32, 12896, 7), (64, 50368, 12)]
+
 checks/test_rooted.py
 120 tree histories, root requests, sides, peak owners 5268 29771 6
 

@@ -492,3 +492,5 @@ python3 -BS checks/chain_last.py --triangle
 运行 `python3 -BS checks/test_cut_obstruction.py` 在有限图上核查[收缩限制](cut_obstruction.md)中的支撑计数。
 
 运行 `python3 -BS checks/test_scale_merge.py` 核对[合并与容量缩放](scale_merge.md)的子流提取、枚举割和跨界修复，以及[随机平分的限制](scale_limits.md)。最后一行对四种规模各打乱六次点序和边序。每次还独立检查不限长度的阻断能否一次完成。工作量列只计块规模乘阶段数。
+
+运行 `python3 -BS checks/test_reversal.py` 检查[按批次撤流](reversal.md)的残量分摊、距离增长、指定流量、阶段截断和枚举割。对照逐弧撤销，另核对 36 种高度的首次撤流距离与多块下界。
