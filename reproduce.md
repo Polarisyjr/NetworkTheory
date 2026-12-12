@@ -510,3 +510,5 @@ python3 -BS checks/chain_last.py --triangle
 运行 `python3 -BS checks/test_random_curve.py` 检查[随机分段二次路径](random_curve.md)。28 张有理数精确求解的小图与一个单位立方体逐段核对驻点、守恒，最终与枚举割比较。`recross` 为总切换次数扣除各坐标阈值序号的净变化绝对值，离开再返回一次计二。
 
 可选运行 `OPENBLAS_NUM_THREADS=1 python3 -Bu checks/curve_grid.py`，需要 NumPy。[记录](evidence/curve_grid.txt)含单点源汇和整面源汇两种三维网格。最后一列是参数值，浮点求解在整数流割证书通过时提前退出，事件计数不作严格回归要求。
+
+运行 `python3 -BS checks/test_curve_locality.py` 核对[多步传播界](curve_locality.md)，覆盖 120 个有理数算例、720 步局部改权和 120 次离开邻域再返回。运行 `python3 -BS checks/test_curve_tail.py` 核对[小影响同向累积](curve_tail.md)，这是浮点诊断。可选运行 `OPENBLAS_NUM_THREADS=1 python3 -Bu checks/curve_influence.py` 重做重复分层的[网格测试](evidence/curve_influence.txt)，需要 NumPy。`off` 是退出激活的次数，`pairs_1e-3` 是加权相对影响至少千分之一的配对数，`jump` 是时间加权速度跳变范数之和，`relative` 和 `weighted` 分别为未加权及按接收边加权的相对影响之和。能量只积分到最后一次切换。
