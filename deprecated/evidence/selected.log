@@ -1,0 +1,16 @@
+=== verify_sprint19_p0_alpha_vs_logbarrier_serial_chain.log
+  32 |   65 |       736 |        741 |        276 |         55 |          58
+  32 |   307265 |       1007 |         931 |   5.567e-06 |         1.817
+=== verify_sprint27_atomic1_threeway_separation_and_equivalence.log
+  32 |     66 |           33 | [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  32 |    33 Lap solves (= r+1) |          46 out / 3134 Lap |    33 Sherman calls (= r+1)
+True F^* = 2.0000 | Single AsymBoxQuad call flow = 0.4995 (25.0% of F^*) | Total backward leakage = 4.323e-07 | Conservation err = 5.55e-17
+=== verify_sprint32_track2_exact_sp_asymboxquad_mincostflow.log
+         RandomDeepSP(m=513) |   513 |         57 |   4.05e-02 |   2.8e-14 |            25.18
+=== verify_sprint37_two_tier_tau3_logn_treewidth_ipm.log
+     DirStripGrid(4x8) | tw<=8  | m= 60 | It=3520 | T1=33684 | T2_Heavy=9879 | BagOps=49202 | Drift=1.19 | Div=2.5e-14
+=== verify_sprint45_double_broom_kswap_wall.log
+  L= 4, q= 8 (n=  66, phi~1/4 ): Before= 9 | Best (q-1= 7)-swap Diam=19 (>= 4L+1=17!) | BFS rebuild (15>=q swaps) Diam=11 (< 4L+1!)
+=== verify_sprint47_route1_mwu_decremental_sssp_and_push_relabel.log
+  ShallowDirNet(h=6, w=12, m=168): ExactDinic= 71.00, MonotoneMWU+Refinement= 71.00 in  6 rounds (err=2.65e-05, 100% monotone weights!)
+  DeadEndChain(L=128, n=130): Uncapped Push-Relabel relabels= 16512 (relabels/(L*n) = 0.992 = Omega(n^2)!), pushes= 16512 | Height-cap h_max=64 < L+1 routes 0% flow!

@@ -1,0 +1,8 @@
+M24 grid 8x8   target=-8.85142118 feasible=-15.96746466
+M33 r=   4 W=5 gap0=13.25 steps=253 max_scaled=0.061701
+M33 r=  32 W=33 gap0=545.25 steps=424 max_scaled=0.061799
+M33 r= 128 W=129 gap0=8321.25 steps=553 max_scaled=0.062059
+M33 r= 512 W=513 gap0=131585.25 steps=685 max_scaled=0.061749
+M46 L=4 q=8 deleted=False cut/vol=3/19 < 1/4
+M46 L=4 q=8 deleted=True cut/vol=1/7 < 1/4
+M48 capped path length=3 cap=2 delivered=1 heights=[2, 1, 1, 0]
