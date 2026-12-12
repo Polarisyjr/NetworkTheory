@@ -257,6 +257,9 @@ checks/test_moments.py
 quadratic signs, four-point marginals, rounded decisions 128 70 384
 conditional laws, average, sweep, rounded differences, high average mass 12 1204 332 352 10
 
+checks/test_multi_price.py
+multi price [('boxes', 210), ('cuts', 800), ('defects', 1430), ('guard_max_steps', 2), ('guards', 6), ('lifted', 76), ('rejected', 134), ('restricted', 69), ('self', 400), ('trees', 1701)]
+
 checks/test_ordered.py
 retained heavy singleton, output edits 0
 72 chains, layer splits, heavy splits, old and new endpoint moves 7830 0 12477 4982

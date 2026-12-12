@@ -4,6 +4,7 @@ The diagnostic implementation uses Python integers, sets and a heap.
 from collections import deque
 from heapq import heappop, heappush
 from deficit import div, mass
+from multi_price import multi_step
 
 
 def minimum_defect(d, edges, child):
@@ -318,7 +319,7 @@ def jump(n,edges,x,b,price):
     raise AssertionError('zero circulation always feasible')
 
 
-def repair(n,edges,cost,L,y,T,child,*,batch=False,tree=False,sweep=False,hard=False,limit=None,audit=None,radius=False):
+def repair(n,edges,cost,L,y,T,child,*,batch=False,tree=False,sweep=False,hard=False,limit=None,audit=None,radius=False,multi=0):
     """Returns optimal circulation for rounded reduced costs and a phase trace.
     The last arc is the return arc. y and T represent initial potential y/T.
     """
@@ -329,16 +330,21 @@ def repair(n,edges,cost,L,y,T,child,*,batch=False,tree=False,sweep=False,hard=Fa
     log = []
     initial = sum(w*min(0,c) for c,(_,_,w) in zip(h,edges))
     lower = initial
-    def closest(p,lower):
+    def closest(p,lower,witness=None):
         price = [c-p[u]+p[v] for c,(u,v,_) in zip(h,edges)]
         assert all(abs(a+T*L*(p[v]-p[u])-T*L*b)<T*L
                    for a,b,(u,v,_) in zip(z,price,edges))
-        x = [w if c<0 else 0 for c,(_,_,w) in zip(price,edges)]
         zero = [i for i,c in enumerate(price) if not c]
-        d = [-a for a in div(n,edges,x)]
-        sol,size = minimum_defect(d,[edges[i] for i in zero],child)
-        for i,f in zip(zero,sol):
-            x[i]=f
+        if witness is None:
+            x = [w if c<0 else 0 for c,(_,_,w) in zip(price,edges)]
+            d = [-a for a in div(n,edges,x)]
+            sol,size = minimum_defect(d,[edges[i] for i in zero],child)
+            for i,f in zip(zero,sol):
+                x[i]=f
+        else:
+            x,size = witness,0
+            assert all(0<=f<=w and c*f==min(c,0)*w
+                       for f,c,(_,_,w) in zip(x,price,edges))
         b = [-a for a in div(n,edges,x)]
         deficit = mass(b)
         assert sum(c*f for c,f in zip(price,x))==lower
@@ -358,12 +364,16 @@ def repair(n,edges,cost,L,y,T,child,*,batch=False,tree=False,sweep=False,hard=Fa
         if limit is not None and len(log)>=limit:
             return None,log
         (step,delta),(wide,t,gain),forest = jump(n,edges,x,b,price)
-        if radius:
-            plan = radius_step(n,edges,x,b,price,-lower,delta)
+        if multi or radius:
+            plan = multi_step(n,edges,x,b,price,-lower,delta,multi) if multi else None
+            if plan is None and radius:
+                plan = radius_step(n,edges,x,b,price,-lower,delta)
             if plan:
-                proposal,change,count_fixed = plan
+                proposal,change,count_fixed,*witness = plan
                 candidate = [a+z for a,z in zip(p,proposal)]
-                trial = closest(candidate,lower+change)
+                trial = closest(candidate,lower+change,*witness)
+                if witness:
+                    assert trial[3]==deficit-count_fixed
                 assert trial[3]<=deficit-count_fixed
                 log.append((deficit,max(proposal),count,size))
                 lower += change
