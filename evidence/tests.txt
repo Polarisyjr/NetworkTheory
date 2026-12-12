@@ -136,6 +136,7 @@ checks/test_cut_obstruction.py
 modulus, girth, vertices, eliminated, arcs, exchanges 9 9 648 228 1296 1300
 modulus, girth, vertices, eliminated, arcs, exchanges 13 10 2184 800 4368 4376
 modulus, girth, vertices, eliminated, arcs, exchanges 16 8 256 128 512 520
+warm arcs, exchanges [(1296, 1302), (4368, 4374), (512, 518)]
 support count checks 100
 
 checks/test_cut_sweep.py

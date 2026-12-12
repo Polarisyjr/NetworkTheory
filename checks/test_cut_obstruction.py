@@ -2,6 +2,8 @@
 from collections import Counter
 from random import Random
 from cut_factors import compress,exchanges,schedule
+from cut_batches import port_indices
+from deficit import div
 
 
 def regular(q):
@@ -59,6 +61,32 @@ def sparse():
               q,girth,n,removed,len(edges),pairs)
 
 
+def warm(q):
+    # Saturate all L cycles, then send one R arc as an s-t flow.
+    n,raw,girth = regular(q)
+    cap = 1<<(2*n).bit_length()
+    edges = [(u,v,cap if i%2 else cap-1) for i,(u,v,w) in enumerate(raw)]
+    s,t = edges[1][:2]
+    x = [0 if i%2 else cap-1 for i in range(len(edges))]
+    x[1] = cap-1
+    assert div(n,edges,x)==[(cap-1)*((i==s)-(i==t)) for i in range(n)]
+    # Check an explicit integral rounding. Only the terminals change degree.
+    oriented = [(v,u) if z else (u,v) for (u,v,c),z in zip(edges,x)]
+    assert all((z>0 if a==v else z<c) for (u,v,c),z,(a,b) in zip(edges,x,oriented))
+    counts = Counter(a for a,b in oriented)
+    assert all(counts[v]==2 for v in range(n) if v not in (s,t))
+    stats = {}
+    pieces = compress(n,edges,s,t,4,set(),None,stats)
+    pairs = set()
+    for f,entries in zip(pieces,port_indices(pieces,edges)):
+        b = [0]*len(f.ports)
+        for j,i,sign in entries:
+            b[j] += sign*x[i]
+        pairs.update((u,v) for u,v,c,i,j in exchanges(f,b))
+    assert len(pairs)>=len(edges)
+    return len(edges),len(pairs)
+
+
 def dense(rng):
     for k in range(100):
         n = rng.randrange(6,16)
@@ -76,4 +104,5 @@ if __name__=='__main__':
     if not __debug__:
         raise RuntimeError('Assertions required')
     sparse()
+    print('warm arcs, exchanges',[warm(q) for q in (9,13,16)])
     dense(Random(308))
