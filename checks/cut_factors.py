@@ -72,7 +72,7 @@ def split(f,g,b):
     return left[::-1],right[::-1]
 
 
-def recover(factors,balances,m):
+def recover(factors,balances,m,scale=1):
     result = [0]*m
     stack = list(zip(factors,balances))
     while stack:
@@ -80,7 +80,7 @@ def recover(factors,balances,m):
         if f.op is None:
             assert not any(b)
         elif isinstance(f.op,int):
-            assert b[0]==-b[1] and 0<=b[0]<=f.table[1]
+            assert b[0]==-b[1] and 0<=b[0]<=scale*f.table[1]
             result[f.op] = b[0]
         elif len(f.op)==1:
             g, = f.op
@@ -88,7 +88,8 @@ def recover(factors,balances,m):
             stack.append((g,[labels.get(v,0) for v in g.ports]))
         else:
             g,h = f.op
-            x,y = split(project(g,f.ports),project(h,f.ports),b)
+            x,y = split([scale*v for v in project(g,f.ports)],
+                        [scale*v for v in project(h,f.ports)],b)
             for child,z in ((g,x),(h,y)):
                 labels = dict(zip(f.ports,z))
                 stack.append((child,[labels[v] for v in child.ports]))

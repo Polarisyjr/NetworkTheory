@@ -121,6 +121,10 @@ dimension, children, block, two gaps 8 16 256 20 18
 vertices, edges before and after coalescing 256 32768 16384
 singleton ratios at depths 1..6 8 64 512 4096 32768 262144
 
+checks/test_cut_batches.py
+load scale, calls, fractional steps [(4, 2, 0), (16, 5, 4), (16, 2, 0), (2, 2, 0), (8, 5, 4), (8, 2, 0)]
+cut batches [('band', 3), ('cuts', 480), ('fractional', 25), ('largest_child', 25), ('max_calls', 9), ('scaled', 36)]
+
 checks/test_cut_factors.py
 cut factors [('band', 12), ('cuts', 800), ('demands', 705), ('partial', 241), ('shared', 2), ('tables', 140)]
 crossed edges, flow, width, pieces, rounds [(490, 12, 4, 2, 2), (3330, 40, 4, 2, 2), (9682, 64, 4, 2, 2)]

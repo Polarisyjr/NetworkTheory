@@ -486,3 +486,5 @@ python3 -BS checks/chain_last.py --triangle
 运行 `python3 -BS checks/test_price_series.py` 复核[串并联消元](price_series.md)及[加宽出口、交叉弧](wide_guards.md)的受控图族。
 
 运行 `python3 -BS checks/test_cut_factors.py` 核查[边界割表](cut_factors.md)的需求拆分、同块重复交换和原图最大流最小割。
+
+运行 `python3 -BS checks/test_cut_batches.py` 核查[批量端口交换](cut_batches.md)的共享瓶颈、半值子流和逐批整数舍入。
