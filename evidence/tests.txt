@@ -452,6 +452,16 @@ sign projections, large-potential histories, quiet probes 768 5 416
 scalar decisions and outside-port trim [('accepted', 6), ('averages', 80), ('checks', 6005), ('crossing', 0), ('longest', 21), ('nodes', 9), ('rejects', 27), ('splits', 3), ('sweeps', 3), ('trim_calls', 1), ('trimmed', 1)]
 retained IDs, generation, accepted nodes, exact blocks 120 1 10 10
 
+checks/test_scale_merge.py
+scale merge [('cuts', 720), ('merges', 796), ('predicted', 580), ('seeded', 141), ('trim', 300)]
+regular arcs, value, peak phases [(1296, 32741, 2), (4368, 32747, 2), (512, 32738, 1)]
+short, bands, routes, arcs, peak, work False False [(8, 111, 6, 1182), (16, 351, 14, 9142), (32, 1215, 30, 69990)]
+short, bands, routes, arcs, peak, work False True [(8, 111, 1, 108), (16, 351, 1, 364), (32, 1215, 1, 1260)]
+short, bands, routes, arcs, peak, work True True [(8, 451, 6, 2022), (16, 1863, 14, 18606), (32, 7567, 30, 156990)]
+mutual routes, arcs, lengths in one phase, work [(8, 451, 6, 337), (16, 1863, 14, 1329), (32, 7567, 30, 5233)]
+hubs routes, arcs, peak, work [(8, 471, 6, 4326), (16, 1899, 14, 42518), (32, 7635, 30, 374070)]
+fan routes, arcs, good splits, peak, min work [(12, 1608, 6, 4, 4456), (16, 2912, 6, 8, 20720), (24, 6672, 6, 16, 114800), (32, 11968, 6, 24, 334752)]
+
 checks/test_segments.py
 Tower phases: 16
 OK: forced undo, 350 promised instances, 30 complete runs with cut certificates

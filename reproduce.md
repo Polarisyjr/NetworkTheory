@@ -490,3 +490,5 @@ python3 -BS checks/chain_last.py --triangle
 运行 `python3 -BS checks/test_cut_batches.py` 核查[批量端口交换](cut_batches.md)的共享瓶颈、半值子流和逐批整数舍入。
 
 运行 `python3 -BS checks/test_cut_obstruction.py` 在有限图上核查[收缩限制](cut_obstruction.md)中的支撑计数。
+
+运行 `python3 -BS checks/test_scale_merge.py` 核对[合并与容量缩放](scale_merge.md)的子流提取、枚举割和跨界修复，以及[随机平分的限制](scale_limits.md)。最后一行对四种规模各打乱六次点序和边序。每次还独立检查不限长度的阻断能否一次完成。工作量列只计块规模乘阶段数。
