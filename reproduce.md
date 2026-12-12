@@ -1,6 +1,6 @@
 # 复核现行库
 
-[研究入口](README.md) · [现行索引](index.md) · [声明与公理](evidence/axioms.tsv)
+[研究入口](README.md) · [固定版本](end_to_end.md) · [现行索引](index.md) · [声明与公理](evidence/axioms.tsv)
 
 在本目录运行。依赖 Python 3 标准库、Lean 4.15.0 和带 Mathlib v4.15.0 的 Lake 项目。命令中的环境和项目路径对应当前工作区，可替换为其他同版本项目。
 
@@ -13,7 +13,7 @@ diff -u evidence/axioms.tsv "$RUN/axioms.tsv"
 python3 -B checks/validate.py
 ~~~
 
-[Lean 检查器](checks/lean.py) 只读取 proofs 下的独立源文件，在每个文件末尾追加公开声明的公理查询，检查编译结果、警告、占位符和公理依赖。本版从历史材料中选取 73 条主定理，另有 5 条修订定理、M49 至 M108 的 219 条定理及 16 条公开辅助引理，共 313 条公开声明。一条私有引理随文件编译。允许的公理为 propext、Classical.choice、Quot.sound。
+[Lean 检查器](checks/lean.py) 在新建的临时目录中按依赖顺序编译 proofs 下的源文件，允许导入 Mathlib 子模块及编号更早的现行模块。每次重放都重新生成所需的本地 olean 文件。在每个文件末尾追加公开声明的公理查询，检查编译结果、警告、占位符和公理依赖。本版从历史材料中选取 73 条主定理，另有 5 条修订定理、M49 至 M282 的 992 条定理及 16 条公开辅助引理，共 1,086 条公开声明。一条私有引理随文件编译。允许的公理为 propext、Classical.choice、Quot.sound。
 
 [一致性检查](checks/validate.py) 核对现行模块清单、索引行号、文档链接和公理记录。它不能取代 Lean 重放。修改经过审阅的声明后，可用以下命令生成索引。
 
@@ -91,7 +91,7 @@ for casefile in checks/test_*.py; do python3 -B "$casefile"; done
 python3 -B checks/validate.py
 ~~~
 
-M71 的指定精度检查在同一个 [test_transport.py](checks/test_transport.py) 的 high_precision 中，使用 $P=64L$。各脚本的本轮输出保存在[回放记录](evidence/tests.txt)，不作为定理证明。含选树对照的 47 个脚本均用系统 Python 3.8 加 -BS 完整重放。
+M71 的指定精度检查在同一个 [test_transport.py](checks/test_transport.py) 的 high_precision 中，使用 $P=64L$。各脚本的本轮输出保存在[回放记录](evidence/tests.txt)，不作为定理证明。含选树、联调、精度与压缩对照的 104 个脚本的输出分批用系统 Python 3.8 加 -BS 重放并记录。
 
 运行 python3 -B checks/test_tail.py 可用分组算术检查[反例 J](barriers.md)，无需实际分配数千万条重复弧。
 
@@ -187,8 +187,285 @@ python3 -B checks/test_family.py
 - [单层求解器](checks/test_chain_solver.py) 保留一次无证书返回，用独立增广求得的最优值诊断差距。两种取树方法的结果分开记录。耗时可达数分钟。
 - [反例 N](checks/test_tree_shortcuts.py) 枚举三角形的六种顺序。在路径加匹配图中删除贡献最大的 $r$ 项，比较剩余总变差和原图总变差。
 
+- [两层联调](checks/test_integrated.py) 对 M97–103、M106、M107 合并检查。包括一段受控触发和两次从零势到流割验算的完整小图求解。参数和限制见[联调记录](integration.md)。
+
 均用 python3 -BS 加对应脚本路径运行。
 
 ## M108 的有限自适应博弈
 
 开头的 Lean 重放包含 [M108](proofs/M108_Game.lean) 的 7 条定理。可从 `escape` 回溯到 `adaptive` 和 `cascade_bound`，分别核对初始预算、整段运行和单次升级。模型与图算法的对应关系见[有限博弈证明](game.md)。
+
+## M109 的电路证明
+
+[有限电路和多次操作](proofs/M109_Ledger.lean) 的 6 条声明包含在上面的 Lean 重放中。模型边界见[欠量恒等式](ledger.md)。Python 端仍可用 checks/test_relay.py 和 checks/test_chain_relay.py 检查具体操作。
+
+## M110 与 M111
+
+[合并审计](closure.md) 和[时钟预算](clock_depth.md) 的标量与有限求和证明均包含在 Lean 重放中。两层联调使用 M99 的小块特例。M111 调整后的直接保留门槛独立于该次联调。
+
+## M112 的固定精度对照
+
+[局部机证](proofs/M112_Grid.lean) 给出五个算术引理。用 `python3 -BS checks/test_grid.py` 复核整数时钟的区间误差和舍入投影的估计，参数及适用范围见[固定精度](grid.md)。
+
+## M113 与 M114 的复核
+
+`python3 -BS checks/test_cones.py` 检查 [M113](cones.md) 的 63 组树族、2,016 轮乘权。另运行 `python3 -BS checks/test_integrated.py --cones` 取得[第二组记录](evidence/cones.txt)。[M114](windows.md) 的任意层数安装总账包含在 Lean 重放中。
+
+## M115 与 M116 的范围
+
+`python3 -BS checks/test_cube_chain.py` 验证[反例 O](cube_chain.md) 的单元和父层归并。`python3 -BS checks/test_transfer.py` 验证[反例 P](transfer.md) 的星形对照与不均匀支撑。两者的多层一般化另见正文。
+
+## M117 至 M119 的复核
+
+用 `python3 -BS checks/test_blocks.py` 检查动态连通性、平移计数、树交换与原边通知。用 `python3 -BS checks/chain_blocks.py` 单独复现[两层求解](evidence/blocks.txt)，该长运行不在 test_*.py 中。用 `python3 -BS checks/test_refresh.py` 检查[刷新见证](refresh.md)，后者未接入两层程序。
+
+## M120 的复核
+
+用 `python3 -BS checks/test_witness.py` 枚举自适应分裂和删边后的全部小割。检查强度档、重抽见证和最终割误差。程序没有快速查错功能，见[编辑数证明](witness.md)。
+
+## M121 的复核
+
+用 `python3 -BS checks/test_pack.py` 检查[森林分档](pack.md)、短描述和动态列举，具体计数见[回放记录](evidence/tests.txt)。
+
+## M122 与 M123 的复核
+
+~~~bash
+python3 -BS checks/test_snapshot.py
+python3 -BS checks/chain_snapshot.py
+~~~
+
+第一条覆盖三层非精确表示及漏掉旧根的反例。第二条是额外的长运行，使用 [M117](blocks.md) 检测器，输出见[独立记录](evidence/snapshot.txt)。[M123](streams.md) 的计数递推及 [M122](snapshot.md) 的冻结价格等式已包含在 Lean 重放中。
+
+## M124 的复核
+
+运行 `python3 -BS checks/test_rows.py`，在两层有界端口表之间传递真实样本修改。[整行刷新](rows.md) 另含提前解散的计费。小参数下有两条轨迹触发了未决条件，汇总见[联调记录](integration.md)。
+
+## 实际势步与两层抽样
+
+运行 `python3 -BS checks/test_sample_step.py` 复核[反例 R](barriers.md)和[受控联调](integration.md)第 9 节。输出逐项列在[测试记录](evidence/tests.txt)。
+
+## M125 的复核
+
+运行 `python3 -BS checks/test_bank.py`，以精确分数核对[有限博弈](bank.md)的单次请求和累计收费。
+
+## M126 的复核
+
+运行 `python3 -BS checks/test_local_rooted.py`，检查[单分量激活](local_roots.md)的小树穷举与五层请求转发。
+
+## 局部重心与整行抽样的零势运行
+
+~~~bash
+python3 -BS checks/chain_local.py --prefix
+python3 -BS checks/chain_local.py
+~~~
+
+第一条重放[抽样势步](evidence/local_prefix.txt)，第二条运行到[流割验收](evidence/local_roots.txt)，可能耗时数分钟。详见[联调说明](integration.md)第 10 节。
+
+## M127 至 M129 的复核
+
+~~~bash
+python3 -BS checks/test_pending.py
+python3 -BS checks/test_two_way.py
+python3 -BS checks/test_cohorts.py
+~~~
+
+依次检查[延迟刷新](pending.md)的顶点脚本、[双向剪枝](two_way.md)的负增量和回拉、[固定副本](cohorts.md)的剪枝后割宽。第三项仅测一个块，初末逐割核对。小参数和理论阈值的区别见各页末尾。
+
+## M130 的复核
+
+~~~bash
+python3 -BS checks/test_anchors.py
+python3 -BS checks/test_anchor_sample.py
+~~~
+
+第一条在四层森林上核对端口与真实投影，第二条在有待删样本的稠密块上核对拆开副本前后的割值。见[固定锚点](anchors.md)及[联调说明](integration.md)第 11 节。
+
+## M131 的复核
+
+运行 [串联三角形](checks/test_triangles.py) 时使用 python3 -BS checks/test_triangles.py。完整预算按叶子重数计算，激活用两类叶子代表。4、8、16 层分别枚举 32、512、131072 种辅助点归属。详见[反例 T](triangles.md)。
+
+## M132 与 M133 的复核
+
+~~~bash
+python3 -BS checks/test_pins.py
+python3 -BS checks/test_cross.py
+python3 -BS checks/test_triangles.py
+~~~
+
+[少根版](pins.md) 核对 1,000 步，含 940 次永久放出和 473 次相关层重装。[跨边版](cross.md) 核对 1,152 次最优值与跨边列举，1,112 个正得分测试步中 336 步切开多条辅助树边。最后一条还检查反例 U，在 4、8 层实例中每个分离两端的第一层基本割至少跨过 17、65 条辅助树边。所测为局部机制，未跑全部理论参数。
+
+## M134 的复核
+
+运行 python3 -BS checks/test_parallel.py 核对[并联三角形](parallel.md)的基本割价格、每层收缩和前缀跨边数约束下的最小宽度。四组小图按分支独立枚举和动态规划精确求值。
+
+## M135 的复核
+
+运行 python3 -BS checks/test_firsthop.py。用 [M113 的具体程序](checks/cones.py) 选树，128 轮逐轮验证缩小并联图上的命题。首根、代表叶子与预算取法见[首跳引理](firsthop.md)。
+
+## M136–137 的复核
+
+运行 python3 -BS checks/test_frozen.py。先对固定带符号矩阵穷举 8 点的所有排列和非空前缀，核对 322,560 次三角和界。再对 12 点多重图主动选择样本边删除，退点前核对 40,940 次割，最后在静态误差为零的平行对输入上核对 343 次割。见[退点规则](frozen.md)。[单次尝试计费](attempt.md) 的数值命题由上述 Lean 命令统一复核。
+
+## M138 的复核
+
+运行 python3 -BS checks/test_cut_graph.py。在 16 个种子上对照[物理合并图](cut_graph.md)的全割判据与实际森林和末根查询。包括部分重装、两倍以内的末图放大及阈值等号。
+
+## M139 的复核
+
+[时限证明](proofs/M139_Deadline.lean) 由统一 Lean 命令重放。按[调度说明](deadline.md)第 1 节独立核对参数指数。小图的早停验收不代表已实现这套有限调度。
+
+## M140 的复核
+
+运行 python3 -BS checks/test_fan.py，按[双星反例](fan.md)第 5 节区分缩小图的显式标根和渐近构造中的自动例外。实际锥形程序和所有整数乘权轮使用同一份图。
+
+## 静态表求解器的长回放
+
+~~~bash
+python3 -BS checks/chain_frozen.py
+python3 -BS checks/chain_frozen.py --triangle
+~~~
+
+见[联调说明](integration.md)第 12 节。长回放独立于 test_*.py 清单。
+
+## M141 的复核
+
+运行 python3 -BS checks/test_components.py 和 python3 -BS checks/test_fan.py。两者分别核对[单分量移动和重叶变体](components.md)。程序采用人工激活和小参数。
+
+## M142 的复核
+
+运行 python3 -BS checks/test_rank.py。对[扩大隔离范围的变体](rank.md)用差分约束核对边集可行性，另保留一个长环可行的例子。
+
+## M143 的复核
+
+运行 python3 -BS checks/test_slack.py。对[未取整势恢复](slack.md)分别用独立最优对偶势构造输入和实际小图倍率迭代。保留拒绝个例，核对所有返回的原图流值。
+
+## M144–150 的复核
+
+用页首的统一命令从空临时目录编译。核对[跨模块证明](chain_proof.md)时，先看 M147 的 History 和 leakage，再按 M146、M145、M144 回溯图上前提。M148 的 rows 与 M149 的 freeze 是生成前提的两种构造。M150 的 once 仍显式要求报告与静态错误总账、路径收费和失败覆盖。另可分别运行 checks 下的 test_bank.py、test_snapshot.py、test_rooted.py、test_local_rooted.py、test_cones.py、test_cut_graph.py、test_shift_dual.py 与 test_frozen.py，对照[回放记录](evidence/tests.txt)。
+
+## M151 的复核
+
+运行 python3 -BS checks/test_moments.py。另用 checks/test_diffusion.py 和 checks/test_grid.py 复查基础扫描、修剪和逐步舍入。[四阶矩证明](moments.md) 说明三次对数轮数的适用条件。八点短种子测试保留了符号间的高阶相关性。
+
+## M152–153 的复核
+
+运行 python3 -BS checks/test_flat.py。核对[单张可删表和精确缓冲](flat.md)的同批撤销、旧样本编号、输出净差及旧森林代表。另用 checks/test_frozen.py、checks/test_rows.py、checks/test_snapshot.py、checks/test_local_rooted.py 和 checks/test_unit_prune.py 复核复用的模块。两层和完全二部图使用受控样本。
+
+## M154–159 的复核
+
+~~~bash
+python3 -BS checks/test_boundary.py
+python3 -BS checks/chain_boundary.py
+python3 -BS checks/chain_boundary.py --triangle
+~~~
+
+[局部程序](checks/test_boundary.py) 以显式起点势和直接扫描复核每次恢复和异色列举，并与旧 M117 同偏移逐步对照。共 296 步、300 次同名重接，另测左边界改权。后两条是[长回放](checks/chain_boundary.py)，自动核对第 12 节旧记录中共有的计数，检查代表探测及边界计数恒等式。它们独立于 test_*.py，采用旧 M136 小参数。见[联调第 13 节](integration.md)。
+
+## M160–161 的复核
+
+~~~bash
+python3 -BS checks/test_ranked.py
+python3 -BS checks/test_cones.py
+~~~
+
+第一条使用[质量分档](ranked.md)，第二条复核原版。新规则在 63 族、2,016 轮上检查基本割、逐点树距、更新和全族均值，另做 192 组直接加权检查，其中 42 组的经中心行走计费严格大于基本割计费。额外的等距辐条图让顶层连续扩张 127 和 63 次，第二张图加入 1,024 条平行边，一次跳过 8 个秩单位。还验证每个非空档的面积和每个递归结点的收费。程序列出的五组大位长数值仅按公式比较两套参数，没有实际分配这些图。
+
+用下面的命令复现[两种联调](integration.md)第 14 节。第一段有受控的失败与删线反馈，第二段换成新读数器从零势取 1,024 个有效步。二者各自初始化。
+
+~~~bash
+python3 -BS checks/test_ranked_chain.py
+~~~
+
+## 静态路径数组和带符号退点
+
+~~~bash
+python3 -BS checks/test_paths.py
+python3 -BS checks/test_targets.py
+python3 -BS checks/chain_paths.py
+python3 -BS checks/chain_paths.py --triangle
+~~~
+
+前两项检查[选割](paths.md)与[概率事件的确定性推论](targets.md)。后两项是独立的长回放，使用小参数和显式核对，仍用原 M136 诊断表。取样率测试独立于求解回放。
+
+## 单缓冲的增量投影
+
+运行 python3 -BS checks/test_projected.py。先由两层单缓冲程序对照逐批编辑和割值，再在较大图上用 [M170](flat.md) 的关联表计算投影差分。原测试 python3 -BS checks/test_flat.py 独立保留。
+
+## 三层和四层选割
+
+运行 python3 -BS checks/test_path_layers.py。检查[多层短前缀](integration.md)中每条保留边的方向、需求和价格，并在非恒定点势下额外重装后缀。检查器还独立读取两份路径求解长回放的原图证书并核对守恒、容量、等值割和计数等式。
+
+## 从原点势提前取割
+
+~~~bash
+python3 -BS checks/test_read_cut.py
+python3 -BS checks/test_read_stage.py
+~~~
+
+[取割复核](read_cut.md) 对比小图枚举值，另在零费用扰动下实际做 M102 势更新。两项都只检查割的读出。完整流的验收另见[联调记录](integration.md)。
+
+## 点高剪枝、标量分解与末图运输
+
+~~~bash
+python3 -BS checks/test_heights.py
+python3 -BS checks/test_scalar.py
+python3 -BS checks/test_terminal.py
+python3 -BS checks/test_paired_scalar.py
+~~~
+
+前三项分别核对[点高](heights.md)、[独立检查](checkpoints.md)和[运输证书](terminal.md)。第四项用两层平行组检查实际退点及末图满载边界。下列耗时较长的入口单独记录，不计入常规测试脚本数。
+
+~~~bash
+python3 -BS checks/chain_delta.py
+python3 -BS checks/chain_delta.py --triangle
+python3 -BS checks/chain_terminal.py
+python3 -BS checks/chain_scalar.py
+~~~
+
+[第 16–17 节](integration.md) 说明各入口分别采用的抽样方式、静态划分和末图测试。检查器重新读取原图流割证书并核对关键计数。它不重播中间状态。
+
+## 合并条件与逐批执行记录
+
+运行 python3 -BS checks/test_prefix_work.py 检查 [M186–189](prefix_work.md) 的改缓存、重建和窗口计数。运行 python3 -BS checks/test_moments.py 与 python3 -BS checks/test_scalar.py 对照 M190–195 的小图分支和精确矩。M196 的参数算术由全量 Lean 重编译检查。测试中的小窗口只核验局部行为。
+
+运行 `python3 -BS checks/test_size.py` 检查 [M196](prefix_work.md) 的整数停机边界、窗口、整除和缓冲。另用 $S=2^b$ 在 $b$ 穿过二次幂时检查 $(q,d,\log_2 J)$。这些算术检查不检验图构造的隐含常数。
+
+运行 `python3 -BS checks/test_levels.py` 对照 [M197–200](sweep_cut.md) 的逐水平等式、割宽、大小、捕获量和降序扫描的返回值。
+
+运行 `python3 -BS checks/test_epoch_reset.py` 检查改缓存后立即全读、连续全读和强制从零势重装的分账。阶段切换由测试指定。
+
+运行 `python3 -BS checks/test_static_node.py` 对照 [M201–215](static_node.md) 的精确条件概率、分割优先级、误收路径与多次外端口剪枝。
+
+## 分区、安装与存活森林
+
+~~~bash
+python3 -BS checks/test_cone_record.py
+python3 -BS checks/test_layer_record.py
+python3 -BS checks/test_record_chain.py
+~~~
+
+[M216–234](tree_record.md) 的第一组测试从程序输出的记录复算各锥、停止比较、后序负载和整行费用。第二组在两层精确商图上核验删边、重定根、梯度改动和指定移势。两者都用慢速独立计算作对照。全族整数乘权继续运行 checks/test_ranked.py。
+
+第三组对受控失败和 1,024 步零势前缀中实际新建的每一轮树做同样的记录复核。每段单独清空树族缓存。
+
+## 一棵执行树的核对
+
+运行 `python3 -BS checks/test_execution.py`。用精确分数核对 [M235–248](execution.md) 的逐层费用和扰动隔离，再对两层程序逐次验证硬币位置、整族均值与恢复费用。M249–253 的分布等式由全库 Lean 重放检查，图上分支另见 `python3 -BS checks/test_static_node.py`。
+
+运行 `python3 -BS checks/test_unit_gap.py`。对 320 个有向图按二次幂范围扰动，检查 [M143 的单位换流版](slack.md) 的散度、费用分离、原费用符号和最终流割。此处用独立增广法给出参考势，不运行动态阶段。
+
+另运行 `python3 -BS checks/chain_gap.py` 对照 [第 19 节长回放](integration.md) 与 [原始输出](evidence/gap_single.txt)。该脚本独立于 `test_*.py` 清单，`validate.py` 会另行检查已记录的流割等值与分支计数。
+
+运行 `python3 -BS checks/test_table_log.py` 核对 [M263–278](table_work.md) 对应的跨层传递、点高剪枝、同批取消与缓冲刷新。容量 200 时出现一次预期拒绝，详见第 7 节。
+
+运行 `python3 -BS checks/test_packing.py` 核对 [M279–280](table_work.md) 第 8 节。检查 165 组对数规模、825 个窗口取整边界、353 次非全保留的取样率和 30,183 个档位。规模与历史为合成输入。
+
+## 重新执行并比对
+
+[重放脚本](checks/recheck.py) 依次执行现行测试，并与 [Python 输出](evidence/tests.txt) 逐行比较。可用多个进程。加 full 选项还执行[第 20 节](integration.md)完整倍率回放，耗时明显更长。程序只读记录。只执行 validate.py 会核对清单、文档引用、声明名及保存的流割证书，不会重新运行这些求解器。参考环境为 Python 3.8，随机序列和集合遍历顺序随版本而变。
+
+~~~bash
+python3 -BS checks/recheck.py --jobs 6
+python3 -BS checks/recheck.py --jobs 6 --full
+python3 -BS checks/chain_last.py
+~~~

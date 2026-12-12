@@ -1,13 +1,93 @@
 """Verify local links, line references, and coverage of recorded checks."""
+from ast import literal_eval
 import csv
 import re
-from lean import ROOT, ALLOWED, declarations
+from lean import ROOT, ALLOWED, declarations, dependencies
 from index import modules, render
 
 
 def evidence(name):
     with (ROOT / 'evidence' / name).open() as f:
         return list(csv.DictReader(f, delimiter='\t'))
+
+
+def certificate(name, n, arcs, record=None):
+    if record is None:
+        record = (ROOT / 'evidence' / (name+'.txt')).read_text().strip()
+    prefix = 'zero start, stage, certificate, counts '
+    assert record.startswith(prefix)
+    stage, tail = record[len(prefix):].split(' ',1)
+    int(stage)
+    solution, data = tail.split(') [',1)
+    value, flow, side = literal_eval(solution+')')
+    assert type(value) is int and value >= 0 and len(flow) == len(arcs)
+    assert side <= set(range(n)) and 0 in side and n-1 not in side
+    balance = [0]*n
+    cut = 0
+    for x,(u,v,cap) in zip(flow,arcs):
+        assert type(x) is int and 0 <= x <= cap
+        balance[u] += x
+        balance[v] -= x
+        if u in side and v not in side:
+            cut += cap
+    assert cut == value and balance == [value]+[0]*(n-2)+[-value]
+    stats = dict(literal_eval('['+data))
+    assert all(stats[k]>0 for k in ('move0','move1','move2','redraw0','redraw1',
+                                    'overflow','weight'))
+    if name.startswith(('integrated_', 'cones_')):
+        assert all(stats[k]>0 for k in ('activation','nonzero','packs','split','prune','evict','carry'))
+    else:
+        assert stats['probes'] == stats['marks']+2*stats['reported']
+        assert stats['pieces'] == stats['blocks']+stats['boundary']
+        assert stats['reverse']>0
+        if name.startswith('scalar_'):
+            for i in ('0_', '1_'):
+                assert stats[i+'nodes'] >= stats[i+'exact'] == stats[i+'accepted'] > 0
+                assert stats[i+'checks'] > stats[i+'rejects'] > 0
+                assert stats[i+'averages'] > 0 and stats[i+'sweeps'] > 0
+            assert stats['double']==0
+        else:
+            assert stats['double']>0
+        if name.startswith(('term_','scalar_','gap_')):
+            assert stats['augmentations'] > 0 and stats['routed'] > 0
+        if name.startswith('gap_'):
+            assert int(stage)==17 and all(stats[k]>0 for k in ('0_compressed','1_compressed'))
+        if name.startswith(('term_','delta_')):
+            for i in ('0_', '1_'):
+                assert all(stats[i+k]>0 for k in ('degree_scans','refresh','compressed','budget'))
+                assert stats[i+'cancel']<=stats[i+'released']
+    print(name, 'flow = cut =', cut, 'moves', sum(stats['move'+str(i)] for i in range(3)))
+
+
+def last_certificate(name,n,arcs,seed):
+    data = (ROOT/'evidence'/('last_'+name+'.txt')).read_text().splitlines()
+    assert len(data)==4
+    prefix = 'n, arcs, seed, b, stages, resets '+str(n)+' '+str(arcs)+' '+str(seed)+' '
+    assert data[0].startswith(prefix)
+    b,stages,resets = map(int,data[0][len(prefix):].split())
+    assert b>=4 and stages==12*b+1 and 0<=resets<=stages
+    prefix = 'value, flow, side '
+    assert data[1].startswith(prefix)
+    num, lists = data[1][len(prefix):].split(' ',1)
+    left,right = lists.split('] [')
+    value = int(num)
+    flow,side = literal_eval(left+']'),set(literal_eval('['+right))
+    assert 0 in side and n-1 not in side and side<=set(range(n))
+    assert value>=0 and len(flow)==len(arcs)
+    bal = [0]*n
+    for (u,v,w),x in zip(arcs,flow):
+        assert type(x) is int and 0<=x<=w
+        bal[u]+=x
+        bal[v]-=x
+    assert bal==[value]+[0]*(n-2)+[-value]
+    assert sum(w for u,v,w in arcs if u in side and v not in side)==value
+    stats = dict(literal_eval(data[3]))
+    assert all(type(v) is int and v>=0 for v in stats.values())
+    assert all(stats[key]>0 for key in ('move0','move1','move2','redraw0','redraw1',
+                                        'promote','overflow','weight','blocks','reported'))
+    steps = sum(stats['move'+str(i)] for i in range(3))
+    assert data[2]=='audited steps '+str(steps)
+    print('last_'+name,'flow = cut =',value,'stages',stages,'moves',steps)
 
 
 def main():
@@ -41,15 +121,34 @@ def main():
     files = modules()
     for p in files:
         assert not p.is_symlink()
-        assert all(name.startswith('Mathlib.') for name in
-                   re.findall(r'^import (\S+)', p.read_text(), re.M)), p
+        dependencies(p, files)
     expected = [(p.stem.split('_')[0], kind, name)
                 for p in files for kind, name, _ in declarations(p)]
     rows = evidence('axioms.tsv')
     assert [(r['module'], r['kind'], r['declaration']) for r in rows] == expected
     assert all(set(r['axioms'].split(', ')) <= ALLOWED | {'none'} for r in rows)
     assert len(expected) == len({name for _, _, name in expected})
-    print(f'OK: {count} active links, {len(files)} modules, {len(rows)} public declarations')
+    tests = (ROOT / 'evidence' / 'tests.txt').read_text()
+    names = re.findall(r'^checks/test_\w+\.py$',tests,re.M)
+    assert names == sorted('checks/'+f.name for f in (ROOT/'checks').glob('test_*.py'))
+    single = [(0,1,3)]
+    triangle = [(0,1,4),(1,2,2),(0,2,1)]
+    last_certificate('single',2,single,111)
+    integrated = tests.split('checks/test_integrated.py\n',1)[1].split('\n\n',1)[0]
+    cones = (ROOT / 'evidence' / 'cones.txt').read_text().strip()
+    for version,group in (('integrated',integrated), ('cones',cones)):
+        trace,one,three = group.splitlines()
+        tag = 'controlled entry '
+        assert trace.startswith(tag)
+        assert literal_eval(trace[len(tag):]) == [('weight',1),('failure',1),('alerts',(0,1)),
+                                                ('weight',0),('overflow',0)]
+        certificate(version+'_single',2,single,one)
+        certificate(version+'_triangle',3,triangle,three)
+    for version in ('paths', 'delta', 'term', 'scalar', 'gap'):
+        certificate(version+'_single',2,single)
+    for version in ('paths','delta'):
+        certificate(version+'_triangle',3,triangle)
+    print(f'OK: {len(names)} recorded test scripts, {count} active links, {len(files)} modules, {len(rows)} public declarations')
 
 
 if __name__ == '__main__':

@@ -1,0 +1,11 @@
+terminal price / true width 1669/416
+terminal price / true width 1669/416
+terminal price / true width 1669/416
+terminal price / true width 1669/416
+terminal price / true width 1669/416
+terminal price / true width 1669/416
+terminal price / true width 1669/416
+terminal price / true width 1669/416
+terminal price / true width 1669/416
+terminal price / true width 1669/416
+next stage, sampled moves, redraws -71 10 32 64

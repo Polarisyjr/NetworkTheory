@@ -9,7 +9,7 @@ def bounds(d,c):
     return (z-1).bit_length()
 
 
-def exhaustive(d,c,J=8):
+def exhaustive(d,c,J=8,raw_gap=None):
     b = bounds(d,c)
     B = 1<<b
     T = B**48
@@ -25,7 +25,13 @@ def exhaustive(d,c,J=8):
     f = [0]*m
     w = [0]*m
     count = 0
-    for k in range(-4*b,8*b+1):
+    first,last = -4*b,8*b
+    if raw_gap is not None:
+        assert raw_gap >= 1 and raw_gap & (raw_gap-1) == 0
+        first = -(max(w for _,_,w in c)*mass(d)).bit_length()
+        last = (512*b*m-1).bit_length()-(raw_gap.bit_length()-1)
+        assert -4*b <= first <= last <= 8*b
+    for k in range(first,last+1):
         if sum(v*z for v,z in zip(d,y))<0:
             y = [0]*n
         scale = 1<<(48*b+k)
@@ -52,6 +58,8 @@ def exhaustive(d,c,J=8):
         else:
             raise AssertionError('step limit')
     assert max(y[x]-y[v]-z*T for x,v,z in c)<=T//B**16
+    if raw_gap is not None:
+        return y,T,count,first,last
     # Multiply by 1/(1+B^-16). All costs are at least one.
     den = T*(B**16+1)
     z = rounding(d,[q*B**16 for q in y],den)

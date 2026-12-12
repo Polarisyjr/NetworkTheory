@@ -2,7 +2,7 @@
 
 [单链合并稿](single_chain.md) · [局部机证](proofs/M107_Balls.lean) · [树族回放](checks/test_bfs_tree.py) · [静态分解的替代](diffusion.md) · [强参数版](optimized.md)
 
-**选择。** 若只追求 $m^{1+o(1)}$，可以把 M104 的静态树族也展开。下文利用 AKPW 的分尺度收缩思路和整数乘权。背景见 <https://www.cs.cmu.edu/~glmiller/Publications/Papers/spaa31r-blelloch.pdf> 第 5 节以及 <https://arxiv.org/pdf/2601.09139> 附录 C。这里允许更大的伸展，适合希望只看基本操作的读者。M105 的较强指数仍采用多对数平均伸展的静态算法。
+**选择。** 若只追求 $m^{1+o(1)}$，可以把 M104 的静态树族也展开。下文利用 AKPW 的分尺度收缩思路和整数乘权。背景见 <https://www.cs.cmu.edu/~glmiller/Publications/Papers/spaa31r-blelloch.pdf> 第 5 节以及 <https://arxiv.org/pdf/2601.09139> 附录 C。这里允许更大的伸展，适合希望只看基本操作的读者。[M113](cones.md) 给出强参数版所需的显式加权最短路构造，也沿用第 2 节的整数乘权。
 
 ## 1　广搜造树
 
@@ -18,7 +18,11 @@
 $$
  D_i\le(2R+1)D_{i-1}+2R q^{i+1}.
 $$
-取 $M\ge2R+1,2q$，可取 $M=q\,\mathrm{polylog}(N)$，展开几何级数得 $D_i\le2q M^{i+1}$。档 $h$ 的 $p_h^0$ 条原边中，在进入第 $i\ge h$ 轮时至多 $p_h^0 q^{-(i-h)}$ 条未并入。按首次并入时刻计算，该轮增加的树路长度除以原边长度之和至多
+取 $M\ge\max(2R+1+q,2q)$，可取 $M=q\,\mathrm{polylog}(N)$。用更强的归纳式 $D_{i-1}\le2qM^i-q^{i+1}$，初始 $D_{-1}=0\le q$。代入递推得
+$$
+ D_i\le 2q(2R+1)M^i-q^{i+1}\le2qM^{i+1}-q^{i+2},
+$$
+最后用 $M-(2R+1)\ge q$ 和 $q^{i+1}\le qM^i$。机证 all_scales 的数组以零为起点，数组位置 $i$ 对应这里的 $D_{i-1}$。档 $h$ 的 $p_h^0$ 条原边中，在进入第 $i\ge h$ 轮时至多 $p_h^0 q^{-(i-h)}$ 条未并入。按首次并入时刻计算，该轮增加的树路长度除以原边长度之和至多
 $$
  p_h^0 q^{-(i-h)}\,2qM^{i+1}/q^h=2p_h^0 q M (M/q)^i.
 $$

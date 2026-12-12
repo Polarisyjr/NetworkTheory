@@ -3,6 +3,13 @@ exhaustive labels and cut checks, accepted 450 215
 dense layered widths, order and max label 1026 5
 prescribed trajectories, pre-build exits 48 14
 
+checks/test_anchor_sample.py
+stale width, true width, direct after eviction 0 110 233
+physical split [('born', 1355), ('cut_group', 2), ('cuts', 262142), ('double', 0), ('flush', 6), ('ghost_time', 1729), ('moved_including_pending', 123), ('retire', 1)] [('boundary', 19), ('deletes', 221), ('negative', 174), ('ports', 221), ('push', 21952), ('starts', 512), ('trims', 1), ('up', 8192), ('variation', 43248), ('volume', 512)]
+
+checks/test_anchors.py
+4 levels [('activation', 396), ('births', 117187), ('checks', 384), ('cut_group', 4315), ('double', 616), ('epochs', 6), ('evicted', 8612), ('excess', 103968), ('exposed', 9013), ('groups', 493), ('intact_moves', 28017), ('nonzero', 1483), ('renamed', 633), ('requests', 2153), ('retired', 3744), ('samples', 78), ('suffix', 18), ('table_edits', 106037)]
+
 checks/test_averaging.py
 H, m, next stage bound / K 128 8713 25/68
 H, m, next stage bound / K 256 17417 25/132
@@ -26,6 +33,12 @@ n, early, steps 309 False [11384, 300, 0, 0, 0, 0, 0, 0, 0]
 exact calls (open uses full M51) Counter({'weak': 502, 'cut': 86})
 OK: 120 clock histories, 100 independently enumerated exact flows
 
+checks/test_bank.py
+depth, K, R, J, failures, forced pass, states, worst escape 2 2 3 216 140 66 93 9277573471/19327352832
+depth, K, R, J, failures, forced pass, states, worst escape 3 2 5 3000 376 176 225 26639488482688247/131072000000000000
+depth, K, R, J, failures, forced pass, states, worst escape 3 4 1 240 724 26 408 36846538812851359/7205759403792793600
+depth, K, R, J, failures, forced pass, states, worst escape 2 22 2 150 292 0 185 5061831202674215895517485266990596873022354779785711508469983005181157/1413477651822707463666638000594334812661987117500495166497284961034095820800000000
+
 checks/test_batches.py
 forced waves, merges, joint steps, incidence 64 63 178 1074
 current and failed boundary checks 7130 934
@@ -34,6 +47,16 @@ prescribed start, real waves, merges, joint steps 2 1 24
 
 checks/test_bfs_tree.py
 tree-family instances, rounds, exceptions, path survivors 25 294 16 126
+
+checks/test_blocks.py
+edge edits, promotions, replacements 8000 657 840
+vertices, tolerance, forced, counters 12 3 2158 [('blocks', 318), ('events', 11185), ('exclude', 53), ('pieces', 1831), ('reported', 5701)]
+vertices, tolerance, forced, counters 18 4096 330 [('blocks', 1023), ('events', 45007), ('exclude', 255), ('pieces', 6535), ('reported', 10589)]
+
+checks/test_boundary.py
+left-boundary weight, whole-tree shift and parent-only hit OK
+steps, named relinks, forced, pieces, reports, probes 119 120 1248 1156 3035 9487
+steps, named relinks, forced, pieces, reports, probes 177 180 181 2321 4707 15027
 
 checks/test_butterfly.py
 all cuts, live endpoint checks, without alert 1939 6485 6227
@@ -55,6 +78,18 @@ checks/test_closure.py
 dynamic closure tests, strict reductions with retained rows 5000 268
 sum of selected peaks, all peaks, builds, exits without seeds, joint moves [41, 54, 18, 28, 3]
 
+checks/test_cohorts.py
+one dense block [('born', 1725), ('cross', 35), ('cuts', 65534), ('flush', 12), ('ghost_time', 5761), ('internal', 16), ('retire', 2)] [('boundary', 35), ('deletes', 413), ('down', 2048), ('negative', 87), ('ports', 413), ('push', 11660), ('starts', 3072), ('trims', 1), ('up', 17920), ('variation', 27728), ('volume', 1024)]
+
+checks/test_components.py
+M141 [('checked', 31155), ('empty', 2604), ('level0', 303), ('level1', 156), ('level2', 110), ('level3', 71), ('redrawn', 115), ('release', 401), ('skip', 44), ('terminal', 124)]
+
+checks/test_cone_record.py
+graphs, splits, bridges, zero arcs, corruptions rejected 90 857 1081 948 5
+
+checks/test_cones.py
+families, rounds, subproblems, long bridges, growth steps 63 2016 29739 23078 4
+
 checks/test_conflicts.py
 feasible, separated, forced arcs, contracted cases 603 125 621 475
 150 stages, checks, actual separating steps, largest residual graph 90 7 5
@@ -65,6 +100,9 @@ m, normalized path bound, anchor, updates 2 0.475248 1.0 6913
 m, normalized path bound, anchor, updates 50 0.633933 0.642646 266863
 OK: 3 full histories, 30 two-step diagnostics
 
+checks/test_cross.py
+M133 {'queries': 1152, 'steps': 1112, 'multi': 336, 'deep': 580}
+
 checks/test_crossing.py
 large-parameter inequalities checked 110
 r, paired stage steps, relative width, different pair moves 16 (43678, 1048, 788) 3.6434 1
@@ -74,6 +112,14 @@ r, paired stage steps, relative width, different pair moves 4096 (43726, 1032, 1
 r, paired stage steps, relative width, different pair moves 8192 (61838, 1174, 2292) 3.1009 8
 r, paired stage steps, relative width, different pair moves 16384 (87450, 1368, 3086) 3.0997 16
 r, paired stage steps, relative width, different pair moves 32768 (123674, 1632, 4212) 3.0958 32
+
+checks/test_cube_chain.py
+dimension, children, block, two gaps 8 16 256 20 18
+vertices, edges before and after coalescing 256 32768 16384
+singleton ratios at depths 1..6 8 64 512 4096 32768 262144
+
+checks/test_cut_graph.py
+M138 {'cuts': 44704, 'monotone': 20320, 'none': 861, 'found': 547, 'tie': 82}
 
 checks/test_cut_sweep.py
 three-vertex history: zero forward budget, second sweep over limit
@@ -99,40 +145,146 @@ r, reduced first-stage steps and final middle flow 32 (250211, 0.00079663)
 checks/test_diffusion.py
 49 exact projection trials, sweeps, averages, trim volume 53 1267 8
 
+checks/test_epoch_reset.py
+reads, steps, ticks, cumulative edits 4 3 6 [2, 4, 6]
+
 checks/test_escalation.py
 levels, states, optimal escape probability 1 112 1913251180722100607863/136157723851059414171648
 levels, states, optimal escape probability 2 500 2678106502320733869522969241347057877/280020493821270852496333553386496458752
 levels, states, optimal escape probability 3 1320 76929160267479245457653834247210202179920683/45767394835140191741258800483168902019603759104
 
+checks/test_execution.py
+intermediate state checks [('coins', 5484), ('eligible', 1300), ('forced', 1371), ('masks', 32904)]
+seeds, ties, synthetic misses 13824 276 300
+actual two-level prefix 229 [('coins', 12), ('exit', 1), ('forced', 1), ('pass', 5), ('redraw', 7), ('restored', 3)]
+
 checks/test_family.py
 OK: 140 exact tree quality comparisons, disconnected and crossing tests
+
+checks/test_fan.py
+fan, depth, rounds, windows, min roots, widths 2 3 576 [73, 21, 1] 5 10 30
+fan, depth, rounds, windows, min roots, widths 2 4 1104 [242, 97, 29, 1] 4 8 47
+fan, depth, rounds, windows, min roots, widths 3 3 1088 [106, 32, 1] 4 8 41
+M141 heavy leaves
+fan, depth, rounds, windows, min roots, widths 2 3 176 [97, 33, 5] 5 6 30
+fan, depth, rounds, windows, min roots, widths 2 4 336 [284, 118, 38, 4] 4 5 47
+fan, depth, rounds, windows, min roots, widths 3 3 304 [124, 41, 4] 4 5 41
+
+checks/test_firsthop.py
+depth 8 branches 8 rounds 32 max ceil load ratio 36
+depth 8 branches 8 rounds 64 max ceil load ratio 36
+depth 8 branches 16 rounds 32 max ceil load ratio 36
+
+checks/test_flat.py
+two layers, cuts, representative changes, refreshes with old roots 1426 1 5
+upper and lower builds, releases, cancelled, ghost hits 5 5 988 2 41
+retained exact buffer, then deletion and endpoint replacement 247 172
+simple bipartite graph, input, output, checks, releases 4096 2048 1024 30
+
+checks/test_frozen.py
+ordered prefixes 322560
+stress cuts 40940 21 deletions, 12 retired [('blocks', 1), ('budget', 1), ('deleted_samples', 21), ('error', 1), ('ghost_hits', 20)]
+exact static pairs, cuts 343 [('blocks', 138), ('budget', 15), ('capped', 6), ('carry', 903), ('deleted_samples', 48), ('ghost_hits', 32), ('reinsert', 909)]
+
+checks/test_grid.py
+tick sends, odd remainders 2022 1054
+rounded errors, good projections, sweeps, averages 70 92 6 103
 
 checks/test_groups.py
 seeds, initial square cost, total after merging and splitting 256 512 3560
 100 input potentials, moves and joint moves 19200 83
+
+checks/test_heights.py
+outside port trim, crossing count, ticks, forced full height 8 1 590 2080
+smooth, small histories, stable checks, audited ticks 2079 144 186 82802
+signed targeted deletes, stats 22 [('boundary', 8), ('checked_ticks', 515), ('down', 30), ('loss', 0), ('negative', 5), ('peak', 513), ('trims', 1), ('up', 15420), ('volume', 30)]
+parallel degree, erasures, weighted scans 4096 1025 1581056
+one dense block [('born', 990), ('cross', 56), ('cuts', 65534), ('flush', 4), ('ghost_time', 2147), ('internal', 16), ('retire', 2)] [('boundary', 56), ('loss', 0), ('negative', 28), ('peak', 734), ('trims', 1), ('up', 687616), ('volume', 1024)]
+stress cuts 40940 21 deletions, 12 retired [('blocks', 1), ('budget', 1), ('deleted_samples', 21), ('error', 1), ('ghost_hits', 20)]
+exact static pairs, cuts 343 [('blocks', 138), ('budget', 15), ('capped', 6), ('carry', 903), ('deleted_samples', 48), ('ghost_hits', 32), ('reinsert', 909)]
+incremental two-level projection [('born', 834), ('dirty', 1533), ('exposed', 1), ('published', 1515), ('removed', 698), ('visits', 2)]
+two layers, cuts, representative changes, refreshes with old roots 1426 1 5
+upper and lower builds, releases, cancelled, ghost hits 5 5 988 2 41
 
 checks/test_hot.py
 quotient checks, nonempty 240 238
 70 dynamic tests, moves, queries, joint moves 14331 32 3
 M65, full quotient phases, moves 6 12030
 
+checks/test_integrated.py
+controlled entry [('weight', 1), ('failure', 1), ('alerts', (0, 1)), ('weight', 0), ('overflow', 0)]
+zero start, stage, certificate, counts 0 (3, [3], {0}) [('activation', 1028), ('carry', 878), ('cuts', 216799), ('evict', 814), ('move0', 53115), ('move1', 26125), ('move2', 28618), ('nonzero', 22750), ('overflow', 4984), ('packs', 43661), ('promote', 309), ('prune', 1061), ('redraw0', 163), ('redraw1', 537), ('samples', 26224), ('split', 84314), ('weight', 977)]
+zero start, stage, certificate, counts -2 (3, [2, 2, 1], {0, 1}) [('activation', 2177), ('carry', 3949), ('cuts', 1810457), ('evict', 2244), ('move0', 218029), ('move1', 82638), ('move2', 51938), ('nonzero', 69038), ('overflow', 24428), ('packs', 110320), ('promote', 334), ('prune', 2518), ('redraw0', 160), ('redraw1', 464), ('samples', 73543), ('split', 445132), ('weight', 2538)]
+
+checks/test_layer_record.py
+two-level moves and selector checks [('hit', 775), ('local0', 278), ('local1', 260), ('quiet', 821), ('reversed', 458), ('terminal', 260)]
+
 checks/test_layers.py
 independent layer rows: 300
 OK: 180 ellipsoid inclusions, 12 adversarial aggregates, 100 residual lifts
 120 enumerated cuts + tower/comb/retry: Counter({'flow': 471, 'cut': 151, 'separator': 8})
+
+checks/test_levels.py
+[('equal floor', 1), ('negative', 470), ('scans', 1453), ('skipped bad', 1), ('tie', 290)]
 
 checks/test_local.py
 kernel certificates, independent original cuts 251 240
 arbitrary starting potentials, steps, kernel steps, peak 120 14858 7745 7
 M65 example, full phases 6 8699
 
+checks/test_local_rooted.py
+recursive trees n=2..5, histories, sides, large detachments 7135 17855 3917
+12 five-level runs [('activation', 1382), ('excess', 43708), ('fresh', 3832), ('install', 245), ('nonzero', 8806), ('old', 5381), ('renamed', 2284), ('requests', 9213), ('samples', 245), ('sides', 31402), ('table_edits', 52057)]
+
 checks/test_masked.py
 N, L, final log bound, anchor upper 1073741824 4294967320 88604589 0.03723335201357259
 OK: 182 grouped parameter checks, 5000 local barriers (no full run)
 
+checks/test_moments.py
+quadratic signs, four-point marginals, rounded decisions 128 70 384
+conditional laws, average, sweep, rounded differences, high average mass 12 1204 332 352 10
+
 checks/test_ordered.py
 retained heavy singleton, output edits 0
 72 chains, layer splits, heavy splits, old and new endpoint moves 7830 0 12477 4982
+
+checks/test_pack.py
+adaptive forest sequences 24 [('changed', 749), ('codes', 61648), ('cuts', 35520), ('deletions', 3124), ('listed', 2807), ('repairs', 17), ('tokens', 55)]
+
+checks/test_packing.py
+packing sizes, rounding, sparse probabilities, band indices 165 825 353 30183
+log2 S, depth cap, log2 k, log2 P0 [(64, 2, 48, 272), (1024, 5, 250, 324), (16384, 15, 1162, 374), (262144, 51, 5220, 426)]
+
+checks/test_paired_scalar.py
+upper [('accepted', 8), ('paired', 8), ('degree_scans', 529344), ('budget', 0), ('released', 93), ('refresh', 1)]
+lower [('accepted', 2), ('paired', 2), ('degree_scans', 177216), ('budget', 0), ('released', 30), ('refresh', 0)]
+terminal [('routed', 6), ('violated', 6)]
+
+checks/test_parallel.py
+prefix 4 ordinary branches 4 crossing budget 2 floor(minimum/top) 136
+prefix 4 ordinary branches 16 crossing budget 8 floor(minimum/top) 100
+prefix 8 ordinary branches 8 crossing budget 4 floor(minimum/top) 6684672
+prefix 8 ordinary branches 16 crossing budget 8 floor(minimum/top) 5767168
+
+checks/test_path_layers.py
+depth, steps by layer, sides, reversed, cuts, extra suffix rebuilds 3 [40, 20, 20, 48] 439 15 14847 6
+depth, steps by layer, sides, reversed, cuts, extra suffix rebuilds 4 [43, 18, 18, 27, 22] 499 19 17274 6
+
+checks/test_paths.py
+all recursive trees orders, requests, sides, reverse, heavy 9522 37762 85514 6572 6272
+random histories [('center_scan', 7601), ('extend', 2290), ('heavy', 338), ('hits', 2315), ('push', 3253), ('requests', 2370), ('retag', 1731), ('reverse', 8522), ('scanned', 19142), ('sides', 38299), ('silent', 135), ('split', 1222), ('stale', 3253)]
+path vertices, max switches, stats 32768 15 [('center_scan', 1269809), ('extend', 32767), ('heavy', 13653), ('push', 65532), ('retag', 223922), ('scanned', 1941575), ('split', 32766), ('stale', 65532)]
+
+checks/test_pending.py
+row limit 48 [('cuts', 41205), ('deletes', 990), ('flush', 35), ('ghost', 24842), ('repair', 11), ('retire', 10), ('witness_bits', 2913)]
+row limit 96 [('cuts', 41205), ('deletes', 990), ('flush', 36), ('ghost', 25372), ('retire', 10), ('witness_bits', 0)]
+
+checks/test_pins.py
+M132 [('deep', 433), ('deleted', 681), ('empty', 5424), ('moved', 1833), ('pins', 940), ('redraw_over_pin', 473), ('steps', 1000), ('terminal', 420)]
+
+checks/test_prefix_work.py
+depth, steps, changes, reports 2 229 458 885 install, redraw, spill, net, fresh [(36, 3, 16, 882, 201), (68, 4, 28, 796, 73)]
+depth, steps, changes, reports 3 256 401 3118 install, redraw, spill, net, fresh [(36, 0, 24, 2074, 231), (65, 0, 29, 977, 6), (100, 0, 35, 668, 1)]
 
 checks/test_project.py
 parallel alternatives, layers active/all: [9, 2]
@@ -141,6 +293,12 @@ parallel alternatives, best active/all: [9, 2]
 comb k=32, smooth from zero: flow 2
 comb k=32, best from zero: flow 2
 random graph checks: Counter({'steps': 5436, 'flow': 3422, 'cut': 1578})
+
+checks/test_projected.py
+incremental two-level projection [('born', 834), ('dirty', 1533), ('exposed', 1), ('published', 1515), ('removed', 698), ('visits', 2)]
+two layers, cuts, representative changes, refreshes with old roots 1426 1 5
+upper and lower builds, releases, cancelled, ghost hits 5 5 988 2 41
+projection steps, lookup count, stats 103 54480 [('born', 4108), ('dirty', 16957), ('exposed', 2026), ('published', 23736), ('removed', 2060), ('visits', 13762)]
 
 checks/test_promote.py
 settlements, partial terminal sets, projected passes 3000 2366 1684
@@ -151,6 +309,39 @@ sorted-prefix checks, support flips 10000 5474
 full-cut checks, support flips, rereads 768 257 2910
 prescribed starts, steps, flips 30 1939 32
 zero-start geometric phases 3 28
+
+checks/test_rank.py
+M142 [('forest', 1720), ('rejected', 14660), ('subsets', 16380)]
+length six [('cyclic', 1), ('forest', 62), ('subsets', 63)]
+
+checks/test_ranked.py
+direct weighted row checks, strict route slack 192 42
+spokes, parallel extras, forced grows, largest rank jump 128 0 127 1
+spokes, parallel extras, forced grows, largest rank jump 64 1024 63 8
+p bits, old P, new P 8 11840704 5364928
+p bits, old P, new P 16 80296128 25181376
+p bits, old P, new P 32 588402880 117024960
+p bits, old P, new P 64 4498686144 537259200
+p bits, old P, new P 128 35169820864 2435932352
+rank drops [0, 1, 2, 3, 4, 5, 6, 7]
+families, rounds, subproblems, long bridges, growth steps 63 2016 29739 23078 4
+
+checks/test_ranked_chain.py
+controlled entry [('weight', 1), ('failure', 1), ('alerts', (0, 1)), ('weight', 0), ('overflow', 0)]
+prefix 1024 stage -88 [('move0', 431), ('move1', 171), ('move2', 422), ('double', 12), ('all_cuts', 3619), ('reported', 12647), ('weight', 6), ('redraw0', 0), ('redraw1', 0), ('overflow', 95), ('nonzero', 961), ('boundary', 9349), ('probes', 64858)]
+
+checks/test_read_cut.py
+half-open bin boundaries 62208
+left-label cuts [('full', 70), ('instances', 480), ('negative', 446), ('raw', 960), ('tree_rejected', 220), ('without_tree', 440)]
+
+checks/test_read_stage.py
+zero jitter, exponents, steps, side, capacity -29 8 25175 [0, 1] 2
+
+checks/test_record_chain.py
+controlled entry [('weight', 1), ('failure', 1), ('alerts', (0, 1)), ('weight', 0), ('overflow', 0)]
+verified rows and splits 20 40
+prefix 1024 stage -88 [('move0', 431), ('move1', 171), ('move2', 422), ('double', 12), ('all_cuts', 3619), ('reported', 12647), ('weight', 6), ('redraw0', 0), ('redraw1', 0), ('overflow', 95), ('nonzero', 961), ('boundary', 9349), ('probes', 64858)]
+verified rows and splits 208 848
 
 checks/test_redistribute.py
 arbitrary stale residuals, passed, unresolved, isolated risk 39 2961 0
@@ -167,6 +358,11 @@ comb, supplied complementary masks: [(1, 2, 'separator', 1), (3, 4, 'flow', 1)]
 comb, BFS budget phases: 1
 OK: 5000 blocking graphs, shared prefix, 600 witnesses, 120 outer runs
 
+checks/test_refresh.py
+unrefreshed parallel cut, true and sampled 674 0
+degree bound, repairs, cuts, distinct witness tokens, max relative error 48 647 79048 178309 0.5758
+degree bound, repairs, cuts, distinct witness tokens, max relative error 96 11 79048 3057 0.619
+
 checks/test_relay.py
 ideal 6, received without and with retirement credit 0 8
 time intervals, wires removed, pushes, alerts 47356400 970 8183 1712
@@ -182,6 +378,19 @@ changing support, builds, joint moves 2 5
 
 checks/test_rooted.py
 120 tree histories, root requests, sides, peak owners 5268 29771 6
+
+checks/test_rows.py
+guard, completed, maximum observed relative error, totals False 6 0.3279 [('blocks', 5112), ('capped', 8), ('carry', 34821), ('checks', 10758), ('early_dissolve', 1037), ('output_changes', 25231), ('redraws', 2390), ('reinsert', 29255), ('repairs', 435), ('scanned', 86941), ('trimmed', 3)]
+guard, completed, maximum observed relative error, totals True 4 0.3383 [('aborted', 2), ('blocks', 3471), ('capped', 6), ('carry', 22685), ('checks', 7172), ('early_dissolve', 709), ('output_changes', 15315), ('redraws', 1159), ('reinsert', 19020), ('repairs', 5), ('scanned', 42629), ('trimmed', 1)]
+
+checks/test_sample_step.py
+oversized degree tolerance: bridge true 1, sampled 0
+aborted seeds [2, 5, 7] completed runs 5 [('0_blocks', 40), ('0_capped', 5), ('0_redraws', 5), ('0_reinsert', 0), ('0_scanned', 315), ('0_trimmed', 0), ('1_blocks', 36), ('1_capped', 2), ('1_carry', 118), ('1_early_dissolve', 3), ('1_redraws', 46), ('1_reinsert', 69), ('1_scanned', 1920), ('1_trimmed', 0), ('blocks', 75), ('events', 490), ('excess', 109), ('exclude', 10), ('links', 0), ('local_cuts', 40), ('move2', 40), ('nonzero', 0), ('omitted', 4542), ('pieces', 150), ('reported', 26629), ('requests', 20), ('samples', 10), ('table_edits', 124), ('weight', 5)]
+
+checks/test_scalar.py
+sign projections, large-potential histories, quiet probes 768 5 416
+scalar decisions and outside-port trim [('accepted', 6), ('averages', 80), ('checks', 6005), ('crossing', 0), ('longest', 21), ('nodes', 9), ('rejects', 27), ('splits', 3), ('sweeps', 3), ('trim_calls', 1), ('trimmed', 1)]
+retained IDs, generation, accepted nodes, exact blocks 120 1 10 10
 
 checks/test_segments.py
 Tower phases: 16
@@ -211,16 +420,58 @@ exact comparisons, separated, rows examined, released 960 758 5458 1021
 checks/test_single_chain.py
 1680 joint checks, forest levels 1–3, terminal, stalled 885 237 67 306 185
 
+checks/test_size.py
+room cases 569565
+log2 S around 16384 [(83, 13, 775), (83, 13, 775), (80, 13, 803)]
+log2 S around 32768 [(113, 19, 1171), (113, 19, 1171), (109, 18, 1147)]
+log2 S around 65536 [(154, 26, 1654), (154, 26, 1654), (149, 25, 1643)]
+log2 S around 131072 [(211, 36, 2364), (211, 36, 2364), (205, 35, 2371)]
+log2 S around 262144 [(290, 50, 3385), (290, 50, 3385), (282, 48, 3349)]
+log2 S around 524288 [(399, 69, 4812), (399, 69, 4812), (389, 67, 4812)]
+
+checks/test_slack.py
+M143 [('gap_bad', 2), ('negative', 293), ('retry', 2), ('returned', 638)]
+M143 actual gap, exponents, steps, certificate 1 -23 17 14110 (3, [3], {0})
+M143 actual gap, exponents, steps, certificate 16777216 -47 -6 14403 (3, [3], {0})
+
+checks/test_snapshot.py
+omitted old root: installed width, price, new width 1 2 34
+three-level runs 64 [('activation', 508), ('excess', 427334), ('frozen_widths', 19175), ('nonzero', 4083), ('pure_table_rounds', 192), ('renamed', 700), ('requests', 3635), ('samples', 192), ('table_edits', 430366)]
+
 checks/test_stamped.py
 checks, relaxed-only, retained row updates, new stamps, joins 2400 70 2556 219 267
 successive cache changes after nonzero stamp, retained rows 240 480
 70 stages, checks, joint steps, retained rows 12 0 0
 
+checks/test_static_node.py
+three decisions, exact exceptional probability 127503900948455082688503/302231454903657293676544
+scripted node 256 checks 1 split 1 b None
+scripted node 257 checks 5425 split 0 b 43
+trims 2 removed 2 core cuts 41
+
+checks/test_table_log.py
+block 200 external, internal, releases, cancelled, scans, net, rejected 9 56 247 2 132096 400 4
+block 320 external, internal, releases, cancelled, scans, net, rejected 9 56 247 2 132096 896 4
+undersized diagnostic rejected 200 312
+steps, matched, child, rejected, (installs,input,projection,net) 229 398 185 2 [(36, 14, 530, 882), (68, 738, 776, 796)]
+steps, matched, child, rejected, (installs,input,projection,net) 256 288 161 2 [(36, 18, 1658, 2074), (65, 959, 977, 977), (100, 694, 668, 668)]
+
 checks/test_tail.py
 k, K, L, excess 67108864 4294967296 124 36028797002186752
 
+checks/test_targets.py
+exact dyadic rates 240
+samples, accepted, DP transitions, live set/side checks 256 64 61440 13504
+symbolic star vertices, inverse rate, center error, threshold 2199023255553 2 1099511627776 68719476736
+
+checks/test_terminal.py
+small feasible, violated; large augmentations by outcome [2112, 1938] [1336, 2034]
+
 checks/test_tight_tree.py
 decoded with jitter, retries, rejected without jitter 178 2 153
+
+checks/test_transfer.py
+24 nonuniform merges, spread and aligned totals (461585069664894976, 8725724278030336) (8725724278030336, 8725724278030336)
 
 checks/test_transport.py
 m, epochs, moves, positive interactions, final anchor/K 1 20 86 0.000713 0.500006
@@ -238,6 +489,23 @@ checks/test_treecheck.py
 exact tree recomputations, passes 7200 2534
 70 trajectory checks, forest exits 29
 
+checks/test_triangles.py
+depth 4 terminal/top 256 cuts 32 max exception fraction <= 1/512
+depth 8 terminal/top 16777216 cuts 512 max exception fraction <= 1/512
+depth 16 terminal/top 18446744073709551616 cuts 131072 max exception fraction <= 1/512
+padded depth 4 source-sink tree cuts 5 guaranteed auxiliary crossings per cut 17
+padded depth 8 source-sink tree cuts 9 guaranteed auxiliary crossings per cut 65
+
+checks/test_two_way.py
+short heights [('boundary', 0), ('cuts', 7872), ('deletes', 192), ('negative', 19), ('ports', 384), ('push', 1920), ('starts', 1440), ('trims', 12), ('up', 21820), ('variation', 3218), ('volume', 1440)]
+theoretical height 3840 [('boundary', 3), ('cuts', 20639), ('deletes', 33), ('down', 108), ('negative', 12), ('ports', 33), ('pull', 4), ('push', 549), ('starts', 144), ('trims', 1), ('up', 138348), ('variation', 1240), ('volume', 36)]
+
+checks/test_unit_gap.py
+unit gap [('exchanges', 10682), ('full', 5), ('level', 314), ('multiple', 1), ('unique', 319)]
+
 checks/test_unit_prune.py
 small graph deletions, pruned vertices, unit pushes 144 492 3747677
 dense test, deleted, removed degree, saturated long exits 160 256 110
+
+checks/test_witness.py
+adaptive split/delete traces 32 [('appeared', 5032), ('charge', 33), ('cuts', 7424), ('promoted', 3934), ('repair', 32), ('tokens', 2363)]

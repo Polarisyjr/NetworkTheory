@@ -75,6 +75,17 @@ def extract(n,a,s,t,b,d,c,y,Q=1):
     if any(z[u]-z[v]>w for u,v,w in c):
         return None
     tight = [i for i,(u,v,w) in enumerate(c) if z[u]-z[v]==w]
+    return decode(n,a,s,t,b,c,tight)
+
+
+def from_slack(n, a, s, t, b, c, y, Q=1, gap=1):
+    if len(y) != len(b) or Q <= 0 or gap <= 0:
+        return None
+    I = [e for e, (u,v,w) in enumerate(c) if 2*(Q*w-y[u]+y[v]) < Q*gap]
+    return decode(n,a,s,t,b,c,I)
+
+
+def decode(n,a,s,t,b,c,tight):
     f = tree_flow(b,c,tight)
     if f is None:
         return None

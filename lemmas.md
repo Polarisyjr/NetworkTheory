@@ -145,3 +145,193 @@ $$
 - **[M106](diffusion.md)**　随机投影和平均给原图边界下界，单位剪枝把它转成内部扩展率。
 - **[M107](bfs_tree.md)**　广搜逐档减少幸存边，以整数乘权给出允许次多项式损失的静态树族。
 - **[M108](proofs/M108_Game.lean)**　当 $a=1$ 且初始和清零安装的 $p_i H_i$ 有统一上界时，有限博弈中越过顶层的概率由初始预算和重置费用控制。
+- **[M109](proofs/M109_Ledger.lean)**　[时钟欠量](ledger.md) 对任意长度的有限换线历史给出区间误差和总发送量界。
+- **[M110](proofs/M110_Closure.lean)**　[合并审计](closure.md) 将有限割基的得分和总变差转移接到任意深度的失败条件。
+- **[M111](proofs/M111_ClockDepth.lean)**　[端口均分](clock_depth.md) 将每道配对网络的出口预算限制为入口加七，给出多层时钟的多对数界。
+- **[M112](proofs/M112_Grid.lean)**　[固定精度](grid.md) 以偶数单位转发、保留余数和逐次舍入的投影重放控制位宽。
+- **[M113](proofs/M113_Cones.lean)**　[锥形分区](cones.md) 在多项式容量比下直接控制基本割负载的加权和，给出 M105 所需的静态矩界。
+- **[M114](proofs/M114_Windows.lean)**　[窗口总账](windows.md) 从各级前缀编辑上界及清零次数推出任意深度的安装总规模。
+- **[M115](proofs/M115_CubeChain.lean)**　[单点割实例](cube_chain.md) 中的谱隙合并、扫描排除、每层放大及多项式增长。
+- **[M116](proofs/M116_Transfer.lean)**　[固定传递](transfer.md) 的双端收费。延后给定点合并关系时，还能跨层放大。
+- **[M117](proofs/M117_Blocks.lean)**　[时间块](blocks.md) 的整数平移与任意无通知区间净变化界。
+- **[M118](proofs/M118_Lift.lean)**　[森林合并](lift.md) 后的连通关系、选中侧与块内加权净差。
+- **[M119](proofs/M119_Refresh.lean)**　[端点刷新](refresh.md) 的时序条件、度数与内部边误差转割界。概率和前缀费用见手稿。
+- **[M120](proofs/M120_Witness.lean)**　[自适应分裂](witness.md) 的局部割界合并、见证分离和修复计费。未给出快速查错算法。
+- **[M121](proofs/M121_Pack.lean)**　[森林分档](pack.md) 的割投影、短描述和代价界，动态列举另有测试。
+- **[M122](proofs/M122_Snapshot.lean)**　[冻结价格](snapshot.md) 的根请求、原像和真实割宽不变性。须同时标记旧根与新根。
+- **[M123](proofs/M123_Streams.lean)**　[两类更新的总账](streams.md) 与末图两倍余量。整合后的时间是待审查的纸笔推论。
+- **[M124](proofs/M124_Rows.lean)**　[整行抽样](rows.md) 的副本上限和体积、刷新扫描与实际编辑费用。
+- **[M125](proofs/M125_Bank.lean)**　[用原尺度树矩控制越界](bank.md) 的条件均值、阈值与有限自适应博弈。
+- **[M126](proofs/M126_Local.lean)**　[单分量激活](local_roots.md) 的两次减半、集合转发及任意深度安装费用。局部性仍为纸笔引理。
+- **[M127](proofs/M127_Pending.lean)**　[延迟刷新](pending.md) 的时间次序、有限过程、联合见证和割误差。
+- **[M128](proofs/M128_TwoWay.lean)**　[双向剪枝](two_way.md) 的跨边收费、回拉和改高的局部势。
+- **[M129](proofs/M129_Cohorts.lean)**　[单层插入系数](cohorts.md) 的固定划分树、样本数及多次重开。层间物理投影仍单独计费。
+- **[M130](proofs/M130_Anchors.lean)**　[物理锚点](anchors.md) 的两个切分边界、前缀换名、重交次数和任意深度的新增身份总量。依赖分量细化与单层插入界。
+- **[M131](proofs/M131_Triangles.lean)**　[串联三角形](triangles.md) 的切边次序、乘权行界合并与末图损失。具体选树能否产生这些树仍需另证。
+- **[M132](proofs/M132_Pins.lean)**　[输入点单独移动](pins.md) 的势差、请求计数和三角形报价。扩展节点的空分量管理待审查。
+- **[M133](proofs/M133_Cross.lean)**　[辅助树跨边筛选](cross.md) 的相对桶、跨边端点请求数和保留边零漂移。没有证明少量参考树总能给出候选。
+- **[M134](proofs/M134_Parallel.lean)**　[并联三角形](parallel.md) 的主链与支链负载、未切分支数、少跨边割损失和规模指数。
+- **[M135](proofs/M135_FirstHop.lean)**　[首跳性质](firsthop.md) 的乘权预算、绕行严格性与主链价格。以源点为根，限于两类初装输入。
+- **[M136](proofs/M136_Frozen.lean)**　[静态样本退点](frozen.md) 任意退点次序的三角和、强制退出、剪枝费用吸收和误差合并。静态抽样和图操作另证。
+- **[M137](proofs/M137_Attempt.lean)**　[单次尝试](attempt.md) 的有限历史计费、首错截停、超时概率、隔离并列及重试期望。上游图算法到这些前提仍须纸笔推导。
+- **[M138](proofs/M138_CutGraph.lean)**　[合并图](cut_graph.md) 的割宽和无候选不等式。跨层森林的物理解释及等价判据另证。
+- **[M139](proofs/M139_Deadline.lean)**　[有限时限](deadline.md) 的失败率、几何预算和尾项。显式指数和原图后备算法另证。
+- **[M140](proofs/M140_Fan.lean)**　[分层双星](fan.md) 的长度、锥半径、乘权、窗口及跨边预算。只排除任意外部请求历史的逐状态保证。
+- **[M141](proofs/M141_Components.lean)**　[分量查询与重叶](components.md) 的度数、漂移、请求和报价。辅助点与游程合并另证。
+- **[M142](proofs/M142_Rank.lean)**　[近紧边集](rank.md) 的弦误差、缓存门槛、概率计数和收缩限制。独立性和图论解释另证。
+- **[M143](proofs/M143_Slack.lean)**　[松弛恢复](slack.md) 的树路总误差、倍率预算、分类和隔离区间。图上支撑和概率解释另证。
+- **[M144](proofs/M144_Coarea.lean)**　由有限阈值分解证明任意实向量的总变差和对偶比较，见[跨模块证明](chain_proof.md)。
+- **[M145](proofs/M145_Forest.lean)**　父指针展开、当前森林侧的宽度与得分。给定受保护的安装快照。
+- **[M146](proofs/M146_Quiet.lean)**　由梯度与逐割条件推出远阶段失败判据，由显式图的逐边均价推出条件矩。
+- **[M147](proofs/M147_Stage.lean)**　从有限抽轮分布和后缀升级递归推出整阶段的未扣费越界概率上界。需要逐历史的事件数上限。
+- **[M148](proofs/M148_Weights.lean)**　由乘权上下更新、截断行界和轮数推出均匀抽轮的逐边价格界。
+- **[M149](proofs/M149_Prices.lean)**　给定两个基本割的表示及价格顺序，构造冻结价格快照。
+- **[M150](proofs/M150_Trial.lean)**　由入口混合、首错覆盖与条件总账推出重试概率、期望工作及单档单次失败率。
+- **[M151](proofs/M151_Moments.lean)**　[静态分解](moments.md) 的自适应选行四阶矩界、精确与舍入分支和期望下降。投影矩展开及图谱界另证。
+- **[M152](proofs/M152_Flat.lean)**　[单缓冲表](flat.md) 的退回量、缓冲余量、全建次数、扫描与输出编辑。需要每段块寿命的剪枝账目。
+- **[M153](proofs/M153_FlatChain.lean)**　[跨层扫描总量](flat.md) 在给定换根和请求界时，额外扫描因子只在逐层工作中出现。
+- **[M154](proofs/M154_Boundary.lean)**　[首次切边](boundary.md) 记录在同名边复用时仍精确，用一个旧锚点恢复全部分量净变化。
+- **[M155](proofs/M155_Marks.lean)**　异色代表见证与队列覆盖。给定合法分量查询，输出恰为全部异色原弧，另证探测次数。
+- **[M156](proofs/M156_Reports.lean)**　共享偏移的边际均匀性足够给出整块期望报告数，接入 M137 的单次抽样账目。
+- **[M157](proofs/M157_Readout.lean)**　由未报告推出单块静默，以两棵半区时间树证明任意区间的净变化界。
+- **[M158](proofs/M158_Cache.lean)**　由无通知及单位换算推出 M102 的缓存精度，由改缓存门槛推出两次实际安装间的必要变化。
+- **[M159](proofs/M159_Windows.lean)**　由步数帽、全读和每层块结束规则构造整次报告总账，计入自适应分支和中途停止。
+- **[M160](proofs/M160_Ranked.lean)**　[质量分档选树](ranked.md) 的逐档面积、宽度总和、按质量下降付费及递归行界，依赖 M113 的图距离和拼接性质。
+- **[M161](proofs/M161_Routes.lean)**　[基本割与截断行](ranked.md) 从树上行走和基本割在树边上的取值，得到例外数、行界及 M148 的乘权轮次接口。
+
+- **[M162](proofs/M162_Paths.lean)**　[两割表示](paths.md) 从保留边方向和根处相等推出带符号梯度和 M149 的价格见证。
+- **[M163](proofs/M163_Spine.lean)**　根路径并扩展保持形状，未分叉段上各边的静态子树包含同一组根。
+- **[M164](proofs/M164_Selector.lean)**　两个静态极值判断是否有正余量，另证投影不变和拆分守恒。
+- **[M165](proofs/M165_Coins.lean)**　[退点抽样](targets.md) 的独立有限乘积分布、单币和整体指数矩、偏差尾界。
+- **[M166](proofs/M166_Targets.lean)**　首次触边的系数平方和、单个带符号退点序列的失败率。
+- **[M167](proofs/M167_Orders.lean)**　合并所有长度、顶点及符号的失败概率。
+- **[M168](proofs/M168_Departures.lean)**　首个端点与当前度数误差对应，限制事后选取的超限点数并构造 M152 寿命记录。
+- **[M169](proofs/M169_Interior.lean)**　由触边一次计数得到内部边误差，在稳定行和扩展前提下得到相对割精度。
+- **[M170](proofs/M170_Projection.lean)**　[增量投影](flat.md) 从两次换根减半和输入寿命得到关联项工作、可见边编辑及 M153 的换根系数。
+- **[M171](proofs/M171_Certificate.lean)**　[原图流割证书](read_cut.md) 从进入容量的供给等式恢复散度，以任意源汇割证明等值流最优。
+- **[M172](proofs/M172_Threshold.lean)**　找到空的半开区间，利用残量势差证明满回边和普通阈值两种情况下的最小割结论。
+- **[M173](proofs/M173_ReadCut.lean)**　达到倍率和误差门槛后界定正支撑松弛，给出只依赖原点势的取割条件。
+- **[M174](proofs/M174_Heights.lean)**　[只存点高的剪枝](heights.md) 截断斜率的变分式、非负势和单行整度下降。
+- **[M175](proofs/M175_Bands.lean)**　连续高度带的倍增、提前剪枝判据和边界短缺。
+- **[M176](proofs/M176_HeightCut.lean)**　多重图余量抵消、端口总量、稳定割和薄带剪枝界。
+- **[M177](proofs/M177_HeightTrace.lean)**　删边、升降和剪枝历史的两个前缀预算及局部操作接口。
+- **[M178](proofs/M178_BlockBill.lean)**　把剪枝前缀接入 M168 退点寿命及 M106 外端口修剪。
+- **[M179](proofs/M179_EarlyBuffer.lean)**　[提前刷新](flat.md) 单缓冲提前刷新时的静态重建量和输出寿命数。
+- **[M180](proofs/M180_Signs.lean)**　[独立投影](checkpoints.md) 有限符号向量的翻转对合、二阶和四阶矩。
+- **[M181](proofs/M181_Probe.lean)**　居中行的平方投影、安静事件及大势时的检出概率。
+- **[M182](proofs/M182_Checkpoints.lean)**　多次独立检查、各检查点的几何预算及末轮风险合并。
+- **[M183](proofs/M183_Terminal.lean)**　[末图测试](terminal.md) 需求推前与流散度的伴随式、运输证书到 M146 末端条件及违反割。
+- **[M184](proofs/M184_Layers.lean)**　反向残量弧、最短路层数单调及同向再次饱和的次数。
+- **[M185](proofs/M185_Expansion.lean)**　带取整的等参数剪枝保留原扩展率的八分之三。
+- **[M186](proofs/M186_Changes.lean)**　[执行前缀与总账](prefix_work.md) 从逐弧真实响应、上次安装和截断倒数运动量推出任意前缀最多 32 倍步数的改缓存次数。
+- **[M187](proofs/M187_Tickets.lean)**　从旧点与新点分流的批记录、全读、祖先安装和自建计数帽推出窗口和安装不等式。
+- **[M188](proofs/M188_PrefixWork.lean)**　顶层读写预算、安装总量与单缓冲全链工作，覆盖空链及只执行一部分的窗口。
+- **[M189](proofs/M189_Stopping.lean)**　分项工作单价、首错与硬时限，结合 M159 和 M150 得到单次重试及期望工作界。
+- **[M190](proofs/M190_AdaptiveRound.lean)**　由有限符号投影和逐次分支证书证明自适应精确平均与移出的单轮期望下降。
+- **[M191](proofs/M191_DiffusionRisk.lean)**　静态结点的条件分支树、独立检查、末轮指数衰减与单结点错误预算。
+- **[M192](proofs/M192_StaticCalls.lean)**　按开块历史合并分解结点与带符号顺序事件的错误预算，允许自适应调用和中途停止。
+- **[M193](proofs/M193_Combined.lean)**　代入静态规模、硬时限和阶段误差，连接 M189 与 M192 的条件单次定理。
+- **[M194](proofs/M194_Lazy.lean)**　由多重图端口上界与同时平均公式证明列和守恒、平方下降及投影平均能量界。
+- **[M195](proofs/M195_Decision.lean)**　移出后的重新中心化，用真实图平均或扫描证书构造 M190 的单轮记录。
+- **[M196](proofs/M196_Size.lean)**　较小末图门槛下的窗口、缓冲和收缩条件，末图工作及单缓冲主指数系数的平衡。
+- **[M197](proofs/M197_Levels.lean)**　按相邻水平剥离变差，给出有限有重值的扫描证书。
+- **[M198](proofs/M198_Capture.lean)**　截断平方的逐边界，低能量和较重一侧推出合格水平及捕获量。
+- **[M199](proofs/M199_SweepCut.lean)**　用平移后的平方和控制割大小，最小合格阈值满足完整移出条件。
+- **[M200](proofs/M200_Projected.lean)**　把实际符号投影、正负侧选择与并集掩码接到 M195 的移出分支。
+- **[M201](proofs/M201_Kernel.lean)**　[静态分解证明](static_node.md) 由度数和端口和证明同步平均的区间保持、线性及逐割流出界。
+- **[M202](proofs/M202_Replay.lean)**　按每轮真实活点集诱导子图，重放任意平均历史并累计割的净流出量。
+- **[M203](proofs/M203_Centered.lean)**　中心化和线性组合交换，重放符号等式与子矩阵方差界。
+- **[M204](proofs/M204_EscapeMass.lean)**　由真实平均历史的低势推出含已移出点边界的原图割下界。
+- **[M205](proofs/M205_OuterPorts.lean)**　按原始多重边构造剪后子图，计算丢失端口和内外割分解。
+- **[M206](proofs/M206_CoreExpansion.lean)**　给定静止点高，直接从低势推出最终输出块的扩展率以及反向错误条件。
+- **[M207](proofs/M207_ActiveRows.lean)**　诱导图平均与中心化交换，移出后重新中心化及势单调。
+- **[M208](proofs/M208_Evolve.lean)**　从历史、活点和实际符号确定两分支的状态转移，构造 M190 单轮记录。
+- **[M209](proofs/M209_NodeLaw.lean)**　静态结点的递归错误概率定义、低势排错、检查概率和初始势。
+- **[M210](proofs/M210_NodeBound.lean)**　从图上的递归概率构造 M191 风险上界与 M192 收费记录，保留拒绝分支。
+- **[M211](proofs/M211_CutChange.lean)**　逐边证明移出集合前后的边界变化，单轮保留量和累计割宽。
+- **[M212](proofs/M212_Trims.lean)**　从实际剪掉的高度带序列推出外边界不增与留存过半，无需初图扩展。
+- **[M213](proofs/M213_Split.lean)**　可达活点集的边界和大小不变量，分割与修剪两类递归的收费。
+- **[M214](proofs/M214_Recursion.lean)**　通过较小侧计费界定递归树总切边与结点规模和。
+- **[M215](proofs/M215_StaticNode.lean)**　代入精确版参数得到单结点错误界，连接分割和输出两类递归。
+
+## [分区记录与森林安装](tree_record.md)
+
+- **[M216](proofs/M216_ParentCuts.lean)**　从森林父指针和原边编号推出基本割指示函数在各树边上的精确取值。
+- **[M217](proofs/M217_Star.lean)**　分区前的关联质量、分区后内部质量和按最早端点支付的割宽。
+- **[M218](proofs/M218_Predecessors.lean)**　从带顺序的锥前驱与子图可行距离推出半径收缩，允许零长约化弧。
+- **[M219](proofs/M219_Stitch.lean)**　用真实桥边和子树行走拼出逐点路径及经过中心的两端行走。
+- **[M220](proofs/M220_FirstSplit.lean)**　每条原边在首次分开的结点付费，未分开的边沿唯一子问题递归。
+- **[M221](proofs/M221_PartitionRow.lean)**　递归构造 M161 所需的树上行走，证明全行费用上界。
+- **[M222](proofs/M222_RootScale.lean)**　由紧前驱的顺序、容量比与点数推出初始半径和深度余量。
+- **[M223](proofs/M223_BallPrefix.lean)**　中心球内的前驱记录与剩余图上桥的存在条件。
+- **[M224](proofs/M224_Intervals.lean)**　用端点入球时刻证明中心面积和任意一档的末球面积上界。
+- **[M225](proofs/M225_RankedStop.lean)**　用有限刻度上的分组宽度推出中心和锥各有合格的停止刻度。
+- **[M226](proofs/M226_Bins.lean)**　按整数对数给质量档分组并推出实际的分档停止式。
+- **[M227](proofs/M227_ConeRecord.lean)**　从各结点的前驱、分区、桥、停止比较和质量档生成递归行记录。
+- **[M228](proofs/M228_CertifiedRow.lean)**　从根记录推出基本割负载、截断行界和例外数上界。
+- **[M229](proofs/M229_FamilyBill.lean)**　从逐轮记录和向上取整更新推出保留边的均匀抽样期望费用。
+- **[M230](proofs/M230_Postorder.lean)**　由最近公共祖先的子树判据和后序差分等式推出基本割负载。
+- **[M231](proofs/M231_Install.lean)**　把重定根后森林的安装费用按边重排，构造 M147 的抽轮步骤，另覆盖空边表。
+- **[M232](proofs/M232_Drift.lean)**　按同一原边编号比较删边、换根与单边势差变化前后的森林总变差。
+- **[M233](proofs/M233_StableLayer.lean)**　从真实改动保护、静态路径极值与势差历史构造 M146 的一层前缀。
+- **[M234](proofs/M234_OneCut.lean)**　从局部子树割及层内恒定的移势得到单边漂移，按日期合并各层预算。
+
+## [单棵随机执行树](execution.md)
+
+- **[M235](proofs/M235_Credit.lean)**　升级硬币两侧的费用恒等式、自建分支的条件均价与逐个中间状态的非负性。
+- **[M236](proofs/M236_Reserve.lean)**　按尚待恢复的层数预留费用，逐步支付升级、抽轮、恢复、超窗和越界。
+- **[M237](proofs/M237_Fresh.lean)**　从分档树族和实际保留森林推出自建均价，核对初始硬币与计数翻倍。
+- **[M238](proofs/M238_Phase.lean)**　阶段开始、普通重装、无候选、强制升级和结束等确定性转移的局部费用界。
+- **[M239](proofs/M239_Accounts.lean)**　在同一状态中记录阶段、静态调用、剩余步、各层时间块和报告数。
+- **[M240](proofs/M240_LocalDraw.lean)**　升级、自建、静态出错及时间块平移的四种条件期望不等式。
+- **[M241](proofs/M241_Experiment.lean)**　从首错前工作和末端覆盖给同一叶的工作量与超时重试联合定价。
+- **[M242](proofs/M242_Execution.lean)**　在单一执行树上按事件归纳，同时控制工作量与重试，无需分别给出边际历史。
+- **[M243](proofs/M243_Fibers.lean)**　用单坐标交换给有限均匀扰动的坏集合计数。
+- **[M244](proofs/M244_Isolation.lean)**　对每条弧固定其余费用，证明正用与不用并列至多对应一个费用值。
+- **[M245](proofs/M245_TransportTie.lean)**　在非负实数转运可行域沿等价方向走至零坐标，推出隔离后的最优解至多一个。
+- **[M246](proofs/M246_OneTree.lean)**　在统一扰动空间上平均同一执行树的工作与重试，允许后续历史依赖完整扰动。
+- **[M247](proofs/M247_SingleTrial.lean)**　代入显式时限与错误预算，推出统一执行记录下单次尝试的期望工作和重试界。
+- **[M248](proofs/M248_Cutoff.lean)**　对同一叶上的拒绝和外部中断联合计费，足够长的单档失败率至多八分之三。
+- **[M249](proofs/M249_FlatLaw.lean)**　有限分布按依赖分支展平，保留不同索引与不同后继。
+- **[M250](proofs/M250_Used.lean)**　仅给实际使用的坏结果记错，从独立边币构造静态块的执行分支。
+- **[M251](proofs/M251_ProbeLaw.lean)**　由完整独立符号向量构造检查分布及接受和拒绝两项期望。
+- **[M252](proofs/M252_NodeTape.lean)**　从图上平均历史和停止规则生成有限结点分布，证明坏结果均值等于 M209 风险。
+- **[M253](proofs/M253_NodeCall.lean)**　将分解结点的实际符号分布按显式参数接入同一执行树。
+
+## [正常结束与整数转运](recovery.md)
+
+- **[M254](proofs/M254_SpanCut.lean)**　从唯一最优性排除支撑内的非零环流，用删边后能实现的散度定义基本割。
+- **[M255](proofs/M255_CutBasis.lean)**　由非空真子集失衡推出连通性，按基本割构造任意零和供需的树流和任意费用的树势。
+- **[M256](proofs/M256_Exchange.lean)**　由基本割构造单位环流，推出无并列条件下整数费用的非树边间隔。
+- **[M257](proofs/M257_Scan.lean)**　由末倍率误差与违反量直接识别最优支撑，使用 M244 同一个并列事件。
+- **[M258](proofs/M258_Prior.lean)**　用全部弧数界定扰动对每个基本环的影响，推出原费用的对偶可行性和最优性。
+- **[M259](proofs/M259_Demand.lean)**　从中心供需扰动恢复原供需，推出正树边流量下界和还原后非负整数性。
+- **[M260](proofs/M260_Decode.lean)**　由实际扰动和末轮松弛推出扫描边集上原供需解的唯一性、整数性和全局最优性。
+- **[M261](proofs/M261_Endpoint.lean)**　从末阶段目标、对数和与负松弛界导出恢复预算，另证阶段步数帽的算术。
+- **[M262](proofs/M262_Normal.lean)**　将未超时的拒绝归因于转运解码失败时，推出 M247 的正常叶证明。
+
+## [单缓冲与跨层计费](table_work.md)
+
+- **[M263](proofs/M263_EditSet.lean)**　按投影前后可见编号计算撤添费用，用单值归属限制外删，用净差守恒限制发布数。
+- **[M264](proofs/M264_Publication.lean)**　对保留旧表和刷新整表两种集合转移构造 M152 的缓冲前缀。
+- **[M265](proofs/M265_TableLog.lean)**　由逐批通知和释放记录构造单次森林安装的 Install，推出发布和扫描费用。
+- **[M266](proofs/M266_Epoch.lean)**　从输入编号的存活区间和两次换根减半推出每次安装的投影编辑和探访量。
+- **[M267](proofs/M267_Channel.lean)**　由父子批次的单射与前后编号匹配，证明接收的全部编辑可由父层净发布支付。
+- **[M268](proofs/M268_RowCost.lean)**　合并每层所有安装的实际投影、传出、探访和扫描记录，构造 M153 的 Layer。
+- **[M269](proofs/M269_Stack.lean)**　用相邻层发布映射和 M187 窗口记录构造 M188 的 Plan，额外覆盖换根端口探访。
+- **[M270](proofs/M270_PortCounts.lean)**　按退出点的固定关联行计外删、清行和释放，预算退点按两个端口计费。
+- **[M271](proofs/M271_BlockLog.lean)**　把静态误差、清行顺序、实际删除集合和点高轨迹接到块的退出与扫描总界。
+- **[M272](proofs/M272_Ownership.lean)**　按时间和边编号匹配块的外删与退回，用双射导出 M265 的块账及整表剪枝费用。
+- **[M273](proofs/M273_TableWork.lean)**　从每份块记录推出整链剪枝、投影、扫描费用，额外单价只乘一次。
+- **[M274](proofs/M274_TopFeed.lean)**　把顶层输入寿命的撤旧添新分别单射到当次真实缓存修改。
+- **[M275](proofs/M275_Transmit.lean)**　从顶层映射、跨层发布、窗口、实际块及原子单价构造 M189 的 Charges。
+- **[M276](proofs/M276_NormalBill.lean)**　给定时限、分类与单价，将逐批表账和 M262 的转运恢复接到同一个正常叶。
+- **[M277](proofs/M277_SampleCap.lean)**　从全顺序好事件的单点行及实际独立币导出样本大小，单独核算全保留档。
+- **[M278](proofs/M278_TableCap.lean)**　由每轮副本与直接边数推导单缓冲容量的显式充分条件及稳定图规模。
+- **[M279](proofs/M279_WeightBands.lean)**　从稳定单点割、初始权重下界和二次幂重采样推导与深度无关的权重档数。
+- **[M280](proofs/M280_Packing.lean)**　从档内减半和副本总量给出每次全建的轮数、静态表容量与根数上界。
+
+## [端到端审查 · 截断对数](end_to_end.md)
+
+- **[M281](proofs/M281_Tangent.lean)**　由截断对数的切线确定单弧增益，跨截断点时仍给出二次损失上界。
+- **[M282](proofs/M282_StepGain.lean)**　从每条弧的实际松弛变化、缓存误差、总运动量和通过的得分推出一步势增益。
