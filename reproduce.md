@@ -488,3 +488,5 @@ python3 -BS checks/chain_last.py --triangle
 运行 `python3 -BS checks/test_cut_factors.py` 核查[边界割表](cut_factors.md)的需求拆分、同块重复交换和原图最大流最小割。
 
 运行 `python3 -BS checks/test_cut_batches.py` 核查[批量端口交换](cut_batches.md)的共享瓶颈、半值子流和逐批整数舍入。
+
+运行 `python3 -BS checks/test_cut_obstruction.py` 在有限图上核查[收缩限制](cut_obstruction.md)中的支撑计数。

@@ -132,6 +132,12 @@ crossed edges, flow, width, pieces, rounds [(490, 12, 4, 2, 2), (3330, 40, 4, 2,
 checks/test_cut_graph.py
 M138 {'cuts': 44704, 'monotone': 20320, 'none': 861, 'found': 547, 'tie': 82}
 
+checks/test_cut_obstruction.py
+modulus, girth, vertices, eliminated, arcs, exchanges 9 9 648 228 1296 1300
+modulus, girth, vertices, eliminated, arcs, exchanges 13 10 2184 800 4368 4376
+modulus, girth, vertices, eliminated, arcs, exchanges 16 8 256 128 512 520
+support count checks 100
+
 checks/test_cut_sweep.py
 three-vertex history: zero forward budget, second sweep over limit
 box evaluations, eager and lazy (including final pass) [28679, 4103]
