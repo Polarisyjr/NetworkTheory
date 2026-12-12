@@ -227,6 +227,13 @@ OK: 180 ellipsoid inclusions, 12 adversarial aggregates, 100 residual lifts
 checks/test_levels.py
 [('equal floor', 1), ('negative', 470), ('scans', 1453), ('skipped bad', 1), ('tie', 290)]
 
+checks/test_light_core.py
+[('basic', 24665), ('closed', 17144), ('largest_kernel', 141), ('lifted', 2967), ('tree', 259), ('trials', 45035)]
+[('cut', 480), ('early', 960), ('flow', 480), ('nontrivial_cut', 0), ('nontrivial_early', 960), ('nontrivial_flow', 272)]
+[('checked', 1120), ('cycle', 9), ('tied_checked', 486), ('tied_large', 634)]
+dense vertices, arcs, rank, kernel [(6, 86, 15, 21), (8, 142, 28, 36), (12, 302, 66, 78), (20, 814, 190, 210), (32, 2062, 496, 528)]
+decision [('cut', 955), ('flow', 488), ('kernel_cut', 766), ('kernel_flow', 488)]
+
 checks/test_local.py
 kernel certificates, independent original cuts 251 240
 arbitrary starting potentials, steps, kernel steps, peak 120 14858 7745 7

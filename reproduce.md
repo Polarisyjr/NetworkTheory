@@ -91,7 +91,7 @@ for casefile in checks/test_*.py; do python3 -B "$casefile"; done
 python3 -B checks/validate.py
 ~~~
 
-M71 的指定精度检查在同一个 [test_transport.py](checks/test_transport.py) 的 high_precision 中，使用 $P=64L$。各脚本的本轮输出保存在[回放记录](evidence/tests.txt)，不作为定理证明。含选树、联调、精度与压缩对照的 104 个脚本的输出分批用系统 Python 3.8 加 -BS 重放并记录。
+M71 的指定精度检查在同一个 [test_transport.py](checks/test_transport.py) 的 high_precision 中，使用 $P=64L$。各脚本的本轮输出保存在[回放记录](evidence/tests.txt)，不作为定理证明。含选树、联调、精度与压缩对照的 105 个脚本的输出分批用系统 Python 3.8 加 -BS 重放并记录。
 
 运行 python3 -B checks/test_tail.py 可用分组算术检查[反例 J](barriers.md)，无需实际分配数千万条重复弧。
 
@@ -469,3 +469,5 @@ python3 -BS checks/recheck.py --jobs 6
 python3 -BS checks/recheck.py --jobs 6 --full
 python3 -BS checks/chain_last.py
 ~~~
+
+研究分支另用 [高权图实验](checks/test_light_core.py) 检查有向转运、闭集、提前恢复、稠密例和第 9 节的反向归约。单独复现可运行 `python3 -BS checks/test_light_core.py`。详见[静态判别](light.md)。
