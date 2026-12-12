@@ -4,13 +4,13 @@ from test_price_repair import small
 from random import Random
 
 
-def build(k,seed):
+def build(k,seed,width=1,cross=False):
     # One guard pair in each of k windows. This is not the random theorem's
     # sample size. Only the deterministic implication is being tested.
     rng = Random(seed)
     N = k
-    Z = 4*N
-    lanes = Z+4
+    Z = 4*N*width
+    lanes = Z+width+3+2*int(cross)
     source,hub,remote = 0,N+1,N+2
     sink = remote+1+N*(2+lanes)
     R = (16*k)<<16
@@ -32,13 +32,15 @@ def build(k,seed):
         u = remote+1+i*(lanes+2)
         w = u+1
         cut = i*h+rng.randint(1,h)
-        edge(hub,u,2,cut)
-        edge(w,sink,1,rng.randint(1,h))
+        edge(hub,u,width+1,cut)
+        edge(w,sink,width,rng.randint(1,h))
         for j in range(lanes):
             a = u+2+j
             edge(u,a,1,rng.randint(1,h))
             edge(remote,a,1,rng.randint(1,R))
             edge(a,w,1,rng.randint(1,h))
+        if cross:
+            edge(w+lanes-1,w+lanes,1,rng.randint(1,h))
         guards.append((cut,u,w+lanes))
     total = sum(c for _,_,c in edges)
     edge(sink,source,total,R)

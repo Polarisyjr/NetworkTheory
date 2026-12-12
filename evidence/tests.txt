@@ -321,6 +321,10 @@ half q, sweep, hard, clock, scales, pooled, series [(20, 2, 2, 2, 1, 1, 1), (54,
 split q, sweep, hard, clock, scales, pooled, series [(35, 2, 2, 2, 2, 1, 1), (117, 4, 4, 4, 4, 1, 1), (425, 8, 8, 8, 8, 1, 1), (1617, 16, 16, 16, 16, 1, 1)]
 lanes q, sweep, hard, clock, scales, pooled, series [(48, 2, 2, 2, 2, 2, 1), (174, 4, 4, 4, 4, 4, 1), (666, 8, 8, 8, 8, 8, 1), (2610, 16, 16, 16, 16, 16, 1)]
 
+checks/test_price_series.py
+price series [('curves', 700), ('cuts', 280), ('larger', 87), ('networks', 1500)]
+windows, width, old advance, new first, new jumps, crossed advance [(4, 2, 1, 33, 2, 3), (8, 4, 1, 65, 2, 3), (16, 3, 2, 128, 2, 3)]
+
 checks/test_project.py
 parallel alternatives, layers active/all: [9, 2]
 parallel alternatives, smooth active/all: [9, 2]

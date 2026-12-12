@@ -482,3 +482,5 @@ python3 -BS checks/chain_last.py --triangle
 运行 `python3 -BS checks/test_price_guards.py` 检查[旧规则限制](price_barrier.md)的确定性条件和[新半径更新](price_radius.md)。运行 `python3 -BS checks/test_price_radius.py` 穷举小图的有界势步和流割结果。控制费用未用于估计下界的概率。
 
 运行 `python3 -BS checks/test_multi_price.py` 核对[多源多汇更新](multi_price.md)的全弧证书、半整数取整、逐轮失衡和流割结果。
+
+运行 `python3 -BS checks/test_price_series.py` 复核[串并联消元](price_series.md)及[加宽出口、交叉弧](wide_guards.md)的受控图族。

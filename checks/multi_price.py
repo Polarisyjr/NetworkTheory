@@ -3,6 +3,7 @@ Auxiliary source and sink have indices n and n+1. See multi_price.md.
 """
 from heapq import heappop, heappush
 from collections import defaultdict
+from price_series import elimination, series_block
 
 
 class Knots:
@@ -281,7 +282,7 @@ def certify(n,edges,R,y,flow):
     return div[n],penalty
 
 
-def bounded(n,edges,R,k,prep=None):
+def bounded(n,edges,R,k,prep=None,sp=False):
     S,T = n,n+1
     L,H,keys,_ = prep if prep is not None else prepare(n,edges,R,k)
     active = [i for z,i in keys if z<R]
@@ -299,7 +300,10 @@ def bounded(n,edges,R,k,prep=None):
             groups[blocks.find(v if u==S else u)].append(i)
     for a,ids in groups.items():
         g = [edges[i] for i in ids]
-        if blocks.rank[a]:
+        order = elimination(S,T,g) if sp and blocks.rank[a] else None
+        if order is not None:
+            labels,values = series_block(S,T,g,R,order)
+        elif blocks.rank[a]:
             result = small_block(S,T,g,R,k)
             if result is None:
                 return None
@@ -349,7 +353,39 @@ def lift(n,res,info,y,flow):
     return [y[a] for a in mapping]+y[n:],out
 
 
-def multi_step(n,edges,x,b,price,budget,delta,k):
+def series_radius(n,edges,prep,k,limit):
+    """Largest odd radius under the monotone structural condition."""
+    keys = prep[2]
+    def good(R):
+        blocks = Blocks(n)
+        groups = defaultdict(list)
+        for z,i in keys:
+            if z>=R:
+                break
+            blocks.insert(*edges[i])
+        for z,i in keys:
+            if z>=R:
+                break
+            u,v,c,w = edges[i]
+            if u==n and v==n+1:
+                continue
+            a = blocks.find(v if u==n else u)
+            if blocks.rank[a] and min(blocks.inputs[a],blocks.outputs[a])>k:
+                groups[a].append(edges[i])
+        return all(elimination(n,n+1,g) is not None for g in groups.values())
+
+    values = sorted({z for z,i in keys})
+    lo,hi = 0,len(values)
+    while lo<hi:
+        j = (lo+hi)//2
+        if good(values[j]+1):
+            lo = j+1
+        else:
+            hi = j
+    return limit if lo==len(values) else values[lo]-1
+
+
+def multi_step(n,edges,x,b,price,budget,delta,k,sp=False):
     """Try free and pinned terminals. Accept only full-graph certificates."""
     assert k>=1 and sum(b)==0
     d = sum(max(0,z) for z in b)
@@ -371,10 +407,12 @@ def multi_step(n,edges,x,b,price,budget,delta,k):
         prep = prepare(n,arcs,limit,k)
         assert prep[0][n+1]==2*delta
         safe = prep[-1] if prep[-1]==limit else prep[-1]-1
+        if sp and safe<limit:
+            safe = series_radius(n,arcs,prep,k,limit)
         for R in dict.fromkeys((limit,safe)):
             if R<=2*delta:
                 continue
-            sol = bounded(n,arcs,R,k,prep)
+            sol = bounded(n,arcs,R,k,prep,sp)
             if sol is None:
                 assert R>safe
                 continue

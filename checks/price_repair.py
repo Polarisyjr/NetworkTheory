@@ -319,7 +319,7 @@ def jump(n,edges,x,b,price):
     raise AssertionError('zero circulation always feasible')
 
 
-def repair(n,edges,cost,L,y,T,child,*,batch=False,tree=False,sweep=False,hard=False,limit=None,audit=None,radius=False,multi=0):
+def repair(n,edges,cost,L,y,T,child,*,batch=False,tree=False,sweep=False,hard=False,limit=None,audit=None,radius=False,multi=0,sp=False):
     """Returns optimal circulation for rounded reduced costs and a phase trace.
     The last arc is the return arc. y and T represent initial potential y/T.
     """
@@ -365,7 +365,7 @@ def repair(n,edges,cost,L,y,T,child,*,batch=False,tree=False,sweep=False,hard=Fa
             return None,log
         (step,delta),(wide,t,gain),forest = jump(n,edges,x,b,price)
         if multi or radius:
-            plan = multi_step(n,edges,x,b,price,-lower,delta,multi) if multi else None
+            plan = multi_step(n,edges,x,b,price,-lower,delta,multi,sp) if multi else None
             if plan is None and radius:
                 plan = radius_step(n,edges,x,b,price,-lower,delta)
             if plan:
