@@ -484,3 +484,5 @@ python3 -BS checks/chain_last.py --triangle
 运行 `python3 -BS checks/test_multi_price.py` 核对[多源多汇更新](multi_price.md)的全弧证书、半整数取整、逐轮失衡和流割结果。
 
 运行 `python3 -BS checks/test_price_series.py` 复核[串并联消元](price_series.md)及[加宽出口、交叉弧](wide_guards.md)的受控图族。
+
+运行 `python3 -BS checks/test_cut_factors.py` 核查[边界割表](cut_factors.md)的需求拆分、同块重复交换和原图最大流最小割。
