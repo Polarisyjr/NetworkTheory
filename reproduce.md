@@ -498,3 +498,7 @@ python3 -BS checks/chain_last.py --triangle
 运行 `python3 -BS checks/test_local_reversal.py` 核对[跨阶段维护](local_reversal.md)。2,500 次独立反向阻断检查之外，四组各 1,200 次随机测试逐轮重算字典序最短距离。完整列举版还核对所有紧弧和原版逐轮结果。最后对照共享入口上的紧弧数、按需取弧数和堆操作计数。
 
 运行 `python3 -BS checks/test_shore.py` 核对[端点收缩](shore.md)的 1,350 次枚举割对照与共享出口图族。输出的收缩后阶段数和点标号改写次数只计余图求解，预处理、恢复与验收另计。
+
+运行 `python3 -BS checks/test_budget_shore.py` 核对[阈值和独立限流](budget_shore.md)。2,000 次枚举割对照中有 400 次同时穷举候选点集和预算，独立重算分量。另有非整除的分流、实际超量截断、宽整数容量及新旧收缩对照。
+
+运行 `python3 -BS checks/test_budget_fill.py` 检查[总量舍入](budget_examples.md)和残量修复的 1,200 次枚举割对照。测试分别统计无需增广、实际增广和缺口超出预算后转入其他算法的次数。

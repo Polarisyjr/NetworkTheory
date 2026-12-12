@@ -58,6 +58,17 @@ left-boundary weight, whole-tree shift and parent-only hit OK
 steps, named relinks, forced, pieces, reports, probes 119 120 1248 1156 3035 9487
 steps, named relinks, forced, pieces, reports, probes 177 180 181 2321 4707 15027
 
+checks/test_budget_fill.py
+1200 cut checks [('augmented', 148), ('fallback', 355), ('no augmentation', 697)]
+width, chords, rounded initial, extra phases [(4, 1, 4, 0), (15, 1, 15, 0), (512, 1, 512, 0), (512, 8, 510, 1), (512, 31, 502, 2)]
+
+checks/test_budget_shore.py
+2000 cut checks, 400 exhaustive threshold and component checks [('closed', 20370), ('components', 2176), ('ports', 62), ('rounded', 639)]
+mixers n, m, ports, reduced n, m, rounded [(18, 69, 2, 5, 14, 1), (159, 1678, 8, 11, 114, 1), (48, 379, 3, 6, 35, 1)]
+clipping 33/32, integer outputs [1, 5]
+regular width, degree, arcs, reduced vertices [(7, 3, 35, 2), (41, 5, 287, 2), (127, 17, 2413, 2)]
+blocks, arcs, old changes, residual arcs, new changes [(2, 2054, 4271, 484, 547), (4, 7276, 18654, 1576, 2316), (8, 27224, 103088, 5584, 9872)]
+
 checks/test_butterfly.py
 all cuts, live endpoint checks, without alert 1939 6485 6227
 
