@@ -18,7 +18,7 @@ import sys
 
 from lean import ROOT, GROUPS
 
-KEEP = {'README.md', 'ROADMAP.md', 'reproduce.md', 'index.md'}
+KEEP = {'README.md', 'ROADMAP.md', 'reproduce.md', 'index.md', 'POTENTIAL.md'}
 TOOLS = {'checks/lean.py', 'checks/index.py', 'checks/validate.py', 'checks/recheck.py',
          'evidence/axioms.tsv', 'evidence/tests.txt'}
 

@@ -105,8 +105,8 @@ def main():
             name, _, fragment = target.partition('#')
             path = doc.parent / name
             assert not path.is_symlink() and ROOT in path.resolve().parents
-            if doc.parent == ROOT and doc.name in ('README.md', 'ROADMAP.md'):
-                assert path.exists(), (doc, target)  # the two entry pages may point anywhere in the tree
+            if doc.parent == ROOT and doc.name in ('README.md', 'ROADMAP.md', 'POTENTIAL.md'):
+                assert path.exists(), (doc, target)  # the entry pages may point anywhere in the tree
                 continue
             parts = path.resolve().relative_to(ROOT).parts
             assert 'deprecated' not in parts and parts[0] != 'misc', (doc, target)
