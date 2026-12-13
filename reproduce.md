@@ -712,3 +712,5 @@ python3 -BS checks/chain_last.py --triangle
 运行 `python3 -BS checks/test_curve_open_spectrum.py` 核对[开放区间近似](curve_open_spectrum.md)的 Gram 递推和两端计数，以及[分批预测](curve_bit_batches.md)的私有列、交互似然、逐编号得分和等值重标。
 
 运行 `python3 -BS checks/test_curve_many_switches.py` 检查[多层开关联合建表](curve_many_switches.md)的分段舍入、圆周重叠、各版本候选清单和拆环。另强制切换到布尔矩阵保底算法，核对极大打包。
+
+运行 `python3 -BS checks/test_curve_row_weight.py` 核对[终点重复检测](curve_row_weight.md)的二元行重、普通重复检测、末层二次型和六位随机指纹。重抽后只按原图编号验收边不交简单环。

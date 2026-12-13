@@ -775,6 +775,15 @@ iid initial minimum 256 2 1
 iid 256 (256, 0, 7, 4639) (209, 7, 7, 4057) (4, 24, 1, 84)
 fresh chords, disjoint cycles, covered abstract edges 126 5 104
 
+checks/test_curve_row_weight.py
+complete products, depths 4096 1007
+clean fingerprints, decoded, frontier visits 300 300 3367
+n,d,corrupt,boolean 512 3 0 0 active recovered accepted edges 25 13 12 72
+n,d,corrupt,boolean 2048 4 0 0 active recovered accepted edges 102 19 18 144
+n,d,corrupt,boolean 4096 4 1 0 active recovered accepted edges 297 34 31 248
+n,d,corrupt,boolean 8192 5 0 0 active recovered accepted edges 469 68 62 620
+n,d,corrupt,boolean 2048 4 0 1 active recovered accepted edges 140 20 19 152
+
 checks/test_curve_seam.py
 literal trials, gates, selected in both modes 40 7280 456
 hidden triangle, expanded, reduced, nodes 27670116110564327427 3 169
