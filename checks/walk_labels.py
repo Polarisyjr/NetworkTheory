@@ -10,11 +10,13 @@ class Lazy(Circuit):
     """Immutable concatenations. No reverse price updates; replay the exact
     flow once from an external demand on each offered root.
     """
-    def __init__(self,arcs,h,depth,audit=False):
+    def __init__(self,arcs,h,depth,audit=False,*,bits=None):
         super().__init__(arcs)
         self.audit = audit
         self.m = len(arcs)
         self.L = 4*(sum(c for a,b,c in arcs).bit_length()+1)
+        if bits is not None:
+            self.L = bits
         self.H = 1<<self.L
         self.den = power(h+1)
         self.bound = depth

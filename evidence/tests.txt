@@ -739,6 +739,9 @@ checks/test_unit_prune.py
 small graph deletions, pruned vertices, unit pushes 144 492 3747677
 dense test, deleted, removed degree, saturated long exits 160 256 110
 
+checks/test_walk_gap.py
+single threshold vs all cuts 84 oracle calls 1022
+
 checks/test_walk_labels.py
 immutable histories 3000 max depth 7
 layer snapshots 400
