@@ -666,3 +666,5 @@ python3 -BS checks/chain_last.py --triangle
 运行 `python3 -BS checks/test_curve_predict.py` 检查[自适应选择起点](curve_predict.md)的逐时刻预测与持续保留条件。包括所有可能下一终点的广搜比较、两次主动接续、恢复旧边的越界例子及网格验收。
 
 运行 `python3 -BS checks/test_curve_router.py` 检查[在线选路](curve_router.md)的中转条件和、延迟记账、建表失败、网格净注入、删除原边和新弦闭环。网格最大一组存有 794624 条抽象边及其游走。
+
+运行 `python3 -BS checks/test_curve_overlay.py` 核对[平均出度为二的随机层](curve_overlay.md)的游走建表、实际原边共用、删圈前后的在线路由、独立端点图原边覆盖和超限退出。

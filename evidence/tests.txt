@@ -473,6 +473,14 @@ checks/test_curve_online.py
 all order two matrices and streams 256 512 1024
 larger streams, changes, distinct output queries 24 371 750
 
+checks/test_curve_overlay.py
+grid 56 3 31 8 (126, 117, 113, 0) (17, 6, 6, 4)
+grid 164 2 21 12 (338, 98, 192, 0) (62, 18, 19, 12)
+grid 388 4 64 15 (796, 232, 342, 0) (80, 33, 20, 108)
+iid 12 192 167 22 (514, 123, 406, 0) (33, 9, 9, 361)
+disjoint cycles, original coverage 6 25
+tight cap 18 292 overflow checked
+
 checks/test_curve_packets.py
 seed arcs moment_checks samples 126 28 224 12096
 seed arcs moment_checks samples 451 25 200 12096
