@@ -1,6 +1,6 @@
 # 删除和收缩之间的响应区间
 
-[全图区间证书](barrier_reflect.md) · [递归消元](barrier_reduce.md) · [测试](checks/barrier_ports.py) · [记录](evidence/barrier_ports.txt)
+[全图区间证书](barrier_reflect.md) · [递归消元](../icml_A_box_sdd_qp/barrier_reduce.md) · [测试](checks/barrier_ports.py) · [记录](evidence/barrier_ports.txt)
 
 **子定理。** 预选任意一组边 $S$，允许它们的局部曲率改变任意倍数。只用另外两张线性图，可以同时界定剩余每条边受 $S$ 影响的程度。两张图分别删除、收缩 $S$，其响应差给出每条边的误差半径。这里取的是椭球在每个坐标上的投影，没有假设电流逐边单调。
 
@@ -62,7 +62,7 @@ $$
  |W_i(t)-W_i(t_0)-[(U+V-I)(t-t_0)]_i|
  \le \sqrt{J_{ii}}\,\|t-t_0\|_J.                              \tag{2}
 $$
-参考响应可通过在 $G$ 上用固定二次型、在 $S$ 上保留障碍的[小图问题](barrier_reduce.md)计算。调用此式时必须计入那次求解。取 $t_0=e_G$，偏差只由 $G$ 的余项引起。
+参考响应可通过在 $G$ 上用固定二次型、在 $S$ 上保留障碍的[小图问题](../icml_A_box_sdd_qp/barrier_reduce.md)计算。调用此式时必须计入那次求解。取 $t_0=e_G$，偏差只由 $G$ 的余项引起。
 
 ## 3　筛选判据
 
@@ -74,7 +74,7 @@ $$
 $$
 则真实 $w_G$ 在盒内。证明是 $w_G\mapsto W(e_G-\rho_G(w_G))$ 连续且由 (1) 映回盒内，任一不动点连同相应 $u_S$ 都满足完整驻点方程。若用 (2)，可将第一项改成 $|W(t_0)-c_0|$ 并将最后的根式改成 $\|f\|_2$。也可用 $\min(\|f\|_2,\sqrt{f^\top|J|f})$ 上界 $\|t-t_0\|_J$。
 
-将 $S$ 和 $G$ 中区间无法排除远移动的坐标一起交给[静态消元](barrier_reduce.md)，仍须检查总大小。式 (3) 只给定充分条件。例如最后一项的平方和是 $\operatorname{tr}J$ 乘公共能量因子，$\operatorname{tr}J$ 可能大到 $|S|$。不能直接把这个乘积计成 $O(k\delta^2)$。
+将 $S$ 和 $G$ 中区间无法排除远移动的坐标一起交给[静态消元](../icml_A_box_sdd_qp/barrier_reduce.md)，仍须检查总大小。式 (3) 只给定充分条件。例如最后一项的平方和是 $\operatorname{tr}J$ 乘公共能量因子，$\operatorname{tr}J$ 可能大到 $|S|$。不能直接把这个乘积计成 $O(k\delta^2)$。
 
 ## 4　不显式形成稠密矩阵
 

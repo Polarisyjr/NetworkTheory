@@ -1,6 +1,6 @@
 # 按边分块，把跨块电流单独计费
 
-[单次采样](barrier_batch.md) · [局部选边](barrier_patch_rules.md) · [测试](checks/test_barrier_patches.py)
+[单次采样](../icml_A_box_sdd_qp/barrier_batch.md) · [局部选边](barrier_patch_rules.md) · [测试](checks/test_barrier_patches.py)
 
 **子定理草稿。** 给定任意边分块，允许不同块共享任意多个顶点。仅对块与块之间的环路方向做分层估计。若块内能用[局部判据](barrier_patch_rules.md)，选边代价中原来的全图逆谱隙可换成块内参数和一个跨块参数。这个方法不要求全图扩展，也未证明所有图都能找到合适的分块。
 

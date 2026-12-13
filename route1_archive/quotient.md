@@ -1,6 +1,6 @@
 # M76–M77　按割宽而非弧数收缩层次树
 
-[路线图](README.md) · [倒数响应](harmonic.md) · [两种宽度修复](local.md) · [收缩与时钟](checks/quotient.py) · [执行](checks/hot.py) · [测试](checks/test_hot.py)
+[路线图](../ROADMAP.md) · [倒数响应](harmonic.md) · [两种宽度修复](local.md) · [收缩与时钟](checks/quotient.py) · [执行](checks/hot.py) · [测试](checks/test_hot.py)
 
 **条件定理。** 沿用 M75 的阶段数、网格与 $J=128\alpha\beta$，每阶段只建一次完整静态族。普通行满足相对误差要求后，称当前缓存割宽超过本阶段初始割宽两倍的行为热行。只有存在热行时才做一次联合检查。第 $q$ 次检查的热行数记为 $k_q$。若完整静态族和商图族的质量、深度均为多对数且可近线性构造，单次承诺内层的时间为
 $$

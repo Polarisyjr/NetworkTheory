@@ -1,6 +1,6 @@
 # M50　长路径上只对小容量弧计数
 
-[路线图](README.md) · [M49 的内层要求](deficit.md) · [局部机证](proofs/M50_Segments.lean) · [显式路径实现](checks/segments.py)
+[路线图](../ROADMAP.md) · [M49 的内层要求](deficit.md) · [局部机证](proofs/M50_Segments.lean) · [显式路径实现](checks/segments.py)
 
 **纸笔定理。** 取 M49 的 $\rho=2$，用 $M$ 表示点边总数。称原始容量至少 $K/2$ 的弧为大弧，其余为小弧，分类在这一次调用内固定。若存在值为 $2K$ 的可行流 $g$，定义其每单位流的小弧用量
 

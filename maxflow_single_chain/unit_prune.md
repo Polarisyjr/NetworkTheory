@@ -1,6 +1,6 @@
 # M99 附录　只用整数单位推送的剪枝
 
-[路线图](README.md) · [程序](checks/unit_prune.py) · [枚举回放](checks/test_unit_prune.py) · [局部机证](proofs/M99_Butterfly.lean)
+[路线图](../ROADMAP.md) · [程序](checks/unit_prune.py) · [枚举回放](checks/test_unit_prune.py) · [局部机证](proofs/M99_Butterfly.lean)
 
 **可选替换。** [M174–178、M185](heights.md) 在固定端口上只存点高与余量，可用完整度数扫描处理升降。它同时给出稳定扩展率、剪掉体积及跨边界，不需要限制最大度数。
 

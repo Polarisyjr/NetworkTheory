@@ -1,6 +1,6 @@
 # M105　只压缩到下一个窗口
 
-[路线图](README.md) · [合并稿](single_chain.md) · [有序分裂](ordered.md) · [局部机证](proofs/M105_Scale.lean)
+[路线图](../ROADMAP.md) · [合并稿](single_chain.md) · [有序分裂](ordered.md) · [局部机证](proofs/M105_Scale.lean)
 
 **条件性推论。** 沿用 M104 的全部接口与正确性假设，优化第 5 节的参数。令 $N=\Theta(m)$。候选的期望时间为
 $$

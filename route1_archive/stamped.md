@@ -1,6 +1,6 @@
 # M96　局部修正的跨时刻复用
 
-[路线图](README.md) · [方向冲突](conflicts.md) · [时间戳维护](checks/stamped.py) · [回放](checks/test_stamped.py) · [局部机证](proofs/M96_Stamped.lean)
+[路线图](../ROADMAP.md) · [方向冲突](conflicts.md) · [时间戳维护](checks/stamped.py) · [回放](checks/test_stamped.py) · [局部机证](proofs/M96_Stamped.lean)
 
 沿用 M95 的符号 $z=Jr$，$g=(h-2w)_+$，$b_j=2W_j$，$W_j$ 为阶段开始时的行宽。允许在返回成功时同时放宽弦容量和行容差至原来的两倍。返回违规时仍对原约束求割。这样在缓存变化后，部分老证书只需检查改动弧上的标量。
 

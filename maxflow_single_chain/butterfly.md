@@ -1,6 +1,6 @@
 # M99　同时保留割和传递势差的稀疏图
 
-[路线图](README.md) · [剪枝](unit_prune.md) · [延迟时钟](relay.md) · [局部机证](proofs/M99_Butterfly.lean) · [配对网络](checks/butterfly.py) · [回放](checks/test_butterfly.py)
+[路线图](../ROADMAP.md) · [剪枝](unit_prune.md) · [延迟时钟](relay.md) · [局部机证](proofs/M99_Butterfly.lean) · [配对网络](checks/butterfly.py) · [回放](checks/test_butterfly.py)
 
 **子定理。** 设无向图有 $n$ 个点，权重为二次幂，有多对数个尺度。允许自适应边增删。用一份静态扩展图分解算法、整数推流、二进制合并与配对平均，可以在原顶点上维护显式稀疏图 $H$。它可有新端点对和平行边，不要求是原图的子图。用 $P$ 表示足够大的多对数，有
 $$

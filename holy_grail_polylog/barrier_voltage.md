@@ -1,6 +1,6 @@
 # 用带符号的顶点残差约束所有势差
 
-[批量采样](barrier_batch.md) · [判据能分开的情形](barrier_voltage_cases.md) · [有理数检查](checks/test_barrier_voltage.py)
+[批量采样](../icml_A_box_sdd_qp/barrier_batch.md) · [判据能分开的情形](barrier_voltage_cases.md) · [有理数检查](checks/test_barrier_voltage.py)
 
 **子定理草稿。** 给定任意预测势，只用其残差和一个加权图就能给出真实势差的逐边上界。大残差在多个点同时出现时，证书对总能量只取对数。它要求带符号的对角扰动相对于一张接地图足够小。尚未证明总能在多对数次试探内找到通过判据且选集足够小的预测势。
 
@@ -57,7 +57,7 @@ $$
  [\phi'(y_i)-u_iB_i,\ \phi'(y_i)+u_iB_i]\ \subset\
  (\phi'(a_i-w_i),\ \phi'(a_i+w_i)),
 $$
-则该边可以使用二阶延伸，其他边全部加入 $S$。对于不同预测可分别生成安全名单后取并集。该规则直接覆盖真实解，因而一次[静态消元试算](barrier_reduce.md)就够，前提是 $|S|$ 也在预算内。
+则该边可以使用二阶延伸，其他边全部加入 $S$。对于不同预测可分别生成安全名单后取并集。该规则直接覆盖真实解，因而一次[静态消元试算](../icml_A_box_sdd_qp/barrier_reduce.md)就够，前提是 $|S|$ 也在预算内。
 
 特别地，当 $L$ 每点有到地电导 $\eta_v>0$，还可使用
 $$

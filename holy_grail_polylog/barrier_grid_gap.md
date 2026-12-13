@@ -1,6 +1,6 @@
 # 同一个网格步上两种筛选的差别
 
-[区间证书](barrier_reflect.md) · [杠杆筛选](barrier_leverage.md) · [原图嵌入](barrier_batch.md)
+[区间证书](barrier_reflect.md) · [杠杆筛选](barrier_leverage.md) · [原图嵌入](../icml_A_box_sdd_qp/barrier_batch.md)
 
 **结论。** 存在原图为单位容量三维网格子图、且所有边都在源汇路上的实例，在根路径的一步中，双侧杠杆筛选按规则实际选入 $\Omega(m)$ 条边，同一步的全图区间证书可以直接证明没有一条远边。这排除了仅靠全局能量乘两类杠杆分数的规则作为统一选集算法。它没有给出整个求解问题的时间下界。
 

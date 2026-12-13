@@ -1,6 +1,6 @@
 # M97　把有序顶点分裂转为普通边更新
 
-[路线图](README.md) · [递推的机证](proofs/M97_Ordered.lean) · [精确商图回放](checks/test_ordered.py)
+[路线图](../ROADMAP.md) · [递推的机证](proofs/M97_Ordered.lean) · [精确商图回放](checks/test_ordered.py)
 
 **只需割界的实现。** [M119](refresh.md) 给出按初始化之后任意前缀计费的候选证明，接入时用公共比例保留精度。
 

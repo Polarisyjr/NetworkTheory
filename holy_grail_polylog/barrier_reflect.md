@@ -1,12 +1,12 @@
 # 一般图上对数障碍的区间证书
 
-[批量路径](barrier_batch.md) · [删边与收缩](barrier_ports.md) · [网格程序](checks/barrier_envelope.py) · [实验记录](evidence/barrier_envelope.txt)
+[批量路径](../icml_A_box_sdd_qp/barrier_batch.md) · [删边与收缩](barrier_ports.md) · [网格程序](checks/barrier_envelope.py) · [实验记录](evidence/barrier_envelope.txt)
 
 **子定理草稿。** 以下证书适用于一般关联矩阵，不要求共端点。给定一次采样的锚点和线性方程，可以在求真实终点之前，检查一组逐坐标区间是否足以覆盖真实移动。通过后即可只让一部分坐标保留真实障碍。没有证明所有采样都能在多对数次尝试内通过。首轮选集失败可以改用[删边与收缩证书](barrier_ports.md)。
 
 ## 1　把所有非线性放在一维函数中
 
-固定[批量采样](barrier_batch.md)的一步，已将 $t$ 吸收进 $Q,c$。设 $a$ 为锚点，$x$ 为未知真实终点，$D=\operatorname{diag}(\phi''(a_i))$，$\phi(s)=-\log(4s(1-s))$。记
+固定[批量采样](../icml_A_box_sdd_qp/barrier_batch.md)的一步，已将 $t$ 吸收进 $Q,c$。设 $a$ 为锚点，$x$ 为未知真实终点，$D=\operatorname{diag}(\phi''(a_i))$，$\phi(s)=-\log(4s(1-s))$。记
 $$
  \begin{aligned}
  u &= D^{1/2}(x-a), & v &=D^{-1/2}(\nabla\Phi(x)-\nabla\Phi(a)),\\
@@ -90,7 +90,7 @@ $$
 
 * 对每个新 $q$ 独立生成 $O(\log(k/\nu))$ 份独立标准 Cauchy 向量 $g$，计算 $T\operatorname{diag}(q)g$。每行的特征函数是 $\prod_j\exp(-|tT_{ij}q_j|)$，所以该行是尺度 $(|T|q)_i$ 的 Cauchy 变量。绝对值落在尺度一半之下、或两倍之上的概率各为 $2\arctan(1/2)/\pi<0.30$。中位数乘二，以至少 $1-\nu$ 的概率同时给出所有行的上界，至多放大四倍。尺度零的行精确为零。每次对已有历史条件化，按总调用上限分配 $\nu$。判别使用估计上界，不能用低估结果。实际的[稠密诊断](checks/barrier_envelope.py)使用精确矩阵形式的浮点计算，没有执行抽样。
 * 若求解只精确到逐项绝对误差 $\epsilon$，把中位数加 $\epsilon$ 后再乘二。可对 Cauchy 样本的绝对值设上限，把超限事件单独计入失败概率，因为 $\Pr(|g|>t)\le2/(\pi t)$。截断范围内把样本细分至网格宽度 $\epsilon/(1+\|q\|_2)$ 时，乘积逐项误差至多 $\epsilon$，这是由 $\|T\|_2\le1$ 得出。可由均匀随机数经正切变换生成，在截断范围内导数上界为 $\pi(1+t^2)$。这些是算术模型中的精度需求。固定点判别中都应使用包含数值误差的上界，区间不足则拒绝。未对所有外部线性例程给出 Word-RAM 实现。
-* 当每次只试多对数个中心和半径时，以上判别只花输入规模乘多对数的算术成本。若所有递归输入均能通过并且最终选集满足 $O(k\delta^2\,\mathrm{polylog})$，就满足[递归计费](barrier_reduce.md)。若某次不通过，不能把它当作无解。
+* 当每次只试多对数个中心和半径时，以上判别只花输入规模乘多对数的算术成本。若所有递归输入均能通过并且最终选集满足 $O(k\delta^2\,\mathrm{polylog})$，就满足[递归计费](../icml_A_box_sdd_qp/barrier_reduce.md)。若某次不通过，不能把它当作无解。
 
 一个可验证的充分条件如下。将 $L$ 的线性边与 $B$ 的列对应的电导边合并，$I-P$ 是合并图对称电流投影的主子矩阵。由[加权电流局部化界](curve_locality.md)有 $\|M\|_2\le\Lambda=1+4\ln n$。令 $\gamma=1/(16\Lambda)$，$g=|h|+\|e\|_2\mathbf1/\sqrt{k}$，若 $e=0$ 直接返回锚点。记
 $$
@@ -104,6 +104,6 @@ $$
 
 ## 7　数值复核
 
-[程序](checks/barrier_envelope.py)观察[批量网格实验](checks/barrier_grid.py)的每个非初始采样点。按上一步为准确驻点时的公式 $e=\delta D^{-1/2}\nabla\Phi(a)$ 生成预测，再独立对照试算结束后的浮点解。这里的残差和间隙不是区间算术认证，整数流和等值割仍单独验收。12 组测试全部提前取得证书，步长用 $1/32,1/8$ 压测，大于理论保守步长。
+[程序](checks/barrier_envelope.py)观察[批量网格实验](../icml_A_box_sdd_qp/checks/barrier_grid.py)的每个非初始采样点。按上一步为准确驻点时的公式 $e=\delta D^{-1/2}\nabla\Phi(a)$ 生成预测，再独立对照试算结束后的浮点解。这里的残差和间隙不是区间算术认证，整数流和等值割仍单独验收。12 组测试全部提前取得证书，步长用 $1/32,1/8$ 压测，大于理论保守步长。
 
 [记录](evidence/barrier_envelope.txt)共 7,599 步，全由 (5) 通过。按坐标和步数计重，实际越过原保留区间的有 70,356 次，选入 70,358 次，多选两次，没有观察到漏选。这个实验不测试递归缩小率。大步下很多坐标都会入选。[集中信号测试](barrier_ports.md)展示了 (5) 和 (6) 都不能作出判定的情况。

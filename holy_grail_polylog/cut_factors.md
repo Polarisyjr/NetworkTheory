@@ -1,6 +1,6 @@
 # 用边界割表求精确最大流
 
-[研究分支](README.md) · [交叉弧反例](wide_guards.md) · [求解器](checks/cut_factors.py) · [穷举核验](checks/test_cut_factors.py)
+[研究分支](../ROADMAP.md) · [交叉弧反例](wide_guards.md) · [求解器](checks/cut_factors.py) · [穷举核验](checks/test_cut_factors.py)
 
 **纸笔定理，待独立复核。** 输入为有向整数容量图、两个不同端点 $s,t$，共 $n$ 点、$m$ 弧，总容量 $U$。给定 $k$ 条额外弧和删去它们之后的宽度 $w$ 消元序。可确定性地求整数最大流和等值割，算术及比较次数为
 $$

@@ -1,6 +1,6 @@
 # M186–196　从逐步执行到单次尝试的条件时间界
 
-[路线图](README.md) · [单次尝试](attempt.md) · [原参数](deadline.md) · [阶段分析](chain_proof.md) · [逐批测试](checks/test_prefix_work.py)
+[路线图](../ROADMAP.md) · [单次尝试](attempt.md) · [原参数](deadline.md) · [阶段分析](chain_proof.md) · [逐批测试](checks/test_prefix_work.py)
 
 **合并结论。** 固定 M137 的整数容量有向最大流归约，采用下列替换。在本文列明的历史、图和字操作成本前提下，[M193.trial](proofs/M193_Combined.lean) 推出单次失败率至多 $1/4$ 和显式的期望工作上界。该定理不假设样本、隔离、超时和读数错误相互独立。它要求各份记录对应同一个带权尝试，且每个随机选择有相应的条件分布。第 6 节列出尚未机证的对应。
 

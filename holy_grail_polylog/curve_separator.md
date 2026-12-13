@@ -2,7 +2,7 @@
 
 [单点改写](curve_anchor.md) · [两端估计](curve_chords.md) · [持久化实现](checks/curve_separator.py) · [网格检查](checks/test_curve_separator.py)
 
-**受限图族的推论，待独立复核。** 输入另给一棵二叉树，叶子是增广弧，深度 $d$，每个子树的弧与外部弧共享至多 $w$ 个顶点。若 $d,w=\mathrm{poly}(P)$，可以实现单点改写所需的动态抽样，得到期望 $N\,\mathrm{poly}(P)$ 位操作的精确整数流割算法。沿用原来的 $N=2(m+1),\ P=\lceil\log_2(64N(U+1))\rceil$，忽略孤立点的输入处理。结论依赖[单点改写](curve_anchor.md)及[整数舍入](deficit.md)。相对[六组压缩](curve_frame.md)，这里允许块内的状态逐弧不同。
+**受限图族的推论，待独立复核。** 输入另给一棵二叉树，叶子是增广弧，深度 $d$，每个子树的弧与外部弧共享至多 $w$ 个顶点。若 $d,w=\mathrm{poly}(P)$，可以实现单点改写所需的动态抽样，得到期望 $N\,\mathrm{poly}(P)$ 位操作的精确整数流割算法。沿用原来的 $N=2(m+1),\ P=\lceil\log_2(64N(U+1))\rceil$，忽略孤立点的输入处理。结论依赖[单点改写](curve_anchor.md)及[整数舍入](../icml_B_predicted_maxflow/deficit.md)。相对[六组压缩](curve_frame.md)，这里允许块内的状态逐弧不同。
 
 关键是直接对**两个版本的差**作剪枝。单步维护所有弧的最大归一化偏移会涉及大量线性函数的上包络。本方法只在未改写的块上求一个二次型，允许漏掉小位移。对边界很宽的一般图，更新和查询中的矩阵运算仍可能超支。
 

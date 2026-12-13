@@ -1,6 +1,6 @@
 # M254–262　由末阶段恢复原费用的整数转运
 
-[路线图](README.md) · [执行树](execution.md) · [转运归约](tight_tree.md) · [单位间隔](slack.md) · [声明清单](index.md)
+[路线图](../ROADMAP.md) · [执行树](execution.md) · [转运归约](tight_tree.md) · [单位间隔](slack.md) · [声明清单](../index.md)
 
 **[Decode.decode](proofs/M260_Decode.lean)** 给定扰动转运的一个最优实数流用于分析。无并列且末阶段误差合格时，只读未取整的点势，用 $2s_e<1$ 选出的边集有下列性质。
 

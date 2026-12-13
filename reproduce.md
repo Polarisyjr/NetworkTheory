@@ -1,596 +1,596 @@
 # 复核现行库
 
-[研究入口](README.md) · [固定版本](end_to_end.md) · [现行索引](index.md) · [声明与公理](evidence/axioms.tsv)
+[研究入口](ROADMAP.md) · [固定版本](maxflow_single_chain/end_to_end.md) · [现行索引](index.md) · [声明与公理](tools/axioms.tsv)
 
-在本目录运行。依赖 Python 3 标准库、Lean 4.15.0 和带 Mathlib v4.15.0 的 Lake 项目。命令中的环境和项目路径对应当前工作区，可替换为其他同版本项目。
+在仓库根目录运行。各专题目录的脚本用 tools/run 启动，它会进入脚本所在目录并把所有目录的 checks 加入导入路径。依赖 Python 3 标准库、Lean 4.15.0 和带 Mathlib v4.15.0 的 Lake 项目。命令中的环境和项目路径对应当前工作区，可替换为其他同版本项目。
 
 ~~~bash
 set -eu
-source ../../lean_accel/env.sh
+source ../lean_accel/env.sh
 RUN=$(mktemp -d)
-python3 -B checks/lean.py ../../lean_accel/bench > "$RUN/axioms.tsv"
-diff -u evidence/axioms.tsv "$RUN/axioms.tsv"
-python3 -B checks/validate.py
+python3 -B tools/lean.py ../lean_accel/bench > "$RUN/axioms.tsv"
+diff -u tools/axioms.tsv "$RUN/axioms.tsv"
+python3 -B tools/validate.py
 ~~~
 
-[Lean 检查器](checks/lean.py) 在新建的临时目录中按依赖顺序编译 proofs 下的源文件，允许导入 Mathlib 子模块及编号更早的现行模块。每次重放都重新生成所需的本地 olean 文件。在每个文件末尾追加公开声明的公理查询，检查编译结果、警告、占位符和公理依赖。本版从历史材料中选取 73 条主定理，另有 5 条修订定理、M49 至 M282 的 992 条定理及 16 条公开辅助引理，共 1,086 条公开声明。一条私有引理随文件编译。允许的公理为 propext、Classical.choice、Quot.sound。
+[Lean 检查器](tools/lean.py) 在新建的临时目录中按依赖顺序编译 proofs 下的源文件，允许导入 Mathlib 子模块及编号更早的现行模块。每次重放都重新生成所需的本地 olean 文件。在每个文件末尾追加公开声明的公理查询，检查编译结果、警告、占位符和公理依赖。本版从历史材料中选取 73 条主定理，另有 5 条修订定理、M49 至 M282 的 992 条定理及 16 条公开辅助引理，共 1,086 条公开声明。一条私有引理随文件编译。允许的公理为 propext、Classical.choice、Quot.sound。
 
-[一致性检查](checks/validate.py) 核对现行模块清单、索引行号、文档链接和公理记录。它不能取代 Lean 重放。修改经过审阅的声明后，可用以下命令生成索引。
+[一致性检查](tools/validate.py) 核对现行模块清单、索引行号、文档链接和公理记录。它不能取代 Lean 重放。修改经过审阅的声明后，可用以下命令生成索引。
 
 ~~~bash
-python3 -B checks/index.py
+python3 -B tools/index.py
 ~~~
 
-纸笔推导的范围由[子定理](lemmas.md)和[受限反例](barriers.md)说明。实验退出码、历史标题和旧定理名均不作为证明依据。现行证明、索引与检查工具可在没有历史目录的副本中独立使用。
+纸笔推导的范围由[子定理](route1_archive/lemmas.md)和[受限反例](route1_archive/barriers.md)说明。实验退出码、历史标题和旧定理名均不作为证明依据。现行证明、索引与检查工具可在没有历史目录的副本中独立使用。
 
 ## 整数失衡与路径段
 
 ~~~bash
-python3 -B checks/test_deficit.py
-python3 -B checks/test_segments.py
+tools/run icml_B_predicted_maxflow/checks/test_deficit.py
+tools/run icml_B_predicted_maxflow/checks/test_segments.py
 ~~~
 
-[失衡测试](checks/test_deficit.py) 用慢速增广构造带噪声的候选，核对 890 个最大流与枚举割、160 个多点供需实例、1,600 次舍入。[路径段测试](checks/test_segments.py) 检查交叉撤流、64 条长路的 16 个阶段、350 个已知见证和 30 次带最终割验证的完整运行。两套测试均使用确定的随机种子。显式路径参考代码未实现动态树阻断和日志重放，测试仅用于检查数值及图上行为。
+[失衡测试](icml_B_predicted_maxflow/checks/test_deficit.py) 用慢速增广构造带噪声的候选，核对 890 个最大流与枚举割、160 个多点供需实例、1,600 次舍入。[路径段测试](icml_B_predicted_maxflow/checks/test_segments.py) 检查交叉撤流、64 条长路的 16 个阶段、350 个已知见证和 30 次带最终割验证的完整运行。两套测试均使用确定的随机种子。显式路径参考代码未实现动态树阻断和日志重放，测试仅用于检查数值及图上行为。
 
 ## 两种弧长与动态树
 
 ~~~bash
-python3 -B checks/test_reference.py
+tools/run icml_B_predicted_maxflow/checks/test_reference.py
 ~~~
 
-[M51 与 M52 测试](checks/test_reference.py) 对照并联路、交叉长路、单位捷径、等容量共享入口和增加上游分支后的实例。另检查 5,000 个随机阻断问题、长公共前缀、600 个带比较流的实例和 120 个 M49 完整求解与枚举割。运行时开启断言。M51 使用[动态树阻断](checks/blocking.py)，M52 在[同一求解器](checks/reference.py)上实现线段二分。多候选方案后续在 M54 中实现。随机测试和阶段日志均不能验证一般渐近界。
+[M51 与 M52 测试](icml_B_predicted_maxflow/checks/test_reference.py) 对照并联路、交叉长路、单位捷径、等容量共享入口和增加上游分支后的实例。另检查 5,000 个随机阻断问题、长公共前缀、600 个带比较流的实例和 120 个 M49 完整求解与枚举割。运行时开启断言。M51 使用[动态树阻断](icml_B_predicted_maxflow/checks/blocking.py)，M52 在[同一求解器](icml_B_predicted_maxflow/checks/reference.py)上实现线段二分。多候选方案后续在 M54 中实现。随机测试和阶段日志均不能验证一般渐近界。
 
 ## 多层与预算复用
 
 ~~~bash
-python3 -B checks/test_layers.py
+tools/run icml_B_predicted_maxflow/checks/test_layers.py
 ~~~
 
-[复核脚本](checks/test_layers.py) 直接按点集重算每条分离行，检查 180 次椭球中心切的样本包含关系、12 组少数大误差、100 组双向净额恒等式。另以 120 个小图枚举最小割，覆盖平行弧、自环、不连通图及多种预算，并测试长路、交叉与错误预算触发增大猜测的行为。小图上若行数上界达到点数，求解器会完整运行 M51。多维拟合部分另有触发实际分离与切割的用例。测试无法替代最坏情形分析。
+[复核脚本](icml_B_predicted_maxflow/checks/test_layers.py) 直接按点集重算每条分离行，检查 180 次椭球中心切的样本包含关系、12 组少数大误差、100 组双向净额恒等式。另以 120 个小图枚举最小割，覆盖平行弧、自环、不连通图及多种预算，并测试长路、交叉与错误预算触发增大猜测的行为。小图上若行数上界达到点数，求解器会完整运行 M51。多维拟合部分另有触发实际分离与切割的用例。测试无法替代最坏情形分析。
 
 ## 无模板投影
 
 ~~~bash
-python3 -B checks/test_project.py
+tools/run route1_archive/checks/test_project.py
 ~~~
 
-[投影测试](checks/test_project.py) 检查输入预算、投影方式、保留流量与否、是否全弧更新的组合。平行连接路对照包含 9 轮和 2 轮的回归检查。固定种子另跑 5,000 个随机图，带见证时逐轮检查误差下降，所有 flow 与 cut 分别核对流值、守恒、容量或割值。open 为未决。轮数记录不能用作复杂度证明。
+[投影测试](route1_archive/checks/test_project.py) 检查输入预算、投影方式、保留流量与否、是否全弧更新的组合。平行连接路对照包含 9 轮和 2 轮的回归检查。固定种子另跑 5,000 个随机图，带见证时逐轮检查误差下降，所有 flow 与 cut 分别核对流值、守恒、容量或割值。open 为未决。轮数记录不能用作复杂度证明。
 
 ## 串联与并行守恒
 
 ~~~bash
-python3 -B checks/test_serial.py
+tools/run route1_archive/checks/test_serial.py
 ~~~
 
-[回归脚本](checks/test_serial.py) 检查延迟二环和串联图，另测 2,000 个随机图的极大环流、一般盒点能量不等式和投影输出。内点修正打开时累计势可越过源汇区间，有专门的割阈值检查。
+[回归脚本](route1_archive/checks/test_serial.py) 检查延迟二环和串联图，另测 2,000 个随机图的极大环流、一般盒点能量不等式和投影输出。内点修正打开时累计势可越过源汇区间，有专门的割阈值检查。
 
 ## 固定割与误差合并
 
 ~~~bash
-python3 -B checks/test_averaging.py
-python3 -B checks/test_cut_sweep.py
+tools/run route1_archive/checks/test_averaging.py
+tools/run route1_archive/checks/test_cut_sweep.py
 ~~~
 
-[合并测试](checks/test_averaging.py) 检查 1,000 组历史和 5 个硬截断实例。[固定割测试](checks/test_cut_sweep.py) 包含三点失败回放、延迟读取对照、350 个固定割问题、100 组树形历史、千点链和串联实例。质量 1 仅适用于有相应证明的族，通用生成树试探失败可以返回 open。
+[合并测试](route1_archive/checks/test_averaging.py) 检查 1,000 组历史和 5 个硬截断实例。[固定割测试](route1_archive/checks/test_cut_sweep.py) 包含三点失败回放、延迟读取对照、350 个固定割问题、100 组树形历史、千点链和串联实例。质量 1 仅适用于有相应证明的族，通用生成树试探失败可以返回 open。
 
 ## 倒数响应、固定阶段和单锚弧
 
 ~~~bash
-python3 -B checks/test_balance.py
-python3 -B checks/test_contract.py
-python3 -B checks/test_transport.py
+tools/run route1_archive/checks/test_balance.py
+tools/run route1_archive/checks/test_contract.py
+tools/run route1_archive/checks/test_transport.py
 ~~~
 
-[倒数测试](checks/test_balance.py) 包括定时器、两种修复、100 个精确图的枚举割和强制回退。指定种子的 100 个小图共调用内层 588 次，502 次返回弱候选，86 次给出割，未触发回退。另一个专门的用例强制回退。[截断增长测试](checks/test_contract.py) 与[单锚弧测试](checks/test_transport.py) 分别覆盖三组完整轨迹和 30 个短轨迹。后者还小规模接入 M49。回放仅用于验证程序和局部不变量，精确输出、回退和条件复杂度分开评价。
+[倒数测试](route1_archive/checks/test_balance.py) 包括定时器、两种修复、100 个精确图的枚举割和强制回退。指定种子的 100 个小图共调用内层 588 次，502 次返回弱候选，86 次给出割，未触发回退。另一个专门的用例强制回退。[截断增长测试](route1_archive/checks/test_contract.py) 与[单锚弧测试](route1_archive/checks/test_transport.py) 分别覆盖三组完整轨迹和 30 个短轨迹。后者还小规模接入 M49。回放仅用于验证程序和局部不变量，精确输出、回退和条件复杂度分开评价。
 
 一并重跑所有 Python 测试可执行以下命令。
 
 ~~~bash
 set -eu
-for casefile in checks/test_*.py; do python3 -B "$casefile"; done
-python3 -B checks/validate.py
+for casefile in */checks/test_*.py; do tools/run "$casefile"; done
+python3 -B tools/validate.py
 ~~~
 
-M71 的指定精度检查在同一个 [test_transport.py](checks/test_transport.py) 的 high_precision 中，使用 $P=64L$。各脚本的本轮输出保存在[回放记录](evidence/tests.txt)，不作为定理证明。含选树、联调、精度与压缩对照的 105 个脚本的输出分批用系统 Python 3.8 加 -BS 重放并记录。
+M71 的指定精度检查在同一个 [test_transport.py](route1_archive/checks/test_transport.py) 的 high_precision 中，使用 $P=64L$。各脚本的本轮输出保存在[回放记录](tools/tests.txt)，不作为定理证明。含选树、联调、精度与压缩对照的 105 个脚本的输出分批用系统 Python 3.8 加 -BS 重放并记录。
 
-运行 python3 -B checks/test_tail.py 可用分组算术检查[反例 J](barriers.md)，无需实际分配数千万条重复弧。
+运行 tools/run route1_archive/checks/test_tail.py 可用分组算术检查[反例 J](route1_archive/barriers.md)，无需实际分配数千万条重复弧。
 
 ## M72 与静态接口
 
 ~~~bash
-python3 -B checks/test_badcut.py
-python3 -B checks/test_family.py
+tools/run route1_archive/checks/test_badcut.py
+tools/run route1_archive/checks/test_family.py
 ~~~
 
-[排序和历史](checks/test_badcut.py) 逐阈值核对面积和最小加权割，并回放三点轨迹。[静态测试](checks/test_family.py) 将树形动态规划与内部标签全枚举比较，另查分量和非嵌套输入。使用系统 Python 3。这两个脚本不调用论文的随机化构造。
+[排序和历史](route1_archive/checks/test_badcut.py) 逐阈值核对面积和最小加权割，并回放三点轨迹。[静态测试](route1_archive/checks/test_family.py) 将树形动态规划与内部标签全枚举比较，另查分量和非嵌套输入。使用系统 Python 3。这两个脚本不调用论文的随机化构造。
 
 ## M73 的参数
 
-运行 python3 -B checks/test_masked.py 可检查[指数尺度](checks/test_masked.py)、预算递推和标量屏障。脚本不展开巨大图，不能替代[真实轨迹的推导](masked.md)。
+运行 tools/run route1_archive/checks/test_masked.py 可检查[指数尺度](route1_archive/checks/test_masked.py)、预算递推和标量屏障。脚本不展开巨大图，不能替代[真实轨迹的推导](route1_archive/masked.md)。
 
 ## M74–75 的局部修复
 
-运行 python3 -B checks/test_local.py 检查[局部图](checks/kernel.py)和[倒数更新](checks/local.py)。240 次小图逐割核对，120 次给定初势的局部运行检查计时器、割提升、斜率与缓存，另有三点完整回放和超出类大小限制时停止的用例。给定初势不用于断言 M66 从零开始的势上界。
+运行 tools/run route1_archive/checks/test_local.py 检查[局部图](route1_archive/checks/kernel.py)和[倒数更新](route1_archive/checks/local.py)。240 次小图逐割核对，120 次给定初势的局部运行检查计时器、割提升、斜率与缓存，另有三点完整回放和超出类大小限制时停止的用例。给定初势不用于断言 M66 从零开始的势上界。
 
 ## M76–77 的收缩和区间时钟
 
-运行 python3 -B checks/test_hot.py 可重放[商图测试](checks/test_hot.py)。对照 240 组小图、70 个指定初势，包含实际联合更新、完整三点运行和一万条平行边的聚合。
+运行 tools/run route1_archive/checks/test_hot.py 可重放[商图测试](route1_archive/checks/test_hot.py)。对照 240 组小图、70 个指定初势，包含实际联合更新、完整三点运行和一万条平行边的聚合。
 
 ## M78 的商图复用
 
-运行 python3 -B checks/test_reuse_hot.py 核对[二级时钟](checks/test_reuse_hot.py)与直接扫描的到期集合，另含商图替换和整体回放。M77 的回放也用非空段对枚举器重新检查。
+运行 tools/run route1_archive/checks/test_reuse_hot.py 核对[二级时钟](route1_archive/checks/test_reuse_hot.py)与直接扫描的到期集合，另含商图替换和整体回放。M77 的回放也用非空段对枚举器重新检查。
 
 ## M79 的筛选
 
-运行 python3 -B checks/test_closure.py，逐边重算[省略行的影响](checks/test_closure.py)，并核对实际更新、商图重建和直接停止。
+运行 tools/run route1_archive/checks/test_closure.py，逐边重算[省略行的影响](route1_archive/checks/test_closure.py)，并核对实际更新、商图重建和直接停止。
 
 ## M80 的分量
 
-运行 python3 -B checks/test_groups.py，检查[分量证书](checks/test_groups.py)的反复合并拆分、影响计费和完整内层。
+运行 tools/run route1_archive/checks/test_groups.py，检查[分量证书](route1_archive/checks/test_groups.py)的反复合并拆分、影响计费和完整内层。
 
 ## M81–M82 的成对中路
 
-运行 python3 -B checks/test_crossing.py 可核对[参数界和缩小规模的整数回放](checks/test_crossing.py)。保留平行弧的重数，用每种弧一次计算求出总宽度与平方和。脚本按指定次序直接重读，不包含完整延迟通知和外层。实际大参数是纸笔分析。
+运行 tools/run route1_archive/checks/test_crossing.py 可核对[参数界和缩小规模的整数回放](route1_archive/checks/test_crossing.py)。保留平行弧的重数，用每种弧一次计算求出总宽度与平方和。脚本按指定次序直接重读，不包含完整延迟通知和外层。实际大参数是纸笔分析。
 
 ## M83 的森林证书
 
-运行 python3 -B checks/test_treecheck.py，核对[树路径增量](checks/test_treecheck.py)与 7,200 次完整重算，并检查 70 条指定初势的阶段轨迹。通过次数属于样本统计。
+运行 tools/run route1_archive/checks/test_treecheck.py，核对[树路径增量](route1_archive/checks/test_treecheck.py)与 7,200 次完整重算，并检查 70 条指定初势的阶段轨迹。通过次数属于样本统计。
 
 ## M84–85 的隐式割
 
-运行 python3 -B checks/test_circuit.py。对[动态表](checks/circuit.py)做 2,400 次逐步全割枚举、50 次从零开始的完整求解、一次弱候选检查和一个 4,097 条跨割弧的单步样本。枚举轨迹另用了人工步幅测试下传顺序，不用于估计 M66 的步数。
+运行 tools/run route1_archive/checks/test_circuit.py。对[动态表](route1_archive/checks/circuit.py)做 2,400 次逐步全割枚举、50 次从零开始的完整求解、一次弱候选检查和一个 4,097 条跨割弧的单步样本。枚举轨迹另用了人工步幅测试下传顺序，不用于估计 M66 的步数。
 
 ## M86–87 的局部换表
 
-运行 python3 -B checks/test_proxy.py，核对[前缀和辅助图](checks/test_proxy.py)。包含 10,000 次单值变化与排序全算、768 次与全割枚举比较、30 条指定初势的实际阶段及一个从零出发的完整几何合并样本。
+运行 tools/run route1_archive/checks/test_proxy.py，核对[前缀和辅助图](route1_archive/checks/test_proxy.py)。包含 10,000 次单值变化与排序全算、768 次与全割枚举比较、30 条指定初势的实际阶段及一个从零出发的完整几何合并样本。
 
 ## M88 的稠密支撑
 
-运行 python3 -B checks/test_dense.py，检查[参数余量与对称类回放](checks/test_dense.py)。只回放缩小整数参数下的首阶段，第二阶段下界由停止条件推出。
+运行 tools/run route1_archive/checks/test_dense.py，检查[参数余量与对称类回放](route1_archive/checks/test_dense.py)。只回放缩小整数参数下的首阶段，第二阶段下界由停止条件推出。
 
 ## M89–90 的标签
 
-运行 python3 -B checks/test_absorb.py 以及 python3 -B checks/test_promote.py，分别核对[最小整数标签](checks/test_absorb.py)和[动态标记](checks/test_promote.py)。前者含整数解枚举、稠密层次与指定初势，后者含 3,000 次变化、商图和原图割枚举、84 条指定初势轨迹与一个完整内层。测试中的商图试探质量不充当理论保证。
+运行 tools/run route1_archive/checks/test_absorb.py 以及 tools/run route1_archive/checks/test_promote.py，分别核对[最小整数标签](route1_archive/checks/test_absorb.py)和[动态标记](route1_archive/checks/test_promote.py)。前者含整数解枚举、稠密层次与指定初势，后者含 3,000 次变化、商图和原图割枚举、84 条指定初势轨迹与一个完整内层。测试中的商图试探质量不充当理论保证。
 
 ## M91 的终端分批
 
-运行 python3 -B checks/test_batches.py，检查[合并与历史标签](checks/test_batches.py)。人工加入 64 批只检验结构与势差移交。另有 13 个点的实际二批轨迹和 110 条指定初势轨迹，过期证书单独计数。
+运行 tools/run route1_archive/checks/test_batches.py，检查[合并与历史标签](route1_archive/checks/test_batches.py)。人工加入 64 批只检验结构与势差移交。另有 13 个点的实际二批轨迹和 110 条指定初势轨迹，过期证书单独计数。
 
 ## M92 的补充复核
 
-运行 python3 -B checks/test_reserve.py，对照[诱导森林](checks/test_reserve.py)与 240 次全子集搜索，使用 M91 的 110 条同种子轨迹检查过期分类。只将对照脚本中显式给定的相同步幅精度用于两版比较。
+运行 tools/run route1_archive/checks/test_reserve.py，对照[诱导森林](route1_archive/checks/test_reserve.py)与 240 次全子集搜索，使用 M91 的 110 条同种子轨迹检查过期分类。只将对照脚本中显式给定的相同步幅精度用于两版比较。
 
 ## M93–95 的方向冲突
 
-运行 python3 -B checks/test_redistribute.py、python3 -B checks/test_conflicts.py、python3 -B checks/test_signed.py。依次检查七点过期样本、整图流与全割枚举、分量更新与整图流。人工行状态和指定初势阶段均不用于推断零势轨迹的最坏代价。
+运行 tools/run route1_archive/checks/test_redistribute.py、tools/run route1_archive/checks/test_conflicts.py、tools/run route1_archive/checks/test_signed.py。依次检查七点过期样本、整图流与全割枚举、分量更新与整图流。人工行状态和指定初势阶段均不用于推断零势轨迹的最坏代价。
 
 ## M96 的时间戳
 
-运行 python3 -BS checks/test_stamped.py。对照[放宽与紧约束](checks/test_stamped.py)的整图可行性，分别计人工序列和指定初势阶段的复用。
+运行 tools/run route1_archive/checks/test_stamped.py。对照[放宽与紧约束](route1_archive/checks/test_stamped.py)的整图可行性，分别计人工序列和指定初势阶段的复用。
 
 ## M97 的有序分裂
 
-运行 python3 -BS checks/test_ordered.py，核对[四层分块与端点改名](checks/test_ordered.py)。底层只合并平行边，未实现文献中的随机数据结构。
+运行 tools/run maxflow_single_chain/checks/test_ordered.py，核对[四层分块与端点改名](maxflow_single_chain/checks/test_ordered.py)。底层只合并平行边，未实现文献中的随机数据结构。
 
 ## M98–107 单链候选的子测试
 
-- [M98](checks/test_relay.py) 检查删线补偿与每个起点的区间误差。
-- [M99](checks/test_butterfly.py) 和[整数剪枝](checks/test_unit_prune.py) 分别检查槽网络与高度不变量。
-- [M100](checks/test_escalation.py) 枚举小规模自适应博弈及升级硬币。
-- [M101](checks/test_tight_tree.py) 用慢速最短增广和原图全割枚举核对恢复。 [M102](checks/test_shift_dual.py) 以全割枚举核对对偶迭代。
-- [M103](checks/test_rooted.py) 重算真实根和保留边侧。[M104](checks/test_single_chain.py) 回放三层森林和精确商图的 1,680 次查询，未同时运行 M97–100 的全部结构。
+- [M98](maxflow_single_chain/checks/test_relay.py) 检查删线补偿与每个起点的区间误差。
+- [M99](maxflow_single_chain/checks/test_butterfly.py) 和[整数剪枝](maxflow_single_chain/checks/test_unit_prune.py) 分别检查槽网络与高度不变量。
+- [M100](maxflow_single_chain/checks/test_escalation.py) 枚举小规模自适应博弈及升级硬币。
+- [M101](maxflow_single_chain/checks/test_tight_tree.py) 用慢速最短增广和原图全割枚举核对恢复。 [M102](maxflow_single_chain/checks/test_shift_dual.py) 以全割枚举核对对偶迭代。
+- [M103](maxflow_single_chain/checks/test_rooted.py) 重算真实根和保留边侧。[M104](maxflow_single_chain/checks/test_single_chain.py) 回放三层森林和精确商图的 1,680 次查询，未同时运行 M97–100 的全部结构。
 
-- [两层时钟](checks/test_chain_relay.py) 检查 720 次随机势步，含 11,140 次删线，权重档固定。按真实原弧量核对区间上界。
-- [M106](checks/test_diffusion.py) 在 49 个小图上使用显式矩阵和放宽的扫描参数，直接核验方差和原图割条件，另测一次带外部端口的修剪。没有跑理论轮数。
-- [M107](checks/test_bfs_tree.py) 对 25 个树族做 294 轮整数乘权，按基本割与树路分别计算伸展。另用长路径检查分档幸存数。小图用的是专门的测试参数。
+- [两层时钟](maxflow_single_chain/checks/test_chain_relay.py) 检查 720 次随机势步，含 11,140 次删线，权重档固定。按真实原弧量核对区间上界。
+- [M106](maxflow_single_chain/checks/test_diffusion.py) 在 49 个小图上使用显式矩阵和放宽的扫描参数，直接核验方差和原图割条件，另测一次带外部端口的修剪。没有跑理论轮数。
+- [M107](maxflow_single_chain/checks/test_bfs_tree.py) 对 25 个树族做 294 轮整数乘权，按基本割与树路分别计算伸展。另用长路径检查分档幸存数。小图用的是专门的测试参数。
 
-- [单层求解器](checks/test_chain_solver.py) 保留一次无证书返回，用独立增广求得的最优值诊断差距。两种取树方法的结果分开记录。耗时可达数分钟。
-- [反例 N](checks/test_tree_shortcuts.py) 枚举三角形的六种顺序。在路径加匹配图中删除贡献最大的 $r$ 项，比较剩余总变差和原图总变差。
+- [单层求解器](maxflow_single_chain/checks/test_chain_solver.py) 保留一次无证书返回，用独立增广求得的最优值诊断差距。两种取树方法的结果分开记录。耗时可达数分钟。
+- [反例 N](route1_archive/checks/test_tree_shortcuts.py) 枚举三角形的六种顺序。在路径加匹配图中删除贡献最大的 $r$ 项，比较剩余总变差和原图总变差。
 
-- [两层联调](checks/test_integrated.py) 对 M97–103、M106、M107 合并检查。包括一段受控触发和两次从零势到流割验算的完整小图求解。参数和限制见[联调记录](integration.md)。
+- [两层联调](maxflow_single_chain/checks/test_integrated.py) 对 M97–103、M106、M107 合并检查。包括一段受控触发和两次从零势到流割验算的完整小图求解。参数和限制见[联调记录](maxflow_single_chain/integration.md)。
 
-均用 python3 -BS 加对应脚本路径运行。
+均用 tools/run 加对应脚本路径运行。
 
 ## M108 的有限自适应博弈
 
-开头的 Lean 重放包含 [M108](proofs/M108_Game.lean) 的 7 条定理。可从 `escape` 回溯到 `adaptive` 和 `cascade_bound`，分别核对初始预算、整段运行和单次升级。模型与图算法的对应关系见[有限博弈证明](game.md)。
+开头的 Lean 重放包含 [M108](maxflow_single_chain/proofs/M108_Game.lean) 的 7 条定理。可从 `escape` 回溯到 `adaptive` 和 `cascade_bound`，分别核对初始预算、整段运行和单次升级。模型与图算法的对应关系见[有限博弈证明](maxflow_single_chain/game.md)。
 
 ## M109 的电路证明
 
-[有限电路和多次操作](proofs/M109_Ledger.lean) 的 6 条声明包含在上面的 Lean 重放中。模型边界见[欠量恒等式](ledger.md)。Python 端仍可用 checks/test_relay.py 和 checks/test_chain_relay.py 检查具体操作。
+[有限电路和多次操作](maxflow_single_chain/proofs/M109_Ledger.lean) 的 6 条声明包含在上面的 Lean 重放中。模型边界见[欠量恒等式](maxflow_single_chain/ledger.md)。Python 端仍可用 checks/test_relay.py 和 checks/test_chain_relay.py 检查具体操作。
 
 ## M110 与 M111
 
-[合并审计](closure.md) 和[时钟预算](clock_depth.md) 的标量与有限求和证明均包含在 Lean 重放中。两层联调使用 M99 的小块特例。M111 调整后的直接保留门槛独立于该次联调。
+[合并审计](maxflow_single_chain/closure.md) 和[时钟预算](maxflow_single_chain/clock_depth.md) 的标量与有限求和证明均包含在 Lean 重放中。两层联调使用 M99 的小块特例。M111 调整后的直接保留门槛独立于该次联调。
 
 ## M112 的固定精度对照
 
-[局部机证](proofs/M112_Grid.lean) 给出五个算术引理。用 `python3 -BS checks/test_grid.py` 复核整数时钟的区间误差和舍入投影的估计，参数及适用范围见[固定精度](grid.md)。
+[局部机证](maxflow_single_chain/proofs/M112_Grid.lean) 给出五个算术引理。用 `tools/run maxflow_single_chain/checks/test_grid.py` 复核整数时钟的区间误差和舍入投影的估计，参数及适用范围见[固定精度](maxflow_single_chain/grid.md)。
 
 ## M113 与 M114 的复核
 
-`python3 -BS checks/test_cones.py` 检查 [M113](cones.md) 的 63 组树族、2,016 轮乘权。另运行 `python3 -BS checks/test_integrated.py --cones` 取得[第二组记录](evidence/cones.txt)。[M114](windows.md) 的任意层数安装总账包含在 Lean 重放中。
+`tools/run maxflow_single_chain/checks/test_cones.py` 检查 [M113](maxflow_single_chain/cones.md) 的 63 组树族、2,016 轮乘权。另运行 `tools/run maxflow_single_chain/checks/test_integrated.py --cones` 取得[第二组记录](maxflow_single_chain/evidence/cones.txt)。[M114](maxflow_single_chain/windows.md) 的任意层数安装总账包含在 Lean 重放中。
 
 ## M115 与 M116 的范围
 
-`python3 -BS checks/test_cube_chain.py` 验证[反例 O](cube_chain.md) 的单元和父层归并。`python3 -BS checks/test_transfer.py` 验证[反例 P](transfer.md) 的星形对照与不均匀支撑。两者的多层一般化另见正文。
+`tools/run maxflow_single_chain/checks/test_cube_chain.py` 验证[反例 O](maxflow_single_chain/cube_chain.md) 的单元和父层归并。`tools/run maxflow_single_chain/checks/test_transfer.py` 验证[反例 P](maxflow_single_chain/transfer.md) 的星形对照与不均匀支撑。两者的多层一般化另见正文。
 
 ## M117 至 M119 的复核
 
-用 `python3 -BS checks/test_blocks.py` 检查动态连通性、平移计数、树交换与原边通知。用 `python3 -BS checks/chain_blocks.py` 单独复现[两层求解](evidence/blocks.txt)，该长运行不在 test_*.py 中。用 `python3 -BS checks/test_refresh.py` 检查[刷新见证](refresh.md)，后者未接入两层程序。
+用 `tools/run maxflow_single_chain/checks/test_blocks.py` 检查动态连通性、平移计数、树交换与原边通知。用 `tools/run maxflow_single_chain/checks/chain_blocks.py` 单独复现[两层求解](maxflow_single_chain/evidence/blocks.txt)，该长运行不在 test_*.py 中。用 `tools/run maxflow_single_chain/checks/test_refresh.py` 检查[刷新见证](maxflow_single_chain/refresh.md)，后者未接入两层程序。
 
 ## M120 的复核
 
-用 `python3 -BS checks/test_witness.py` 枚举自适应分裂和删边后的全部小割。检查强度档、重抽见证和最终割误差。程序没有快速查错功能，见[编辑数证明](witness.md)。
+用 `tools/run maxflow_single_chain/checks/test_witness.py` 枚举自适应分裂和删边后的全部小割。检查强度档、重抽见证和最终割误差。程序没有快速查错功能，见[编辑数证明](maxflow_single_chain/witness.md)。
 
 ## M121 的复核
 
-用 `python3 -BS checks/test_pack.py` 检查[森林分档](pack.md)、短描述和动态列举，具体计数见[回放记录](evidence/tests.txt)。
+用 `tools/run maxflow_single_chain/checks/test_pack.py` 检查[森林分档](maxflow_single_chain/pack.md)、短描述和动态列举，具体计数见[回放记录](tools/tests.txt)。
 
 ## M122 与 M123 的复核
 
 ~~~bash
-python3 -BS checks/test_snapshot.py
-python3 -BS checks/chain_snapshot.py
+tools/run maxflow_single_chain/checks/test_snapshot.py
+tools/run maxflow_single_chain/checks/chain_snapshot.py
 ~~~
 
-第一条覆盖三层非精确表示及漏掉旧根的反例。第二条是额外的长运行，使用 [M117](blocks.md) 检测器，输出见[独立记录](evidence/snapshot.txt)。[M123](streams.md) 的计数递推及 [M122](snapshot.md) 的冻结价格等式已包含在 Lean 重放中。
+第一条覆盖三层非精确表示及漏掉旧根的反例。第二条是额外的长运行，使用 [M117](maxflow_single_chain/blocks.md) 检测器，输出见[独立记录](maxflow_single_chain/evidence/snapshot.txt)。[M123](maxflow_single_chain/streams.md) 的计数递推及 [M122](maxflow_single_chain/snapshot.md) 的冻结价格等式已包含在 Lean 重放中。
 
 ## M124 的复核
 
-运行 `python3 -BS checks/test_rows.py`，在两层有界端口表之间传递真实样本修改。[整行刷新](rows.md) 另含提前解散的计费。小参数下有两条轨迹触发了未决条件，汇总见[联调记录](integration.md)。
+运行 `tools/run maxflow_single_chain/checks/test_rows.py`，在两层有界端口表之间传递真实样本修改。[整行刷新](maxflow_single_chain/rows.md) 另含提前解散的计费。小参数下有两条轨迹触发了未决条件，汇总见[联调记录](maxflow_single_chain/integration.md)。
 
 ## 实际势步与两层抽样
 
-运行 `python3 -BS checks/test_sample_step.py` 复核[反例 R](barriers.md)和[受控联调](integration.md)第 9 节。输出逐项列在[测试记录](evidence/tests.txt)。
+运行 `tools/run maxflow_single_chain/checks/test_sample_step.py` 复核[反例 R](route1_archive/barriers.md)和[受控联调](maxflow_single_chain/integration.md)第 9 节。输出逐项列在[测试记录](tools/tests.txt)。
 
 ## M125 的复核
 
-运行 `python3 -BS checks/test_bank.py`，以精确分数核对[有限博弈](bank.md)的单次请求和累计收费。
+运行 `tools/run maxflow_single_chain/checks/test_bank.py`，以精确分数核对[有限博弈](maxflow_single_chain/bank.md)的单次请求和累计收费。
 
 ## M126 的复核
 
-运行 `python3 -BS checks/test_local_rooted.py`，检查[单分量激活](local_roots.md)的小树穷举与五层请求转发。
+运行 `tools/run maxflow_single_chain/checks/test_local_rooted.py`，检查[单分量激活](maxflow_single_chain/local_roots.md)的小树穷举与五层请求转发。
 
 ## 局部重心与整行抽样的零势运行
 
 ~~~bash
-python3 -BS checks/chain_local.py --prefix
-python3 -BS checks/chain_local.py
+tools/run maxflow_single_chain/checks/chain_local.py --prefix
+tools/run maxflow_single_chain/checks/chain_local.py
 ~~~
 
-第一条重放[抽样势步](evidence/local_prefix.txt)，第二条运行到[流割验收](evidence/local_roots.txt)，可能耗时数分钟。详见[联调说明](integration.md)第 10 节。
+第一条重放[抽样势步](maxflow_single_chain/evidence/local_prefix.txt)，第二条运行到[流割验收](maxflow_single_chain/evidence/local_roots.txt)，可能耗时数分钟。详见[联调说明](maxflow_single_chain/integration.md)第 10 节。
 
 ## M127 至 M129 的复核
 
 ~~~bash
-python3 -BS checks/test_pending.py
-python3 -BS checks/test_two_way.py
-python3 -BS checks/test_cohorts.py
+tools/run maxflow_single_chain/checks/test_pending.py
+tools/run maxflow_single_chain/checks/test_two_way.py
+tools/run maxflow_single_chain/checks/test_cohorts.py
 ~~~
 
-依次检查[延迟刷新](pending.md)的顶点脚本、[双向剪枝](two_way.md)的负增量和回拉、[固定副本](cohorts.md)的剪枝后割宽。第三项仅测一个块，初末逐割核对。小参数和理论阈值的区别见各页末尾。
+依次检查[延迟刷新](maxflow_single_chain/pending.md)的顶点脚本、[双向剪枝](maxflow_single_chain/two_way.md)的负增量和回拉、[固定副本](maxflow_single_chain/cohorts.md)的剪枝后割宽。第三项仅测一个块，初末逐割核对。小参数和理论阈值的区别见各页末尾。
 
 ## M130 的复核
 
 ~~~bash
-python3 -BS checks/test_anchors.py
-python3 -BS checks/test_anchor_sample.py
+tools/run maxflow_single_chain/checks/test_anchors.py
+tools/run maxflow_single_chain/checks/test_anchor_sample.py
 ~~~
 
-第一条在四层森林上核对端口与真实投影，第二条在有待删样本的稠密块上核对拆开副本前后的割值。见[固定锚点](anchors.md)及[联调说明](integration.md)第 11 节。
+第一条在四层森林上核对端口与真实投影，第二条在有待删样本的稠密块上核对拆开副本前后的割值。见[固定锚点](maxflow_single_chain/anchors.md)及[联调说明](maxflow_single_chain/integration.md)第 11 节。
 
 ## M131 的复核
 
-运行 [串联三角形](checks/test_triangles.py) 时使用 python3 -BS checks/test_triangles.py。完整预算按叶子重数计算，激活用两类叶子代表。4、8、16 层分别枚举 32、512、131072 种辅助点归属。详见[反例 T](triangles.md)。
+运行 [串联三角形](maxflow_single_chain/checks/test_triangles.py) 时使用 tools/run maxflow_single_chain/checks/test_triangles.py。完整预算按叶子重数计算，激活用两类叶子代表。4、8、16 层分别枚举 32、512、131072 种辅助点归属。详见[反例 T](maxflow_single_chain/triangles.md)。
 
 ## M132 与 M133 的复核
 
 ~~~bash
-python3 -BS checks/test_pins.py
-python3 -BS checks/test_cross.py
-python3 -BS checks/test_triangles.py
+tools/run maxflow_single_chain/checks/test_pins.py
+tools/run maxflow_single_chain/checks/test_cross.py
+tools/run maxflow_single_chain/checks/test_triangles.py
 ~~~
 
-[少根版](pins.md) 核对 1,000 步，含 940 次永久放出和 473 次相关层重装。[跨边版](cross.md) 核对 1,152 次最优值与跨边列举，1,112 个正得分测试步中 336 步切开多条辅助树边。最后一条还检查反例 U，在 4、8 层实例中每个分离两端的第一层基本割至少跨过 17、65 条辅助树边。所测为局部机制，未跑全部理论参数。
+[少根版](maxflow_single_chain/pins.md) 核对 1,000 步，含 940 次永久放出和 473 次相关层重装。[跨边版](maxflow_single_chain/cross.md) 核对 1,152 次最优值与跨边列举，1,112 个正得分测试步中 336 步切开多条辅助树边。最后一条还检查反例 U，在 4、8 层实例中每个分离两端的第一层基本割至少跨过 17、65 条辅助树边。所测为局部机制，未跑全部理论参数。
 
 ## M134 的复核
 
-运行 python3 -BS checks/test_parallel.py 核对[并联三角形](parallel.md)的基本割价格、每层收缩和前缀跨边数约束下的最小宽度。四组小图按分支独立枚举和动态规划精确求值。
+运行 tools/run maxflow_single_chain/checks/test_parallel.py 核对[并联三角形](maxflow_single_chain/parallel.md)的基本割价格、每层收缩和前缀跨边数约束下的最小宽度。四组小图按分支独立枚举和动态规划精确求值。
 
 ## M135 的复核
 
-运行 python3 -BS checks/test_firsthop.py。用 [M113 的具体程序](checks/cones.py) 选树，128 轮逐轮验证缩小并联图上的命题。首根、代表叶子与预算取法见[首跳引理](firsthop.md)。
+运行 tools/run maxflow_single_chain/checks/test_firsthop.py。用 [M113 的具体程序](maxflow_single_chain/checks/cones.py) 选树，128 轮逐轮验证缩小并联图上的命题。首根、代表叶子与预算取法见[首跳引理](maxflow_single_chain/firsthop.md)。
 
 ## M136–137 的复核
 
-运行 python3 -BS checks/test_frozen.py。先对固定带符号矩阵穷举 8 点的所有排列和非空前缀，核对 322,560 次三角和界。再对 12 点多重图主动选择样本边删除，退点前核对 40,940 次割，最后在静态误差为零的平行对输入上核对 343 次割。见[退点规则](frozen.md)。[单次尝试计费](attempt.md) 的数值命题由上述 Lean 命令统一复核。
+运行 tools/run maxflow_single_chain/checks/test_frozen.py。先对固定带符号矩阵穷举 8 点的所有排列和非空前缀，核对 322,560 次三角和界。再对 12 点多重图主动选择样本边删除，退点前核对 40,940 次割，最后在静态误差为零的平行对输入上核对 343 次割。见[退点规则](maxflow_single_chain/frozen.md)。[单次尝试计费](maxflow_single_chain/attempt.md) 的数值命题由上述 Lean 命令统一复核。
 
 ## M138 的复核
 
-运行 python3 -BS checks/test_cut_graph.py。在 16 个种子上对照[物理合并图](cut_graph.md)的全割判据与实际森林和末根查询。包括部分重装、两倍以内的末图放大及阈值等号。
+运行 tools/run maxflow_single_chain/checks/test_cut_graph.py。在 16 个种子上对照[物理合并图](maxflow_single_chain/cut_graph.md)的全割判据与实际森林和末根查询。包括部分重装、两倍以内的末图放大及阈值等号。
 
 ## M139 的复核
 
-[时限证明](proofs/M139_Deadline.lean) 由统一 Lean 命令重放。按[调度说明](deadline.md)第 1 节独立核对参数指数。小图的早停验收不代表已实现这套有限调度。
+[时限证明](maxflow_single_chain/proofs/M139_Deadline.lean) 由统一 Lean 命令重放。按[调度说明](maxflow_single_chain/deadline.md)第 1 节独立核对参数指数。小图的早停验收不代表已实现这套有限调度。
 
 ## M140 的复核
 
-运行 python3 -BS checks/test_fan.py，按[双星反例](fan.md)第 5 节区分缩小图的显式标根和渐近构造中的自动例外。实际锥形程序和所有整数乘权轮使用同一份图。
+运行 tools/run maxflow_single_chain/checks/test_fan.py，按[双星反例](maxflow_single_chain/fan.md)第 5 节区分缩小图的显式标根和渐近构造中的自动例外。实际锥形程序和所有整数乘权轮使用同一份图。
 
 ## 静态表求解器的长回放
 
 ~~~bash
-python3 -BS checks/chain_frozen.py
-python3 -BS checks/chain_frozen.py --triangle
+tools/run maxflow_single_chain/checks/chain_frozen.py
+tools/run maxflow_single_chain/checks/chain_frozen.py --triangle
 ~~~
 
-见[联调说明](integration.md)第 12 节。长回放独立于 test_*.py 清单。
+见[联调说明](maxflow_single_chain/integration.md)第 12 节。长回放独立于 test_*.py 清单。
 
 ## M141 的复核
 
-运行 python3 -BS checks/test_components.py 和 python3 -BS checks/test_fan.py。两者分别核对[单分量移动和重叶变体](components.md)。程序采用人工激活和小参数。
+运行 tools/run maxflow_single_chain/checks/test_components.py 和 tools/run maxflow_single_chain/checks/test_fan.py。两者分别核对[单分量移动和重叶变体](maxflow_single_chain/components.md)。程序采用人工激活和小参数。
 
 ## M142 的复核
 
-运行 python3 -BS checks/test_rank.py。对[扩大隔离范围的变体](rank.md)用差分约束核对边集可行性，另保留一个长环可行的例子。
+运行 tools/run maxflow_single_chain/checks/test_rank.py。对[扩大隔离范围的变体](maxflow_single_chain/rank.md)用差分约束核对边集可行性，另保留一个长环可行的例子。
 
 ## M143 的复核
 
-运行 python3 -BS checks/test_slack.py。对[未取整势恢复](slack.md)分别用独立最优对偶势构造输入和实际小图倍率迭代。保留拒绝个例，核对所有返回的原图流值。
+运行 tools/run maxflow_single_chain/checks/test_slack.py。对[未取整势恢复](maxflow_single_chain/slack.md)分别用独立最优对偶势构造输入和实际小图倍率迭代。保留拒绝个例，核对所有返回的原图流值。
 
 ## M144–150 的复核
 
-用页首的统一命令从空临时目录编译。核对[跨模块证明](chain_proof.md)时，先看 M147 的 History 和 leakage，再按 M146、M145、M144 回溯图上前提。M148 的 rows 与 M149 的 freeze 是生成前提的两种构造。M150 的 once 仍显式要求报告与静态错误总账、路径收费和失败覆盖。另可分别运行 checks 下的 test_bank.py、test_snapshot.py、test_rooted.py、test_local_rooted.py、test_cones.py、test_cut_graph.py、test_shift_dual.py 与 test_frozen.py，对照[回放记录](evidence/tests.txt)。
+用页首的统一命令从空临时目录编译。核对[跨模块证明](maxflow_single_chain/chain_proof.md)时，先看 M147 的 History 和 leakage，再按 M146、M145、M144 回溯图上前提。M148 的 rows 与 M149 的 freeze 是生成前提的两种构造。M150 的 once 仍显式要求报告与静态错误总账、路径收费和失败覆盖。另可分别运行 checks 下的 test_bank.py、test_snapshot.py、test_rooted.py、test_local_rooted.py、test_cones.py、test_cut_graph.py、test_shift_dual.py 与 test_frozen.py，对照[回放记录](tools/tests.txt)。
 
 ## M151 的复核
 
-运行 python3 -BS checks/test_moments.py。另用 checks/test_diffusion.py 和 checks/test_grid.py 复查基础扫描、修剪和逐步舍入。[四阶矩证明](moments.md) 说明三次对数轮数的适用条件。八点短种子测试保留了符号间的高阶相关性。
+运行 tools/run maxflow_single_chain/checks/test_moments.py。另用 checks/test_diffusion.py 和 checks/test_grid.py 复查基础扫描、修剪和逐步舍入。[四阶矩证明](maxflow_single_chain/moments.md) 说明三次对数轮数的适用条件。八点短种子测试保留了符号间的高阶相关性。
 
 ## M152–153 的复核
 
-运行 python3 -BS checks/test_flat.py。核对[单张可删表和精确缓冲](flat.md)的同批撤销、旧样本编号、输出净差及旧森林代表。另用 checks/test_frozen.py、checks/test_rows.py、checks/test_snapshot.py、checks/test_local_rooted.py 和 checks/test_unit_prune.py 复核复用的模块。两层和完全二部图使用受控样本。
+运行 tools/run maxflow_single_chain/checks/test_flat.py。核对[单张可删表和精确缓冲](maxflow_single_chain/flat.md)的同批撤销、旧样本编号、输出净差及旧森林代表。另用 checks/test_frozen.py、checks/test_rows.py、checks/test_snapshot.py、checks/test_local_rooted.py 和 checks/test_unit_prune.py 复核复用的模块。两层和完全二部图使用受控样本。
 
 ## M154–159 的复核
 
 ~~~bash
-python3 -BS checks/test_boundary.py
-python3 -BS checks/chain_boundary.py
-python3 -BS checks/chain_boundary.py --triangle
+tools/run maxflow_single_chain/checks/test_boundary.py
+tools/run maxflow_single_chain/checks/chain_boundary.py
+tools/run maxflow_single_chain/checks/chain_boundary.py --triangle
 ~~~
 
-[局部程序](checks/test_boundary.py) 以显式起点势和直接扫描复核每次恢复和异色列举，并与旧 M117 同偏移逐步对照。共 296 步、300 次同名重接，另测左边界改权。后两条是[长回放](checks/chain_boundary.py)，自动核对第 12 节旧记录中共有的计数，检查代表探测及边界计数恒等式。它们独立于 test_*.py，采用旧 M136 小参数。见[联调第 13 节](integration.md)。
+[局部程序](maxflow_single_chain/checks/test_boundary.py) 以显式起点势和直接扫描复核每次恢复和异色列举，并与旧 M117 同偏移逐步对照。共 296 步、300 次同名重接，另测左边界改权。后两条是[长回放](maxflow_single_chain/checks/chain_boundary.py)，自动核对第 12 节旧记录中共有的计数，检查代表探测及边界计数恒等式。它们独立于 test_*.py，采用旧 M136 小参数。见[联调第 13 节](maxflow_single_chain/integration.md)。
 
 ## M160–161 的复核
 
 ~~~bash
-python3 -BS checks/test_ranked.py
-python3 -BS checks/test_cones.py
+tools/run maxflow_single_chain/checks/test_ranked.py
+tools/run maxflow_single_chain/checks/test_cones.py
 ~~~
 
-第一条使用[质量分档](ranked.md)，第二条复核原版。新规则在 63 族、2,016 轮上检查基本割、逐点树距、更新和全族均值，另做 192 组直接加权检查，其中 42 组的经中心行走计费严格大于基本割计费。额外的等距辐条图让顶层连续扩张 127 和 63 次，第二张图加入 1,024 条平行边，一次跳过 8 个秩单位。还验证每个非空档的面积和每个递归结点的收费。程序列出的五组大位长数值仅按公式比较两套参数，没有实际分配这些图。
+第一条使用[质量分档](maxflow_single_chain/ranked.md)，第二条复核原版。新规则在 63 族、2,016 轮上检查基本割、逐点树距、更新和全族均值，另做 192 组直接加权检查，其中 42 组的经中心行走计费严格大于基本割计费。额外的等距辐条图让顶层连续扩张 127 和 63 次，第二张图加入 1,024 条平行边，一次跳过 8 个秩单位。还验证每个非空档的面积和每个递归结点的收费。程序列出的五组大位长数值仅按公式比较两套参数，没有实际分配这些图。
 
-用下面的命令复现[两种联调](integration.md)第 14 节。第一段有受控的失败与删线反馈，第二段换成新读数器从零势取 1,024 个有效步。二者各自初始化。
+用下面的命令复现[两种联调](maxflow_single_chain/integration.md)第 14 节。第一段有受控的失败与删线反馈，第二段换成新读数器从零势取 1,024 个有效步。二者各自初始化。
 
 ~~~bash
-python3 -BS checks/test_ranked_chain.py
+tools/run maxflow_single_chain/checks/test_ranked_chain.py
 ~~~
 
 ## 静态路径数组和带符号退点
 
 ~~~bash
-python3 -BS checks/test_paths.py
-python3 -BS checks/test_targets.py
-python3 -BS checks/chain_paths.py
-python3 -BS checks/chain_paths.py --triangle
+tools/run maxflow_single_chain/checks/test_paths.py
+tools/run maxflow_single_chain/checks/test_targets.py
+tools/run maxflow_single_chain/checks/chain_paths.py
+tools/run maxflow_single_chain/checks/chain_paths.py --triangle
 ~~~
 
-前两项检查[选割](paths.md)与[概率事件的确定性推论](targets.md)。后两项是独立的长回放，使用小参数和显式核对，仍用原 M136 诊断表。取样率测试独立于求解回放。
+前两项检查[选割](maxflow_single_chain/paths.md)与[概率事件的确定性推论](maxflow_single_chain/targets.md)。后两项是独立的长回放，使用小参数和显式核对，仍用原 M136 诊断表。取样率测试独立于求解回放。
 
 ## 单缓冲的增量投影
 
-运行 python3 -BS checks/test_projected.py。先由两层单缓冲程序对照逐批编辑和割值，再在较大图上用 [M170](flat.md) 的关联表计算投影差分。原测试 python3 -BS checks/test_flat.py 独立保留。
+运行 tools/run maxflow_single_chain/checks/test_projected.py。先由两层单缓冲程序对照逐批编辑和割值，再在较大图上用 [M170](maxflow_single_chain/flat.md) 的关联表计算投影差分。原测试 tools/run maxflow_single_chain/checks/test_flat.py 独立保留。
 
 ## 三层和四层选割
 
-运行 python3 -BS checks/test_path_layers.py。检查[多层短前缀](integration.md)中每条保留边的方向、需求和价格，并在非恒定点势下额外重装后缀。检查器还独立读取两份路径求解长回放的原图证书并核对守恒、容量、等值割和计数等式。
+运行 tools/run maxflow_single_chain/checks/test_path_layers.py。检查[多层短前缀](maxflow_single_chain/integration.md)中每条保留边的方向、需求和价格，并在非恒定点势下额外重装后缀。检查器还独立读取两份路径求解长回放的原图证书并核对守恒、容量、等值割和计数等式。
 
 ## 从原点势提前取割
 
 ~~~bash
-python3 -BS checks/test_read_cut.py
-python3 -BS checks/test_read_stage.py
+tools/run maxflow_single_chain/checks/test_read_cut.py
+tools/run maxflow_single_chain/checks/test_read_stage.py
 ~~~
 
-[取割复核](read_cut.md) 对比小图枚举值，另在零费用扰动下实际做 M102 势更新。两项都只检查割的读出。完整流的验收另见[联调记录](integration.md)。
+[取割复核](maxflow_single_chain/read_cut.md) 对比小图枚举值，另在零费用扰动下实际做 M102 势更新。两项都只检查割的读出。完整流的验收另见[联调记录](maxflow_single_chain/integration.md)。
 
 ## 点高剪枝、标量分解与末图运输
 
 ~~~bash
-python3 -BS checks/test_heights.py
-python3 -BS checks/test_scalar.py
-python3 -BS checks/test_terminal.py
-python3 -BS checks/test_paired_scalar.py
+tools/run maxflow_single_chain/checks/test_heights.py
+tools/run maxflow_single_chain/checks/test_scalar.py
+tools/run maxflow_single_chain/checks/test_terminal.py
+tools/run maxflow_single_chain/checks/test_paired_scalar.py
 ~~~
 
-前三项分别核对[点高](heights.md)、[独立检查](checkpoints.md)和[运输证书](terminal.md)。第四项用两层平行组检查实际退点及末图满载边界。下列耗时较长的入口单独记录，不计入常规测试脚本数。
+前三项分别核对[点高](maxflow_single_chain/heights.md)、[独立检查](maxflow_single_chain/checkpoints.md)和[运输证书](maxflow_single_chain/terminal.md)。第四项用两层平行组检查实际退点及末图满载边界。下列耗时较长的入口单独记录，不计入常规测试脚本数。
 
 ~~~bash
-python3 -BS checks/chain_delta.py
-python3 -BS checks/chain_delta.py --triangle
-python3 -BS checks/chain_terminal.py
-python3 -BS checks/chain_scalar.py
+tools/run maxflow_single_chain/checks/chain_delta.py
+tools/run maxflow_single_chain/checks/chain_delta.py --triangle
+tools/run maxflow_single_chain/checks/chain_terminal.py
+tools/run maxflow_single_chain/checks/chain_scalar.py
 ~~~
 
-[第 16–17 节](integration.md) 说明各入口分别采用的抽样方式、静态划分和末图测试。检查器重新读取原图流割证书并核对关键计数。它不重播中间状态。
+[第 16–17 节](maxflow_single_chain/integration.md) 说明各入口分别采用的抽样方式、静态划分和末图测试。检查器重新读取原图流割证书并核对关键计数。它不重播中间状态。
 
 ## 合并条件与逐批执行记录
 
-运行 python3 -BS checks/test_prefix_work.py 检查 [M186–189](prefix_work.md) 的改缓存、重建和窗口计数。运行 python3 -BS checks/test_moments.py 与 python3 -BS checks/test_scalar.py 对照 M190–195 的小图分支和精确矩。M196 的参数算术由全量 Lean 重编译检查。测试中的小窗口只核验局部行为。
+运行 tools/run maxflow_single_chain/checks/test_prefix_work.py 检查 [M186–189](maxflow_single_chain/prefix_work.md) 的改缓存、重建和窗口计数。运行 tools/run maxflow_single_chain/checks/test_moments.py 与 tools/run maxflow_single_chain/checks/test_scalar.py 对照 M190–195 的小图分支和精确矩。M196 的参数算术由全量 Lean 重编译检查。测试中的小窗口只核验局部行为。
 
-运行 `python3 -BS checks/test_size.py` 检查 [M196](prefix_work.md) 的整数停机边界、窗口、整除和缓冲。另用 $S=2^b$ 在 $b$ 穿过二次幂时检查 $(q,d,\log_2 J)$。这些算术检查不检验图构造的隐含常数。
+运行 `tools/run maxflow_single_chain/checks/test_size.py` 检查 [M196](maxflow_single_chain/prefix_work.md) 的整数停机边界、窗口、整除和缓冲。另用 $S=2^b$ 在 $b$ 穿过二次幂时检查 $(q,d,\log_2 J)$。这些算术检查不检验图构造的隐含常数。
 
-运行 `python3 -BS checks/test_levels.py` 对照 [M197–200](sweep_cut.md) 的逐水平等式、割宽、大小、捕获量和降序扫描的返回值。
+运行 `tools/run maxflow_single_chain/checks/test_levels.py` 对照 [M197–200](maxflow_single_chain/sweep_cut.md) 的逐水平等式、割宽、大小、捕获量和降序扫描的返回值。
 
-运行 `python3 -BS checks/test_epoch_reset.py` 检查改缓存后立即全读、连续全读和强制从零势重装的分账。阶段切换由测试指定。
+运行 `tools/run maxflow_single_chain/checks/test_epoch_reset.py` 检查改缓存后立即全读、连续全读和强制从零势重装的分账。阶段切换由测试指定。
 
-运行 `python3 -BS checks/test_static_node.py` 对照 [M201–215](static_node.md) 的精确条件概率、分割优先级、误收路径与多次外端口剪枝。
+运行 `tools/run maxflow_single_chain/checks/test_static_node.py` 对照 [M201–215](maxflow_single_chain/static_node.md) 的精确条件概率、分割优先级、误收路径与多次外端口剪枝。
 
 ## 分区、安装与存活森林
 
 ~~~bash
-python3 -BS checks/test_cone_record.py
-python3 -BS checks/test_layer_record.py
-python3 -BS checks/test_record_chain.py
+tools/run maxflow_single_chain/checks/test_cone_record.py
+tools/run maxflow_single_chain/checks/test_layer_record.py
+tools/run maxflow_single_chain/checks/test_record_chain.py
 ~~~
 
-[M216–234](tree_record.md) 的第一组测试从程序输出的记录复算各锥、停止比较、后序负载和整行费用。第二组在两层精确商图上核验删边、重定根、梯度改动和指定移势。两者都用慢速独立计算作对照。全族整数乘权继续运行 checks/test_ranked.py。
+[M216–234](maxflow_single_chain/tree_record.md) 的第一组测试从程序输出的记录复算各锥、停止比较、后序负载和整行费用。第二组在两层精确商图上核验删边、重定根、梯度改动和指定移势。两者都用慢速独立计算作对照。全族整数乘权继续运行 checks/test_ranked.py。
 
 第三组对受控失败和 1,024 步零势前缀中实际新建的每一轮树做同样的记录复核。每段单独清空树族缓存。
 
 ## 一棵执行树的核对
 
-运行 `python3 -BS checks/test_execution.py`。用精确分数核对 [M235–248](execution.md) 的逐层费用和扰动隔离，再对两层程序逐次验证硬币位置、整族均值与恢复费用。M249–253 的分布等式由全库 Lean 重放检查，图上分支另见 `python3 -BS checks/test_static_node.py`。
+运行 `tools/run maxflow_single_chain/checks/test_execution.py`。用精确分数核对 [M235–248](maxflow_single_chain/execution.md) 的逐层费用和扰动隔离，再对两层程序逐次验证硬币位置、整族均值与恢复费用。M249–253 的分布等式由全库 Lean 重放检查，图上分支另见 `tools/run maxflow_single_chain/checks/test_static_node.py`。
 
-运行 `python3 -BS checks/test_unit_gap.py`。对 320 个有向图按二次幂范围扰动，检查 [M143 的单位换流版](slack.md) 的散度、费用分离、原费用符号和最终流割。此处用独立增广法给出参考势，不运行动态阶段。
+运行 `tools/run maxflow_single_chain/checks/test_unit_gap.py`。对 320 个有向图按二次幂范围扰动，检查 [M143 的单位换流版](maxflow_single_chain/slack.md) 的散度、费用分离、原费用符号和最终流割。此处用独立增广法给出参考势，不运行动态阶段。
 
-另运行 `python3 -BS checks/chain_gap.py` 对照 [第 19 节长回放](integration.md) 与 [原始输出](evidence/gap_single.txt)。该脚本独立于 `test_*.py` 清单，`validate.py` 会另行检查已记录的流割等值与分支计数。
+另运行 `tools/run maxflow_single_chain/checks/chain_gap.py` 对照 [第 19 节长回放](maxflow_single_chain/integration.md) 与 [原始输出](maxflow_single_chain/evidence/gap_single.txt)。该脚本独立于 `test_*.py` 清单，`validate.py` 会另行检查已记录的流割等值与分支计数。
 
-运行 `python3 -BS checks/test_table_log.py` 核对 [M263–278](table_work.md) 对应的跨层传递、点高剪枝、同批取消与缓冲刷新。容量 200 时出现一次预期拒绝，详见第 7 节。
+运行 `tools/run maxflow_single_chain/checks/test_table_log.py` 核对 [M263–278](maxflow_single_chain/table_work.md) 对应的跨层传递、点高剪枝、同批取消与缓冲刷新。容量 200 时出现一次预期拒绝，详见第 7 节。
 
-运行 `python3 -BS checks/test_packing.py` 核对 [M279–280](table_work.md) 第 8 节。检查 165 组对数规模、825 个窗口取整边界、353 次非全保留的取样率和 30,183 个档位。规模与历史为合成输入。
+运行 `tools/run maxflow_single_chain/checks/test_packing.py` 核对 [M279–280](maxflow_single_chain/table_work.md) 第 8 节。检查 165 组对数规模、825 个窗口取整边界、353 次非全保留的取样率和 30,183 个档位。规模与历史为合成输入。
 
 ## 重新执行并比对
 
-[重放脚本](checks/recheck.py) 依次执行现行测试，并与 [Python 输出](evidence/tests.txt) 逐行比较。可用多个进程。加 full 选项还执行[第 20 节](integration.md)完整倍率回放，耗时明显更长。程序只读记录。只执行 validate.py 会核对清单、文档引用、声明名及保存的流割证书，不会重新运行这些求解器。参考环境为 Python 3.8，随机序列和集合遍历顺序随版本而变。
+[重放脚本](tools/recheck.py) 依次执行现行测试，并与 [Python 输出](tools/tests.txt) 逐行比较。可用多个进程。加 full 选项还执行[第 20 节](maxflow_single_chain/integration.md)完整倍率回放，耗时明显更长。程序只读记录。只执行 validate.py 会核对清单、文档引用、声明名及保存的流割证书，不会重新运行这些求解器。参考环境为 Python 3.8，随机序列和集合遍历顺序随版本而变。
 
 ~~~bash
-python3 -BS checks/recheck.py --jobs 6
-python3 -BS checks/recheck.py --jobs 6 --full
-python3 -BS checks/chain_last.py
-python3 -BS checks/chain_last.py --triangle
+python3 -B tools/recheck.py --jobs 6
+python3 -B tools/recheck.py --jobs 6 --full
+tools/run maxflow_single_chain/checks/chain_last.py
+tools/run maxflow_single_chain/checks/chain_last.py --triangle
 ~~~
 
-研究分支另用 [高权图实验](checks/test_light_core.py) 检查有向转运、闭集、提前恢复、稠密例和第 9 节的反向归约。单独复现可运行 `python3 -BS checks/test_light_core.py`。详见[静态判别](light.md)。
+研究分支另用 [高权图实验](holy_grail_polylog/checks/test_light_core.py) 检查有向转运、闭集、提前恢复、稠密例和第 9 节的反向归约。单独复现可运行 `tools/run holy_grail_polylog/checks/test_light_core.py`。详见[静态判别](holy_grail_polylog/light.md)。
 
-运行 `python3 -BS checks/test_coarse_recovery.py` 检验[第 10 节](light.md)用原供需和较小最大流恢复的路径。近似势由慢算法生成，此项不测试求势时间。
+运行 `tools/run holy_grail_polylog/checks/test_coarse_recovery.py` 检验[第 10 节](holy_grail_polylog/light.md)用原供需和较小最大流恢复的路径。近似势由慢算法生成，此项不测试求势时间。
 
-运行 `python3 -BS checks/test_direct_recovery.py` 复核[原图势归约](direct.md)，含并列平行路和大小检查。
+运行 `tools/run holy_grail_polylog/checks/test_direct_recovery.py` 复核[原图势归约](holy_grail_polylog/direct.md)，含并列平行路和大小检查。
 
-运行 `python3 -BS checks/test_price_repair.py` 和 `python3 -BS checks/test_recursive_price.py` 核查[价格修复](price_repair.md)及[批量移势](price_batch.md)。前者在子图上调用独立增广法，后者只用自身解子图。另可运行 `python3 -BS checks/price_stress.py` 对照[压力记录](evidence/price_stress.txt)，它未纳入默认回归。
+运行 `tools/run holy_grail_polylog/checks/test_price_repair.py` 和 `tools/run holy_grail_polylog/checks/test_recursive_price.py` 核查[价格修复](holy_grail_polylog/price_repair.md)及[批量移势](holy_grail_polylog/price_batch.md)。前者在子图上调用独立增广法，后者只用自身解子图。另可运行 `tools/run holy_grail_polylog/checks/price_stress.py` 对照[压力记录](holy_grail_polylog/evidence/price_stress.txt)，它未纳入默认回归。
 
-运行 `python3 -BS checks/test_price_guards.py` 检查[旧规则限制](price_barrier.md)的确定性条件和[新半径更新](price_radius.md)。运行 `python3 -BS checks/test_price_radius.py` 穷举小图的有界势步和流割结果。控制费用未用于估计下界的概率。
+运行 `tools/run holy_grail_polylog/checks/test_price_guards.py` 检查[旧规则限制](holy_grail_polylog/price_barrier.md)的确定性条件和[新半径更新](holy_grail_polylog/price_radius.md)。运行 `tools/run holy_grail_polylog/checks/test_price_radius.py` 穷举小图的有界势步和流割结果。控制费用未用于估计下界的概率。
 
-运行 `python3 -BS checks/test_multi_price.py` 核对[多源多汇更新](multi_price.md)的全弧证书、半整数取整、逐轮失衡和流割结果。
+运行 `tools/run holy_grail_polylog/checks/test_multi_price.py` 核对[多源多汇更新](holy_grail_polylog/multi_price.md)的全弧证书、半整数取整、逐轮失衡和流割结果。
 
-运行 `python3 -BS checks/test_price_series.py` 复核[串并联消元](price_series.md)及[加宽出口、交叉弧](wide_guards.md)的受控图族。
+运行 `tools/run holy_grail_polylog/checks/test_price_series.py` 复核[串并联消元](holy_grail_polylog/price_series.md)及[加宽出口、交叉弧](holy_grail_polylog/wide_guards.md)的受控图族。
 
-运行 `python3 -BS checks/test_cut_factors.py` 核查[边界割表](cut_factors.md)的需求拆分、同块重复交换和原图最大流最小割。
+运行 `tools/run holy_grail_polylog/checks/test_cut_factors.py` 核查[边界割表](holy_grail_polylog/cut_factors.md)的需求拆分、同块重复交换和原图最大流最小割。
 
-运行 `python3 -BS checks/test_cut_batches.py` 核查[批量端口交换](cut_batches.md)的共享瓶颈、半值子流和逐批整数舍入。
+运行 `tools/run holy_grail_polylog/checks/test_cut_batches.py` 核查[批量端口交换](holy_grail_polylog/cut_batches.md)的共享瓶颈、半值子流和逐批整数舍入。
 
-运行 `python3 -BS checks/test_cut_obstruction.py` 在有限图上核查[收缩限制](cut_obstruction.md)中的支撑计数。
+运行 `tools/run holy_grail_polylog/checks/test_cut_obstruction.py` 在有限图上核查[收缩限制](holy_grail_polylog/cut_obstruction.md)中的支撑计数。
 
-运行 `python3 -BS checks/test_scale_merge.py` 核对[合并与容量缩放](scale_merge.md)的子流提取、枚举割和跨界修复，以及[随机平分的限制](scale_limits.md)。最后一行对四种规模各打乱六次点序和边序。每次还独立检查不限长度的阻断能否一次完成。工作量列只计块规模乘阶段数。
+运行 `tools/run holy_grail_polylog/checks/test_scale_merge.py` 核对[合并与容量缩放](holy_grail_polylog/scale_merge.md)的子流提取、枚举割和跨界修复，以及[随机平分的限制](holy_grail_polylog/scale_limits.md)。最后一行对四种规模各打乱六次点序和边序。每次还独立检查不限长度的阻断能否一次完成。工作量列只计块规模乘阶段数。
 
-运行 `python3 -BS checks/test_reversal.py` 检查[按批次撤流](reversal.md)的残量分摊、距离增长、指定流量、阶段截断和枚举割。对照逐弧撤销，另核对 36 种高度的首次撤流距离与多块下界。
+运行 `tools/run holy_grail_polylog/checks/test_reversal.py` 检查[按批次撤流](holy_grail_polylog/reversal.md)的残量分摊、距离增长、指定流量、阶段截断和枚举割。对照逐弧撤销，另核对 36 种高度的首次撤流距离与多块下界。
 
-运行 `python3 -BS checks/test_local_reversal.py` 核对[跨阶段维护](local_reversal.md)。2,500 次独立反向阻断检查之外，四组各 1,200 次随机测试逐轮重算字典序最短距离。完整列举版还核对所有紧弧和原版逐轮结果。最后对照共享入口上的紧弧数、按需取弧数和堆操作计数。
+运行 `tools/run holy_grail_polylog/checks/test_local_reversal.py` 核对[跨阶段维护](holy_grail_polylog/local_reversal.md)。2,500 次独立反向阻断检查之外，四组各 1,200 次随机测试逐轮重算字典序最短距离。完整列举版还核对所有紧弧和原版逐轮结果。最后对照共享入口上的紧弧数、按需取弧数和堆操作计数。
 
-运行 `python3 -BS checks/test_shore.py` 核对[端点收缩](shore.md)的 1,350 次枚举割对照与共享出口图族。输出的收缩后阶段数和点标号改写次数只计余图求解，预处理、恢复与验收另计。
+运行 `tools/run holy_grail_polylog/checks/test_shore.py` 核对[端点收缩](holy_grail_polylog/shore.md)的 1,350 次枚举割对照与共享出口图族。输出的收缩后阶段数和点标号改写次数只计余图求解，预处理、恢复与验收另计。
 
-运行 `python3 -BS checks/test_budget_shore.py` 核对[阈值和独立限流](budget_shore.md)。2,000 次枚举割对照中有 400 次同时穷举候选点集和预算，独立重算分量。另有非整除的分流、实际超量截断、宽整数容量及新旧收缩对照。
+运行 `tools/run holy_grail_polylog/checks/test_budget_shore.py` 核对[阈值和独立限流](holy_grail_polylog/budget_shore.md)。2,000 次枚举割对照中有 400 次同时穷举候选点集和预算，独立重算分量。另有非整除的分流、实际超量截断、宽整数容量及新旧收缩对照。
 
-运行 `python3 -BS checks/test_budget_fill.py` 检查[总量舍入](budget_examples.md)和残量修复的 1,200 次枚举割对照。测试分别统计无需增广、实际增广和缺口超出预算后转入其他算法的次数。
+运行 `tools/run holy_grail_polylog/checks/test_budget_fill.py` 检查[总量舍入](holy_grail_polylog/budget_examples.md)和残量修复的 1,200 次枚举割对照。测试分别统计无需增广、实际增广和缺口超出预算后转入其他算法的次数。
 
-运行 `python3 -BS checks/test_hall_split.py` 检查[按列合并](hall_split.md)。1,200 个矩形分配问题穷举列集，2,000 张有向图穷举源汇割并逐叶核对计费，其中 40 张把容量左移 100 位。另对照[三条链共享出口和起点交换](hall_limits.md)。输出的扫描量只计最短路例程，数组给出配对图的根修复轮数。最后一行检查成对右点图族的 603 个点序，含三组达到下界的顺序。
+运行 `tools/run holy_grail_polylog/checks/test_hall_split.py` 检查[按列合并](holy_grail_polylog/hall_split.md)。1,200 个矩形分配问题穷举列集，2,000 张有向图穷举源汇割并逐叶核对计费，其中 40 张把容量左移 100 位。另对照[三条链共享出口和起点交换](holy_grail_polylog/hall_limits.md)。输出的扫描量只计最短路例程，数组给出配对图的根修复轮数。最后一行检查成对右点图族的 603 个点序，含三组达到下界的顺序。
 
-运行 `python3 -BS checks/test_pivot.py` 检查[绕行分割](pivot.md)及[四组实例](pivot_examples.md)。4,200 张有向图对照枚举割，其中前 1,200 张另用按列分配联合求解。统计包含多点分割、部分修复和超预算转到直接求解的情形。实例输出区分根扫描次数、局部阶段数和按子图大小加权的工作量。
+运行 `tools/run holy_grail_polylog/checks/test_pivot.py` 检查[绕行分割](holy_grail_polylog/pivot.md)及[四组实例](holy_grail_polylog/pivot_examples.md)。4,200 张有向图对照枚举割，其中前 1,200 张另用按列分配联合求解。统计包含多点分割、部分修复和超预算转到直接求解的情形。实例输出区分根扫描次数、局部阶段数和按子图大小加权的工作量。
 
-运行 `python3 -BS checks/test_random_curve.py` 检查[随机分段二次路径](random_curve.md)。28 张有理数精确求解的小图与一个单位立方体逐段核对驻点、守恒，最终与枚举割比较。`recross` 为总切换次数扣除各坐标阈值序号的净变化绝对值，离开再返回一次计二。
+运行 `tools/run holy_grail_polylog/checks/test_random_curve.py` 检查[随机分段二次路径](holy_grail_polylog/random_curve.md)。28 张有理数精确求解的小图与一个单位立方体逐段核对驻点、守恒，最终与枚举割比较。`recross` 为总切换次数扣除各坐标阈值序号的净变化绝对值，离开再返回一次计二。
 
-可选运行 `OPENBLAS_NUM_THREADS=1 python3 -Bu checks/curve_grid.py`，需要 NumPy。[记录](evidence/curve_grid.txt)含单点源汇和整面源汇两种三维网格。最后一列是参数值，浮点求解在整数流割证书通过时提前退出，事件计数不作严格回归要求。
+可选运行 `OPENBLAS_NUM_THREADS=1 PYFLAGS=-Bu tools/run holy_grail_polylog/checks/curve_grid.py`，需要 NumPy。[记录](holy_grail_polylog/evidence/curve_grid.txt)含单点源汇和整面源汇两种三维网格。最后一列是参数值，浮点求解在整数流割证书通过时提前退出，事件计数不作严格回归要求。
 
-运行 `python3 -BS checks/test_curve_locality.py` 核对[多步传播界](curve_locality.md)，覆盖 120 个有理数算例、720 步局部改权和 120 次离开邻域再返回。运行 `python3 -BS checks/test_curve_tail.py` 核对[小影响同向累积](curve_tail.md)，这是浮点诊断。可选运行 `OPENBLAS_NUM_THREADS=1 python3 -Bu checks/curve_influence.py` 重做重复分层的[网格测试](evidence/curve_influence.txt)，需要 NumPy。`off` 是退出激活的次数，`pairs_1e-3` 是加权相对影响至少千分之一的配对数，`jump` 是时间加权速度跳变范数之和，`relative` 和 `weighted` 分别为未加权及按接收边加权的相对影响之和。能量只积分到最后一次切换。
+运行 `tools/run holy_grail_polylog/checks/test_curve_locality.py` 核对[多步传播界](holy_grail_polylog/curve_locality.md)，覆盖 120 个有理数算例、720 步局部改权和 120 次离开邻域再返回。运行 `tools/run holy_grail_polylog/checks/test_curve_tail.py` 核对[小影响同向累积](holy_grail_polylog/curve_tail.md)，这是浮点诊断。可选运行 `OPENBLAS_NUM_THREADS=1 PYFLAGS=-Bu tools/run holy_grail_polylog/checks/curve_influence.py` 重做重复分层的[网格测试](holy_grail_polylog/evidence/curve_influence.txt)，需要 NumPy。`off` 是退出激活的次数，`pairs_1e-3` 是加权相对影响至少千分之一的配对数，`jump` 是时间加权速度跳变范数之和，`relative` 和 `weighted` 分别为未加权及按接收边加权的相对影响之和。能量只积分到最后一次切换。
 
-运行 `python3 -BS checks/test_barrier_reduce.py` 检查[静态消元](barrier_reduce.md)，以及 `python3 -BS checks/test_barrier_chain.py` 检查[顺次选择下界](barrier_chain.md)。两个程序都是浮点诊断。可选用 NumPy 运行 `OPENBLAS_NUM_THREADS=1 python3 -Bu checks/barrier_grid.py` 复算[批量选择网格](evidence/barrier_grid.txt)。`steps` 是参数采样点数，`trials` 包括每个采样点的首次试算及重试，`sum_selected` 为各次试算前集合大小之和，`false_positive` 统计已入选但本段终点移动低于检测线的边次。程序用稠密求解并在流割验收成功后提前停止。
+运行 `tools/run icml_A_box_sdd_qp/checks/test_barrier_reduce.py` 检查[静态消元](icml_A_box_sdd_qp/barrier_reduce.md)，以及 `tools/run holy_grail_polylog/checks/test_barrier_chain.py` 检查[顺次选择下界](holy_grail_polylog/barrier_chain.md)。两个程序都是浮点诊断。可选用 NumPy 运行 `OPENBLAS_NUM_THREADS=1 PYFLAGS=-Bu tools/run icml_A_box_sdd_qp/checks/barrier_grid.py` 复算[批量选择网格](icml_A_box_sdd_qp/evidence/barrier_grid.txt)。`steps` 是参数采样点数，`trials` 包括每个采样点的首次试算及重试，`sum_selected` 为各次试算前集合大小之和，`false_positive` 统计已入选但本段终点移动低于检测线的边次。程序用稠密求解并在流割验收成功后提前停止。
 
-运行 `python3 -BS checks/test_barrier_screen.py` 检查[共端点筛选](barrier_screen.md)。它用回代求解串联例，按同一步长比较原选择规则，另在混合方向图上按预设势逐尺度检查覆盖。运行 `python3 -BS checks/test_barrier_lift.py` 检查[有符号双份图和路径下界](barrier_lift.md)，末列为逆矩阵总和除以两倍未正则化逆矩阵迹。两者均为浮点诊断，不执行完整递归。
+运行 `tools/run icml_A_box_sdd_qp/checks/test_barrier_screen.py` 检查[共端点筛选](icml_A_box_sdd_qp/barrier_screen.md)。它用回代求解串联例，按同一步长比较原选择规则，另在混合方向图上按预设势逐尺度检查覆盖。运行 `tools/run icml_A_box_sdd_qp/checks/test_barrier_lift.py` 检查[有符号双份图和路径下界](icml_A_box_sdd_qp/barrier_lift.md)，末列为逆矩阵总和除以两倍未正则化逆矩阵迹。两者均为浮点诊断，不执行完整递归。
 
-运行 `python3 -BS checks/test_barrier_ports.py`，以有理数检查[删除和收缩](barrier_ports.md)及[双侧杠杆筛选](barrier_leverage.md)的代数界。另有两项可选 NumPy 诊断。
-* `OPENBLAS_NUM_THREADS=1 python3 -Bu checks/barrier_envelope.py` 对照[网格记录](evidence/barrier_envelope.txt)。从第二个参数点开始，`accepted` 为区间通过步数，`split` 为其中使用异常坐标集的步数，`fallback` 是不通过步数，`actual_far`、`selected`、`extra` 分别为实测远坐标、入选坐标及多选坐标的累计次数。只在已通过步上检查漏选。
-* `OPENBLAS_NUM_THREADS=1 python3 -Bu checks/barrier_ports.py` 对照[合并响应记录](evidence/barrier_ports.txt)，含随机系统、两组同向平行边和[定向网格](barrier_grid_gap.md)。`box`、`split` 和 `fallback` 分别表示原判断的直接通过、分组后通过与未通过。最后四行用稠密线性代数验证定向网格的小规模数据。浮点程序不验证概率、总成本或一般图的统一覆盖。
+运行 `tools/run holy_grail_polylog/checks/test_barrier_ports.py`，以有理数检查[删除和收缩](holy_grail_polylog/barrier_ports.md)及[双侧杠杆筛选](holy_grail_polylog/barrier_leverage.md)的代数界。另有两项可选 NumPy 诊断。
+* `OPENBLAS_NUM_THREADS=1 PYFLAGS=-Bu tools/run holy_grail_polylog/checks/barrier_envelope.py` 对照[网格记录](holy_grail_polylog/evidence/barrier_envelope.txt)。从第二个参数点开始，`accepted` 为区间通过步数，`split` 为其中使用异常坐标集的步数，`fallback` 是不通过步数，`actual_far`、`selected`、`extra` 分别为实测远坐标、入选坐标及多选坐标的累计次数。只在已通过步上检查漏选。
+* `OPENBLAS_NUM_THREADS=1 PYFLAGS=-Bu tools/run holy_grail_polylog/checks/barrier_ports.py` 对照[合并响应记录](holy_grail_polylog/evidence/barrier_ports.txt)，含随机系统、两组同向平行边和[定向网格](holy_grail_polylog/barrier_grid_gap.md)。`box`、`split` 和 `fallback` 分别表示原判断的直接通过、分组后通过与未通过。最后四行用稠密线性代数验证定向网格的小规模数据。浮点程序不验证概率、总成本或一般图的统一覆盖。
 
-运行 `python3 -BS checks/test_barrier_retries.py` 核对[温和更换](barrier_retries.md)的三次连续越界和标量不等式。可选用 NumPy 运行 `OPENBLAS_NUM_THREADS=1 python3 -Bu checks/barrier_retries.py` 重放[串联和网格记录](evidence/barrier_retries.txt)。`nonzero` 只统计前一轮平方和高于 $10^{-8}$ 的温和更换。`max_mild_ratio` 是这些更换后与更换前平方和之比的最大值。
+运行 `tools/run holy_grail_polylog/checks/test_barrier_retries.py` 核对[温和更换](holy_grail_polylog/barrier_retries.md)的三次连续越界和标量不等式。可选用 NumPy 运行 `OPENBLAS_NUM_THREADS=1 PYFLAGS=-Bu tools/run holy_grail_polylog/checks/barrier_retries.py` 重放[串联和网格记录](holy_grail_polylog/evidence/barrier_retries.txt)。`nonzero` 只统计前一轮平方和高于 $10^{-8}$ 的温和更换。`max_mild_ratio` 是这些更换后与更换前平方和之比的最大值。
 
-运行 `python3 -BS checks/test_barrier_damping.py` 核对[阻尼路径](barrier_damping.md)与[图表示](barrier_diagonal.md)。五种参数各 20 个有理数实例，反推右端，精确比较对角项变换、图求逆公式、物理驻点、能量和速度界。测试没有执行完整的递归调度。
+运行 `tools/run holy_grail_polylog/checks/test_barrier_damping.py` 核对[阻尼路径](holy_grail_polylog/barrier_damping.md)与[图表示](holy_grail_polylog/barrier_diagonal.md)。五种参数各 20 个有理数实例，反推右端，精确比较对角项变换、图求逆公式、物理驻点、能量和速度界。测试没有执行完整的递归调度。
 
-运行 `python3 -BS checks/test_barrier_coupling.py` 对照[两条链的耦合缩放](barrier_coupling.md)。两种轮数均只计加入负载的批次，不含最终认证。`probes` 是第二种图搜索时的试算数。按相同路径合并计算，原图的变量数仍按展开计。
+运行 `tools/run holy_grail_polylog/checks/test_barrier_coupling.py` 对照[两条链的耦合缩放](holy_grail_polylog/barrier_coupling.md)。两种轮数均只计加入负载的批次，不含最终认证。`probes` 是第二种图搜索时的试算数。按相同路径合并计算，原图的变量数仍按展开计。
 
-运行 `python3 -BS checks/test_barrier_root_chain.py` 复算[根目标上的长链](barrier_root_chain.md)。用有理数核对旧点的局部方程和参数，浮点回代检查新点。每批取四次试算的最大新增前缀，末列为最终归一化末端势向下取整。
+运行 `tools/run holy_grail_polylog/checks/test_barrier_root_chain.py` 复算[根目标上的长链](holy_grail_polylog/barrier_root_chain.md)。用有理数核对旧点的局部方程和参数，浮点回代检查新点。每批取四次试算的最大新增前缀，末列为最终归一化末端势向下取整。
 
-运行 `python3 -BS checks/test_barrier_voltage.py` 以有理数核对[顶点残差谱判据](barrier_voltage.md)、带符号偶环和根长链筛选。可选用 NumPy 运行 `OPENBLAS_NUM_THREADS=1 python3 -Bu checks/barrier_voltage.py` 重放[浮点网格对照](evidence/barrier_voltage.txt)。`passed` 为存在通过尺度的步数，`selected` 合并接地与谱判据，`spectral_only_vs_decrement` 统计谱判据安全而同一预测处单个牛顿误差界未认证的边次。最后一列为相对导数尺度超过程序浮点容差的势差偏差步数。
+运行 `tools/run holy_grail_polylog/checks/test_barrier_voltage.py` 以有理数核对[顶点残差谱判据](holy_grail_polylog/barrier_voltage.md)、带符号偶环和根长链筛选。可选用 NumPy 运行 `OPENBLAS_NUM_THREADS=1 PYFLAGS=-Bu tools/run holy_grail_polylog/checks/barrier_voltage.py` 重放[浮点网格对照](holy_grail_polylog/evidence/barrier_voltage.txt)。`passed` 为存在通过尺度的步数，`selected` 合并接地与谱判据，`spectral_only_vs_decrement` 统计谱判据安全而同一预测处单个牛顿误差界未认证的边次。最后一列为相对导数尺度超过程序浮点容差的势差偏差步数。
 
-运行 `python3 -BS checks/test_barrier_centered.py` 检查[中心化判据](barrier_centered.md)的加权图不等式、路由能量和逐边电阻界。另有二分图和长环的精确试探向量计算。
+运行 `tools/run holy_grail_polylog/checks/test_barrier_centered.py` 检查[中心化判据](holy_grail_polylog/barrier_centered.md)的加权图不等式、路由能量和逐边电阻界。另有二分图和长环的精确试探向量计算。
 
-运行 `python3 -BS checks/test_barrier_patches.py` 核对[跨块电流](barrier_patches.md)的投影、收缩、自环和分层。32 个有理数图的 520 种限制均直接计算矩阵，另测三组带权环。`increased diagonals` 计存在至少一条边对角元增大的限制数。
+运行 `tools/run holy_grail_polylog/checks/test_barrier_patches.py` 核对[跨块电流](holy_grail_polylog/barrier_patches.md)的投影、收缩、自环和分层。32 个有理数图的 520 种限制均直接计算矩阵，另测三组带权环。`increased diagonals` 计存在至少一条边对角元增大的限制数。
 
-运行 `python3 -BS checks/test_barrier_boundary.py` 核对[真实终点的重试界](barrier_true_tail.md)和[边界净注入](barrier_boundary.md)。另以整数缩放检查两角向均匀分布的流。可选用 NumPy 运行 `OPENBLAS_NUM_THREADS=1 python3 -Bu checks/barrier_patch_grid.py` 重放[三维网格记录](evidence/barrier_patch_grid.txt)。`rank` 是分块投影差的秩，`mixed_squares` 计跨块单位方格，最后一列计贪心取出的边不相交方格。
+运行 `tools/run holy_grail_polylog/checks/test_barrier_boundary.py` 核对[真实终点的重试界](holy_grail_polylog/barrier_true_tail.md)和[边界净注入](holy_grail_polylog/barrier_boundary.md)。另以整数缩放检查两角向均匀分布的流。可选用 NumPy 运行 `OPENBLAS_NUM_THREADS=1 PYFLAGS=-Bu tools/run holy_grail_polylog/checks/barrier_patch_grid.py` 重放[三维网格记录](holy_grail_polylog/evidence/barrier_patch_grid.txt)。`rank` 是分块投影差的秩，`mixed_squares` 计跨块单位方格，最后一列计贪心取出的边不相交方格。
 
-运行 `python3 -BS checks/test_barrier_true_tail.py`，在[串联下界](barrier_chain.md)上浮点重放每轮选边，独立对照[真实尾部势](barrier_true_tail.md)。末列计更换后仍有遗漏真实远边的轮数。
+运行 `tools/run holy_grail_polylog/checks/test_barrier_true_tail.py`，在[串联下界](holy_grail_polylog/barrier_chain.md)上浮点重放每轮选边，独立对照[真实尾部势](holy_grail_polylog/barrier_true_tail.md)。末列计更换后仍有遗漏真实远边的轮数。
 
-运行 `python3 -BS checks/test_barrier_fast_chain.py` 核对[非线性链](barrier_fast_chain.md)。前两项统计链长参数和更换批次，后两项为最大单批推进距离和末轮末弧增量电流向下取整。末轮另用 45 位十进制算术检查源端残差异号。
+运行 `tools/run holy_grail_polylog/checks/test_barrier_fast_chain.py` 核对[非线性链](holy_grail_polylog/barrier_fast_chain.md)。前两项统计链长参数和更换批次，后两项为最大单批推进距离和末轮末弧增量电流向下取整。末轮另用 45 位十进制算术检查源端残差异号。
 
-运行 `python3 -BS checks/test_barrier_primal.py` 复核[原变量全局筛选](barrier_primal.md)。检查有符号双层消元、梯形图方格及聚合叶路径。末列为真实解末端归一化位移向下取整。
+运行 `tools/run icml_A_box_sdd_qp/checks/test_barrier_primal.py` 复核[原变量全局筛选](icml_A_box_sdd_qp/barrier_primal.md)。检查有符号双层消元、梯形图方格及聚合叶路径。末列为真实解末端归一化位移向下取整。
 
-运行 `python3 -BS checks/test_walk_pack.py` 复核[共享游走电路](walk_pack.md)。用整数价格与份数检查库存、重复用边、前缀开销以及残量图上的舍入。小图的真实缺口逐批用枚举割独立计算。
+运行 `tools/run holy_grail_polylog/checks/test_walk_pack.py` 复核[共享游走电路](holy_grail_polylog/walk_pack.md)。用整数价格与份数检查库存、重复用边、前缀开销以及残量图上的舍入。小图的真实缺口逐批用枚举割独立计算。
 
-运行 `python3 -BS checks/test_walk_trees.py` 检查[按价补充游走](walk_trees.md)的两种门槛、三段串联重建和整面供需网格。`face grid` 各列为边长、删边种子（零为完整图）、整数流值、整数增广批次、总建电路次数。
+运行 `tools/run holy_grail_polylog/checks/test_walk_trees.py` 检查[按价补充游走](holy_grail_polylog/walk_trees.md)的两种门槛、三段串联重建和整面供需网格。`face grid` 各列为边长、删边种子（零为完整图）、整数流值、整数增广批次、总建电路次数。
 
-运行 `python3 -BS checks/test_walk_labels.py` 复核[在线增广](walk_labels.md)。依次检查持久路径、分层可达性、逐次通知、枚举割、平行通道、三维网格和稀疏无环下界。网格给出整个整数求解的阶段数，其他两组只计第一批分数增广。
+运行 `tools/run holy_grail_polylog/checks/test_walk_labels.py` 复核[在线增广](holy_grail_polylog/walk_labels.md)。依次检查持久路径、分层可达性、逐次通知、枚举割、平行通道、三维网格和稀疏无环下界。网格给出整个整数求解的阶段数，其他两组只计第一批分数增广。
 
-运行 `python3 -BS checks/test_walk_gap.py` 对照[单阈值归约](walk_gap.md)。逐次核对延迟和真实价格，枚举全部割检查分数流近似比，测试使用全图最短路提供路径。
+运行 `tools/run holy_grail_polylog/checks/test_walk_gap.py` 对照[单阈值归约](holy_grail_polylog/walk_gap.md)。逐次核对延迟和真实价格，枚举全部割检查分数流近似比，测试使用全图最短路提供路径。
 
-运行 `python3 -BS checks/test_walk_slots.py` 复核[跨层容量共享](walk_slots.md)。350 个含重边和自环的小图样本用枚举割验收。整面供需网格给出边长、删边种子、整数最大流值和各批接受的预算。最后三行比较连接弧优先和出口优先时首次接受的预算。
+运行 `tools/run holy_grail_polylog/checks/test_walk_slots.py` 复核[跨层容量共享](holy_grail_polylog/walk_slots.md)。350 个含重边和自环的小图样本用枚举割验收。整面供需网格给出边长、删边种子、整数最大流值和各批接受的预算。最后三行比较连接弧优先和出口优先时首次接受的预算。
 
-运行 `python3 -BS checks/test_walk_height.py` 复核[单标号更新](walk_height.md)。500 张小图枚举割，另核对单点更新、启用全图重算、缩小的高价快照和统一初价重放。`face grid` 给出边长、删边种子、流值、整数批数、全程过期刷新次数、单次试验中一条弧的最大刷新次数和全程额外重算次数。
+运行 `tools/run holy_grail_polylog/checks/test_walk_height.py` 复核[单标号更新](holy_grail_polylog/walk_height.md)。500 张小图枚举割，另核对单点更新、启用全图重算、缩小的高价快照和统一初价重放。`face grid` 给出边长、删边种子、流值、整数批数、全程过期刷新次数、单次试验中一条弧的最大刷新次数和全程额外重算次数。
 
-运行 `python3 -BS checks/test_walk_regions.py` 检查[局部重算](walk_regions.md)。前两组分别用普通初价和出口分组初价，第三组按价格和外部标号独立切分时间。`branches` 统计缩小高价快照的支路数、弧数、总刷新、计数事件、旧版本刷新、重算体积和根重算次数。`face grid` 统计网格边长、删边种子、整数流值、整数批数、总刷新、重算体积和根重算次数。
+运行 `tools/run holy_grail_polylog/checks/test_walk_regions.py` 检查[局部重算](holy_grail_polylog/walk_regions.md)。前两组分别用普通初价和出口分组初价，第三组按价格和外部标号独立切分时间。`branches` 统计缩小高价快照的支路数、弧数、总刷新、计数事件、旧版本刷新、重算体积和根重算次数。`face grid` 统计网格边长、删边种子、整数流值、整数批数、总刷新、重算体积和根重算次数。
 
-运行 `python3 -BS checks/test_walk_waves.py` 核对[连续出口下界](walk_waves.md)的常数与缩小试验。`waves` 依次记录列数、是否打乱区域顺序、弧数、推送量、未用行数、强制改写下界、实测上升数、计数事件和重算体积。
+运行 `tools/run holy_grail_polylog/checks/test_walk_waves.py` 核对[连续出口下界](holy_grail_polylog/walk_waves.md)的常数与缩小试验。`waves` 依次记录列数、是否打乱区域顺序、弧数、推送量、未用行数、强制改写下界、实测上升数、计数事件和重算体积。
 
-运行 `python3 -BS checks/test_walk_meet.py` 核对[成对起点](walk_meet.md)。测试投影重复、撤流、随机枚举割和最短路审计。`middle face` 与 `auto gates` 在实例参数后列弧数、整数最大流、整数批数、全部猜测中截断距离严格上升的点次与加权体积。
+运行 `tools/run holy_grail_polylog/checks/test_walk_meet.py` 核对[成对起点](holy_grail_polylog/walk_meet.md)。测试投影重复、撤流、随机枚举割和最短路审计。`middle face` 与 `auto gates` 在实例参数后列弧数、整数最大流、整数批数、全部猜测中截断距离严格上升的点次与加权体积。
 
-运行 `python3 -BS checks/test_curve_batches.py` 核对[整段筛选](curve_batches.md)的有理数投影和两种补偿。另用 NumPy 运行 `OPENBLAS_NUM_THREADS=1 python3 -Bu checks/curve_batches.py` 重放[整面供需实验](evidence/curve_batches.txt)。末三列为单个通过区间的最大切换数、通过区间的候选总数和包括失败父节点的候选总数。
+运行 `tools/run holy_grail_polylog/checks/test_curve_batches.py` 核对[整段筛选](holy_grail_polylog/curve_batches.md)的有理数投影和两种补偿。另用 NumPy 运行 `OPENBLAS_NUM_THREADS=1 PYFLAGS=-Bu tools/run holy_grail_polylog/checks/curve_batches.py` 重放[整面供需实验](holy_grail_polylog/evidence/curve_batches.txt)。末三列为单个通过区间的最大切换数、通过区间的候选总数和包括失败父节点的候选总数。
 
-运行 `python3 -BS checks/test_curve_batch_bits.py` 核对[端点重置](curve_batch_bits.md)。在保留左端符号的干扰下，72 个二进端点逐个与枚举激活集比较。
+运行 `tools/run holy_grail_polylog/checks/test_curve_batch_bits.py` 核对[端点重置](holy_grail_polylog/curve_batch_bits.md)。在保留左端符号的干扰下，72 个二进端点逐个与枚举激活集比较。
 
-运行 `python3 -BS checks/test_curve_time.py` 核对[时间聚合](curve_time.md)中的局部逆、投影交换和前缀计费。另用 NumPy 运行 `OPENBLAS_NUM_THREADS=1 python3 -Bu checks/curve_time.py` 重放[漏项实验](evidence/curve_time.txt)，运行 `OPENBLAS_NUM_THREADS=1 python3 -Bu checks/curve_promote.py` 重放[空集扩充与倍增实验](evidence/curve_promote.txt)。三者分别是有理数公式检查、给定真实切换支撑的诊断和自主决定加入哪些坐标的稠密实现。
+运行 `tools/run holy_grail_polylog/checks/test_curve_time.py` 核对[时间聚合](holy_grail_polylog/curve_time.md)中的局部逆、投影交换和前缀计费。另用 NumPy 运行 `OPENBLAS_NUM_THREADS=1 PYFLAGS=-Bu tools/run holy_grail_polylog/checks/curve_time.py` 重放[漏项实验](holy_grail_polylog/evidence/curve_time.txt)，运行 `OPENBLAS_NUM_THREADS=1 PYFLAGS=-Bu tools/run holy_grail_polylog/checks/curve_promote.py` 重放[空集扩充与倍增实验](holy_grail_polylog/evidence/curve_promote.txt)。三者分别是有理数公式检查、给定真实切换支撑的诊断和自主决定加入哪些坐标的稠密实现。
 
-运行 `python3 -BS checks/test_curve_guard.py` 核对[首次越界查询](curve_guard.md)的局部列扩充与读数复用，运行 `OPENBLAS_NUM_THREADS=1 python3 -Bu checks/curve_guard.py` 重放[网格诊断](evidence/curve_guard.txt)。`support` 计所有监测加入，`decoded` 是分桶后需要精确核对的编号数。
+运行 `tools/run holy_grail_polylog/checks/test_curve_guard.py` 核对[首次越界查询](holy_grail_polylog/curve_guard.md)的局部列扩充与读数复用，运行 `OPENBLAS_NUM_THREADS=1 PYFLAGS=-Bu tools/run holy_grail_polylog/checks/curve_guard.py` 重放[网格诊断](holy_grail_polylog/evidence/curve_guard.txt)。`support` 计所有监测加入，`decoded` 是分桶后需要精确核对的编号数。
 
-运行 `python3 -BS checks/test_curve_ranges.py` 核对[动态平方和归约](curve_ranges.md)的端点差、刷新与区间搜索。运行 `OPENBLAS_NUM_THREADS=1 python3 -Bu checks/curve_range_grid.py` 对照[整面供需网格](evidence/curve_range_grid.txt)。`difference_checks` 计有过状态更新且单独核对端点差的内部节点，`stale` 计退出节点时未刷新的坐标次。
+运行 `tools/run holy_grail_polylog/checks/test_curve_ranges.py` 核对[动态平方和归约](holy_grail_polylog/curve_ranges.md)的端点差、刷新与区间搜索。运行 `OPENBLAS_NUM_THREADS=1 PYFLAGS=-Bu tools/run holy_grail_polylog/checks/curve_range_grid.py` 对照[整面供需网格](holy_grail_polylog/evidence/curve_range_grid.txt)。`difference_checks` 计有过状态更新且单独核对端点差的内部节点，`stale` 计退出节点时未刷新的坐标次。
 
-运行 `python3 -BS checks/test_curve_online.py` 复核[通用在线接口的限制](curve_online.md)。检查固定负载、一次性曲率增加、不同输出弧、布尔乘积和两种查询精度的分离。
+运行 `tools/run holy_grail_polylog/checks/test_curve_online.py` 复核[通用在线接口的限制](holy_grail_polylog/curve_online.md)。检查固定负载、一次性曲率增加、不同输出弧、布尔乘积和两种查询精度的分离。
 
-运行 `python3 -BS checks/test_curve_anchor.py` 核对[局部二次近似](curve_anchor.md)的单点更新、最优值增长和高次幂漂移。运行 `OPENBLAS_NUM_THREADS=1 python3 -Bu checks/curve_anchor_grid.py` 对照[网格检查](evidence/curve_anchor_grid.txt)。`nonmax` 为选中非最大偏移的次数，最后一列是刷新前最大归一化偏移与试验半径之比。
+运行 `tools/run holy_grail_polylog/checks/test_curve_anchor.py` 核对[局部二次近似](holy_grail_polylog/curve_anchor.md)的单点更新、最优值增长和高次幂漂移。运行 `OPENBLAS_NUM_THREADS=1 PYFLAGS=-Bu tools/run holy_grail_polylog/checks/curve_anchor_grid.py` 对照[网格检查](holy_grail_polylog/evidence/curve_anchor_grid.txt)。`nonmax` 为选中非最大偏移的次数，最后一列是刷新前最大归一化偏移与试验半径之比。
 
-运行 `python3 -BS checks/test_curve_chords.py` 检查[两端差](curve_chords.md)第 4 节的短区间。在同一时刻人工扰动展开点，用 100 位十进制重解所有刷新，报告端点对总数和达到门槛的对数比变化数。另运行 `OPENBLAS_NUM_THREADS=1 python3 -Bu checks/curve_chord_grid.py` 对照[二进合并检查](evidence/curve_chord_grid.txt)，最后两列为直接舍入偏移差的非零数和总条目数。
+运行 `tools/run holy_grail_polylog/checks/test_curve_chords.py` 检查[两端差](holy_grail_polylog/curve_chords.md)第 4 节的短区间。在同一时刻人工扰动展开点，用 100 位十进制重解所有刷新，报告端点对总数和达到门槛的对数比变化数。另运行 `OPENBLAS_NUM_THREADS=1 PYFLAGS=-Bu tools/run holy_grail_polylog/checks/curve_chord_grid.py` 对照[二进合并检查](holy_grail_polylog/evidence/curve_chord_grid.txt)，最后两列为直接舍入偏移差的非零数和总条目数。
 
-运行 `python3 -BS checks/test_curve_packets.py` 检查[列抽样](curve_packets.md)的加权游走期望、二阶矩、两端投影和五项级数。运行 `OPENBLAS_NUM_THREADS=1 python3 -Bu checks/curve_packet_grid.py` 重放[周期网格实验](evidence/curve_packet_grid.txt)。最后两列为稀疏报告数和补零后的最大误差，独立的盒内线性解只用于验收。
+运行 `tools/run holy_grail_polylog/checks/test_curve_packets.py` 检查[列抽样](holy_grail_polylog/curve_packets.md)的加权游走期望、二阶矩、两端投影和五项级数。运行 `OPENBLAS_NUM_THREADS=1 PYFLAGS=-Bu tools/run holy_grail_polylog/checks/curve_packet_grid.py` 重放[周期网格实验](holy_grail_polylog/evidence/curve_packet_grid.txt)。最后两列为稀疏报告数和补零后的最大误差，独立的盒内线性解只用于验收。
 
-运行 `python3 -BS checks/test_curve_duplex.py` 核对[双向抽样](curve_duplex.md)。用有理数计算两端真差、路径均值和二阶矩，另以随机估计选择下一轮改写位置。末两列为向右端和向左端抽取的级数样本数。
+运行 `tools/run holy_grail_polylog/checks/test_curve_duplex.py` 核对[双向抽样](holy_grail_polylog/curve_duplex.md)。用有理数计算两端真差、路径均值和二阶矩，另以随机估计选择下一轮改写位置。末两列为向右端和向左端抽取的级数样本数。
 
-运行 `python3 -BS checks/test_curve_pair.py` 检查[流量和对偶梯度](curve_pair.md)的时钟、单列动作与重复输入的二进计费。运行 `OPENBLAS_NUM_THREADS=1 python3 -Bu checks/curve_pair_grid.py` 重放[稠密诊断](evidence/curve_pair_grid.txt)。`sum_sq` 是各轮逐弧修改次数平方的总和，`max_scale` 比较同一轮内每条弧的曲率平方根与轮初值，取两个方向倍率的最大值。
+运行 `tools/run holy_grail_polylog/checks/test_curve_pair.py` 检查[流量和对偶梯度](holy_grail_polylog/curve_pair.md)的时钟、单列动作与重复输入的二进计费。运行 `OPENBLAS_NUM_THREADS=1 PYFLAGS=-Bu tools/run holy_grail_polylog/checks/curve_pair_grid.py` 重放[稠密诊断](holy_grail_polylog/evidence/curve_pair_grid.txt)。`sum_sq` 是各轮逐弧修改次数平方的总和，`max_scale` 比较同一轮内每条弧的曲率平方根与轮初值，取两个方向倍率的最大值。
 
-运行 `python3 -BS checks/test_curve_pair_restore.py` 复核[两侧修复](curve_pair.md)的整数分子和边界，运行 `OPENBLAS_NUM_THREADS=1 python3 -Bu checks/curve_pair_restore.py` 重放[连续多轮验收](evidence/curve_pair_restore.txt)。末三列为 M64 割更新次数、包含重试的求解次数、树上处理非零残差的轮数。
+运行 `tools/run holy_grail_polylog/checks/test_curve_pair_restore.py` 复核[两侧修复](holy_grail_polylog/curve_pair.md)的整数分子和边界，运行 `OPENBLAS_NUM_THREADS=1 PYFLAGS=-Bu tools/run holy_grail_polylog/checks/curve_pair_restore.py` 重放[连续多轮验收](holy_grail_polylog/evidence/curve_pair_restore.txt)。末三列为 M64 割更新次数、包含重试的求解次数、树上处理非零残差的轮数。
 
-运行 `python3 -BS checks/test_curve_ladder.py` 检查[轮内尺度反例](curve_ladder.md)的单位网格嵌入、相邻面复制、交叉点和参数不等式。末三行只用整数核对大规模参数。
+运行 `tools/run holy_grail_polylog/checks/test_curve_ladder.py` 检查[轮内尺度反例](holy_grail_polylog/curve_ladder.md)的单位网格嵌入、相邻面复制、交叉点和参数不等式。末三行只用整数核对大规模参数。
 
-运行 `python3 -BS checks/test_curve_stream.py` 检查[单向读数校准](curve_stream.md)。输出八次自适应重放的样本总数、截断次数、流量与梯度重读次数。
+运行 `tools/run holy_grail_polylog/checks/test_curve_stream.py` 检查[单向读数校准](holy_grail_polylog/curve_stream.md)。输出八次自适应重放的样本总数、截断次数、流量与梯度重读次数。
 
-运行 `python3 -BS checks/test_curve_frame.py` 检查[可行方向下降](curve_frame.md)的单步和六组基。运行 `python3 -BS checks/curve_frame_grid.py` 对照[双支路连续试验](evidence/curve_frame_grid.txt)，后两列为接受的下降步数和验收的流割值。
+运行 `tools/run holy_grail_polylog/checks/test_curve_frame.py` 检查[可行方向下降](holy_grail_polylog/curve_frame.md)的单步和六组基。运行 `tools/run holy_grail_polylog/checks/curve_frame_grid.py` 对照[双支路连续试验](holy_grail_polylog/evidence/curve_frame_grid.txt)，后两列为接受的下降步数和验收的流割值。
 
-运行 `python3 -BS checks/test_curve_separator.py` 核对[边界能量](curve_separator.md)的持久化表和全部二进区间。末三列为访问的结点数、剪枝次数和返回的叶子数。
+运行 `tools/run holy_grail_polylog/checks/test_curve_separator.py` 核对[边界能量](holy_grail_polylog/curve_separator.md)的持久化表和全部二进区间。末三列为访问的结点数、剪枝次数和返回的叶子数。
 
-运行 `python3 -BS checks/test_curve_skew.py` 核对[基本环和基本割](curve_skew.md)的静态选树、质量平衡及下降量。运行 `OPENBLAS_NUM_THREADS=1 python3 -Bu checks/curve_skew_grid.py` 对照[整面供需连续试验](evidence/curve_skew_grid.txt)。使用浮点回溯和启发式重建，最后一列为已验收的流割值。
+运行 `tools/run holy_grail_polylog/checks/test_curve_skew.py` 核对[基本环和基本割](holy_grail_polylog/curve_skew.md)的静态选树、质量平衡及下降量。运行 `OPENBLAS_NUM_THREADS=1 PYFLAGS=-Bu tools/run holy_grail_polylog/checks/curve_skew_grid.py` 对照[整面供需连续试验](holy_grail_polylog/evidence/curve_skew_grid.txt)。使用浮点回溯和启发式重建，最后一列为已验收的流割值。

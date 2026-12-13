@@ -1,6 +1,6 @@
 # M100　只保留一条活动链的随机重建
 
-[路线图](README.md) · [短序列精确枚举](checks/test_escalation.py) · [局部机证](proofs/M100_Escalation.lean)
+[路线图](../ROADMAP.md) · [短序列精确枚举](checks/test_escalation.py) · [局部机证](proofs/M100_Escalation.lean)
 
 [M108](game.md) 对单链所用的参数给出另一份逐事件证明和有限博弈机证。
 

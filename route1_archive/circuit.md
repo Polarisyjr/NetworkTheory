@@ -1,6 +1,6 @@
 # M84–M85　按跨割质量延迟传递隐式割
 
-[路线图](README.md) · [倒数势](harmonic.md) · [实现](checks/circuit.py) · [独立枚举](checks/test_circuit.py)
+[路线图](../ROADMAP.md) · [倒数势](harmonic.md) · [实现](checks/circuit.py) · [独立枚举](checks/test_circuit.py)
 
 **结论。** 若割由浅二叉树的局部状态给出，每次改变一条边只需沿祖先链改表，则可在不展开割的情况下执行 M66 更新。下传的额外费用由实际跨割宽度支付。第 3 节给出一个精确找割的实例，其时间依赖每处分界顶点数。该实例在大分界处有指数代价，尚不能用于一般图的目标时间界。
 

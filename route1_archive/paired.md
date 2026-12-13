@@ -1,6 +1,6 @@
 # M81–M82　从零势开始，许多二点割可以依次违规
 
-[研究入口](README.md) · [M77](quotient.md) · [M78](reuse.md) · [M80](groups.md) · [整数回放](checks/crossing.py) · [数值范围](checks/test_crossing.py)
+[研究入口](../ROADMAP.md) · [M77](quotient.md) · [M78](reuse.md) · [M80](groups.md) · [整数回放](checks/crossing.py) · [数值范围](checks/test_crossing.py)
 
 **限制的范围。** 下文构造一种合法的普通行优先次序和一组有界质量的层次族。第二阶段需要处理线性多个同时变热的行，继而可以出现线性多个不同的联合步。若每次都重建含所有热行的显式商图，则这组选择会超出近线性预算。M80 的共用宽度图也会出现一个大分量。这里只限制相应的调度与重建保证。M78 可以保留同一组二点割，证据没有排除复用。Python 默认后进先出次序和默认生成树未用于这个下界。以下为纸笔构造。
 

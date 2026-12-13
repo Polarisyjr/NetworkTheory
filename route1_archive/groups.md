@@ -1,6 +1,6 @@
 # M80　按两行共用弧的总宽度分开检查
 
-[路线图](README.md) · [商图](quotient.md) · [省略条件](influence.md) · [实现](checks/groups.py) · [局部代数](proofs/M80_Groups.lean) · [测试](checks/test_groups.py)
+[路线图](../ROADMAP.md) · [商图](quotient.md) · [省略条件](influence.md) · [实现](checks/groups.py) · [局部代数](proofs/M80_Groups.lean) · [测试](checks/test_groups.py)
 
 **结论。** 令 $P_e$ 为原弧在旧树中的行路径，$|P_e|\le d$。若下面每次实际检查的连通分量至多有 $k$ 个行，且 $d,k$、旧树质量 $\alpha$ 和建树的对数开销均为多对数，则能完成 M49 的 $\rho=2$ 内层。允许有任意多个互不影响的分量。此处允许多个商图使用同一条原弧，不要求商图的叶子划分互相细分。与 M79 分别运行，二者没有无条件的优劣关系。**尚未排除大分量反复被检查。**
 

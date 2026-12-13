@@ -1,16 +1,20 @@
 """Re-execute the Python evidence, checking every line, without rewriting it."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
-from pathlib import Path
+import os
 import subprocess
 import sys
 
-ROOT = Path(__file__).resolve().parents[1]
+from lean import ROOT, GROUPS, group_files, locate
+
+# Scripts keep their recorded name checks/<file>; each runs inside its own topic folder
+# and may import modules that live in another folder's checks/.
+ENV = dict(os.environ, PYTHONPATH=os.pathsep.join(str(ROOT / g / 'checks') for g in GROUPS))
 
 
 def check(args):
     name, expected = args
-    result = subprocess.run([sys.executable, '-BS', *name], cwd=ROOT,
+    result = subprocess.run([sys.executable, '-BS', *name], cwd=locate('checks', name[0][7:]).parents[1], env=ENV,
                             text=True, stdout=subprocess.PIPE, check=True)
     compare(name, expected, result.stdout)
 
@@ -23,8 +27,8 @@ def compare(name, expected, actual):
 
 
 def cases(full=False):
-    names = sorted(str(p.relative_to(ROOT)) for p in (ROOT/'checks').glob('test_*.py'))
-    log = (ROOT/'evidence/tests.txt').read_text()
+    names = sorted('checks/'+p.name for p in group_files('checks', 'test_*.py'))
+    log = (ROOT/'tools/tests.txt').read_text()
     for i,name in enumerate(names):
         if not log.startswith(name+'\n'):
             raise ValueError(('expected script header',name))
@@ -37,7 +41,7 @@ def cases(full=False):
         log = log[end:]
     if full:
         for item,opts in [('single',[]),('triangle',['--triangle'])]:
-            yield ['checks/chain_last.py',*opts],(ROOT/'evidence'/('last_'+item+'.txt')).read_text()
+            yield ['checks/chain_last.py',*opts],locate('evidence', 'last_'+item+'.txt').read_text()
 
 
 if __name__=='__main__':

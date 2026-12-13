@@ -1,6 +1,6 @@
 # M120　自适应有序分裂的稀疏图编辑次数
 
-[路线图](README.md) · [分层方案](ordered.md) · [度数见证](refresh.md) · [局部机证](proofs/M120_Witness.lean) · [枚举程序](checks/test_witness.py)
+[路线图](../ROADMAP.md) · [分层方案](ordered.md) · [度数见证](refresh.md) · [局部机证](proofs/M120_Witness.lean) · [枚举程序](checks/test_witness.py)
 
 **只证明输出规模与编辑数，计算时间仍开放。** M97 的递推把每一级的编辑放大率乘到最后。以下直接处理分裂，允许自适应选择断点。新结论是一个窗口的输出总修改次数可控制在窗口大小乘多对数。程序用枚举找错误，不能接入 M114 的时间证明。
 

@@ -1,6 +1,6 @@
 # M197–200　移出分支的第一个合格阈值
 
-[路线图](README.md) · [静态分解](diffusion.md) · [单轮下降](prefix_work.md) · [标量实现](checks/scalar_partition.py) · [独立对照](checks/test_levels.py)
+[路线图](../ROADMAP.md) · [静态分解](diffusion.md) · [单轮下降](prefix_work.md) · [标量实现](checks/scalar_partition.py) · [独立对照](checks/test_levels.py)
 
 **结论。** [M200.remove](proofs/M200_Projected.lean) 对 M151 精确版的一次移出给出 M195 所需的证书。给定度上界、活点集、已中心化的真实行、符号向量及平均判据失败，按下述规则选出的集合非空，至多含九分之八的活点，割宽至多 $\psi d$ 乘集合大小，且捕获至少四分之一的投影平方和。保留点按新均值中心化后直接得到 M195 的移出分支。这个结论逐个符号向量成立。
 

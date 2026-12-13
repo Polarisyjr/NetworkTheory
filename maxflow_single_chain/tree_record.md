@@ -1,6 +1,6 @@
 # M216–234　分区记录与森林安装
 
-[主路线](README.md) · [分档锥形树](ranked.md) · [静态路径数组](paths.md) · [阶段证明](chain_proof.md) · [单次尝试](prefix_work.md)
+[主路线](../ROADMAP.md) · [分档锥形树](ranked.md) · [静态路径数组](paths.md) · [阶段证明](chain_proof.md) · [单次尝试](prefix_work.md)
 
 **结论和边界。** 固定一次建族前的历史。每轮给出最短路前驱、递归分区、停止比较和带原边编号的父指针。若各轮使用同一显式图、按规定整数更新并均匀抽轮，则可直接使用 [Install.coin](proofs/M231_Install.lean) 构造 M147 的本层抽轮。给出存活期间的删边和移势记录、改动保护与路径段极值后，[StableLayer.prefix_step](proofs/M233_StableLayer.lean) 构造 M146 的一层无候选前缀。两条定理都允许重定根。它们保留了祖先和转发分布等前提。
 

@@ -1,6 +1,6 @@
 # M62–M65　用固定割族处理随轮次变化的误差
 
-[研究入口](README.md) · [M49](deficit.md) · [几何合并](checks/averaging.py) · [固定割求解](checks/cut_sweep.py) · [完整内层](checks/lagged.py)
+[研究入口](../ROADMAP.md) · [M49](../icml_B_predicted_maxflow/deficit.md) · [几何合并](checks/averaging.py) · [固定割求解](checks/cut_sweep.py) · [完整内层](checks/lagged.py)
 
 **条件结论。** 假设每次能构造质量 $\alpha$、每弧最多跨 $d$ 个集合的静态拥塞近似器。如果每个有向阶段都存在一个目标流，其相对该阶段起点的加权平方误差至多 $B$，则 M49 的一次调用只需要 $O(\log(2m))$ 次静态建树和 $O(\log(2m))$ 次固定割求解。若 $B=m\,\mathrm{polylog}\,n$、$\alpha,d$ 均为多对数且建树近线性，时间满足目标。**一般图上 $B$ 的条件没有证明。** 第 5 节给出一次实际失败。代码显式验算最后的候选，open 不可用作不可行证明。
 

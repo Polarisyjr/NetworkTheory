@@ -1,6 +1,6 @@
 # M53–M55　按层分离，容忍未知瓶颈，并把原图预算复用到精确最大流
 
-[路线图](README.md) · [M51](reference.md) · [M52](interpolation.md) · [分层与搜索](checks/layers.py) · [精确外层](checks/reuse.py) · [测试](checks/test_layers.py)
+[路线图](../ROADMAP.md) · [M51](reference.md) · [M52](interpolation.md) · [分层与搜索](checks/layers.py) · [精确外层](checks/reuse.py) · [测试](checks/test_layers.py)
 
 **主结论为条件性纸笔定理。** 给定整数容量有向图和 $p$ 个原图预算 $h_i\in[0,u]$，加入零向量。若某个最大流 $g^*$ 与它们的某个凸组合 $h^*$ 在至多 $b$ 个未知顶点的关联弧之外完全相同，则可在 $(m+n)\,\mathrm{poly}(p,b+1,\log(2+(m+n)U))$ 时间求出**精确**最大流和等值割。只需给预算，未知顶点、凸组合、最大流及 $b$ 本身都不作为输入。下文给出稍弱的充分假设，允许小误差。若预算可近线性生成且 $p,b$ 均为多对数，达到目标时间。**一般图还没有满足条件的预算生成法。**
 

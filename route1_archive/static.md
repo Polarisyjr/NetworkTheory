@@ -1,6 +1,6 @@
 # 静态割族的随机化接口
 
-[研究入口](README.md) · [M64–65](lagged.md) · [M70](transport.md) · [层次族数据结构](checks/cut_sweep.py) · [转换和小图检查](checks/family.py)
+[研究入口](../ROADMAP.md) · [M64–65](lagged.md) · [M70](transport.md) · [层次族数据结构](checks/cut_sweep.py) · [转换和小图检查](checks/family.py)
 
 **理论范围。** 允许随机化、使用已有静态构造的时间模型时，M70 所需的静态近似器可由文献提供。以下说明参数如何接入。没有据此给出确定性建族，也没有把论文中的构造实现成 Python。一般图的锚量下界仍然开放。
 

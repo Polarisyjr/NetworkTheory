@@ -1,6 +1,6 @@
 # M103　限制真实根的切换次数
 
-[路线图](README.md) · [局部机证](proofs/M103_Rooted.lean) · [有序分裂](ordered.md) · [延迟时钟](relay.md) · [参考程序](checks/rooted.py) · [轨迹](checks/test_rooted.py)
+[路线图](../ROADMAP.md) · [局部机证](proofs/M103_Rooted.lean) · [有序分裂](ordered.md) · [延迟时钟](relay.md) · [参考程序](checks/rooted.py) · [轨迹](checks/test_rooted.py)
 
 [M162–164](paths.md) 给出 M126 下免去路径加法和动态公共祖先查询的实现，适用于 M118 的全局势表示。
 

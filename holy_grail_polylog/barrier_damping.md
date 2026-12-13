@@ -1,6 +1,6 @@
 # 阻尼路径上所有入选坐标的总数
 
-[单轮更换](barrier_retries.md) · [递归表示](barrier_diagonal.md) · [原始采样](barrier_batch.md)
+[单轮更换](barrier_retries.md) · [递归表示](barrier_diagonal.md) · [原始采样](../icml_A_box_sdd_qp/barrier_batch.md)
 
 **子定理草稿。** 在一次原始采样中，引入第二个参数 $\beta$，从线性解走到该采样的非线性解。允许试探、回退、改用更密的采样。下述规则沿途总共加入 $O(k\delta^2\log(2+k))$ 个不同坐标，包括错误预选。界与试探轮数无关，对任意半正定 $R$ 成立。当前只能保证 $O((1+\sqrt{k}\delta)\log^2(2+k))$ 次试算，仍缺多对数时间。
 

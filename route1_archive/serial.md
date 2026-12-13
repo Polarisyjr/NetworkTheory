@@ -1,8 +1,8 @@
 # M59–M61　逐段暴露的下界与并行守恒修正
 
-[路线图](README.md) · [投影](projection.md) · [顶点修正](checks/stars.py) · [可执行构造](checks/test_serial.py)
+[路线图](../ROADMAP.md) · [投影](projection.md) · [顶点修正](checks/stars.py) · [可执行构造](checks/test_serial.py)
 
-**范围。** 固定 [M51 的阻断顺序](checks/blocking.py)，中点初始预算，保留流，全边更新。预算 $R$ 是单次允许的最大付费距离。每次调用重新扫描全图。下面的下界仅限于这些实现和选择。两个修正各自有明确的作用范围，不能推出一般图上只需少量轮次。
+**范围。** 固定 [M51 的阻断顺序](../icml_B_predicted_maxflow/checks/blocking.py)，中点初始预算，保留流，全边更新。预算 $R$ 是单次允许的最大付费距离。每次调用重新扫描全图。下面的下界仅限于这些实现和选择。两个修正各自有明确的作用范围，不能推出一般图上只需少量轮次。
 
 ## 1　M59　只从源点触发零长环
 
@@ -14,7 +14,7 @@
 
 **消去所有免费环。** 另加虚源，向每点连容量 1 的弧，虚汇孤立。用 M51 阻断至虚源死亡。虚源不可能进入环，原图只发生环推送。死亡时一切剩余出边都通往更早死亡的点，且虚源的弧从未消耗，故所有原点都已死亡，剩余免费图无环。所得环流可直接填入免费副本，仍从 $F=W=0$ 开始。时间为 $O((m+n)\log(2n))$。在本例中每对的两份免费容量都被填满，因此最迟第二次调用即成功。
 
-[实现](checks/blocking.py) 中 maximal_circulation 由 prefill 选项启用。[Lean M59](proofs/M59_Prefix.lean) 检查前缀计数与平坦后缀的标量命题。死亡顺序、阻断轨迹是纸笔证明。
+[实现](../icml_B_predicted_maxflow/checks/blocking.py) 中 maximal_circulation 由 prefill 选项启用。[Lean M59](proofs/M59_Prefix.lean) 检查前缀计数与平坦后缀的标量命题。死亡顺序、阻断轨迹是纸笔证明。
 
 ## 2　M60　无环图仍能逐段暴露
 

@@ -1,6 +1,6 @@
 # M201–215　静态分解的单结点风险与递归工作量
 
-[路线图](README.md) · [精确版规则](checkpoints.md) · [有限扫描](sweep_cut.md) · [首错前总账](prefix_work.md) · [参考程序](checks/scalar_partition.py) · [异常分支测试](checks/test_static_node.py)
+[路线图](../ROADMAP.md) · [精确版规则](checkpoints.md) · [有限扫描](sweep_cut.md) · [首错前总账](prefix_work.md) · [参考程序](checks/scalar_partition.py) · [异常分支测试](checks/test_static_node.py)
 
 ## 1　结论与边界
 

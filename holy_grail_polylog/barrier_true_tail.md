@@ -1,6 +1,6 @@
 # 只需控制真实终点的大幅移动
 
-[试算规则](barrier_batch.md) · [更换不等式](barrier_retries.md) · [块间电流的应用](barrier_boundary.md)
+[试算规则](../icml_A_box_sdd_qp/barrier_batch.md) · [更换不等式](barrier_retries.md) · [块间电流的应用](barrier_boundary.md)
 
 **一般图重试定理草稿。** 在一次采样点，任意预选 $S_0$，固定锚点，之后按位移逐批更换，采用原参数且无阻尼。记真实解的归一化坐标为 $Y=u+v$。对任意分析阈值 $M\ge1$，令
 $$
@@ -56,7 +56,7 @@ $$
 $$
 初始 $W\le O(E/r^2)$，因为 $|Y_i|\ge15r/16$ 在 $F$ 上成立，且 $\sum(\sqrt{4+Y_i^2}-2)\le E$，见[能量预算](barrier_damping.md)。非空的 $W$ 至少为一，故得到 (1)，包含最后一次认证。这个推导把极大坐标的个数与其余坐标所需的收缩轮数相加，不在每次大更换后重新计算初始势。
 
-[单轮计数](barrier_batch.md)给出每次新增 $O(k\delta^2)$ 个坐标，若 $|S_0|\le H_0 k\delta^2$、(1) 给出的次数为 $R$，则最后总数为 $O((H_0+R)k\delta^2)$。只要 $H_0,R$ 在所有实际子调用中有统一多对数界，且预选的生成成本也符合[静态消元条件](barrier_reduce.md)，就可按原计费选择步长。没有得到一般图的无条件尾部控制。
+[单轮计数](../icml_A_box_sdd_qp/barrier_batch.md)给出每次新增 $O(k\delta^2)$ 个坐标，若 $|S_0|\le H_0 k\delta^2$、(1) 给出的次数为 $R$，则最后总数为 $O((H_0+R)k\delta^2)$。只要 $H_0,R$ 在所有实际子调用中有统一多对数界，且预选的生成成本也符合[静态消元条件](../icml_A_box_sdd_qp/barrier_reduce.md)，就可按原计费选择步长。没有得到一般图的无条件尾部控制。
 
 ## 4　不作任何预选也有平方根轮数界
 

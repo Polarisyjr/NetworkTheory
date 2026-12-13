@@ -1,6 +1,6 @@
 # M72　首次锚损超标必有高度不平衡的源汇割
 
-[研究入口](README.md) · [M70–M71 的参数](transport.md) · [局部代数](proofs/M72_Cut.lean) · [割提取](checks/badcut.py) · [测试](checks/test_badcut.py)
+[研究入口](../ROADMAP.md) · [M70–M71 的参数](transport.md) · [局部代数](proofs/M72_Cut.lean) · [割提取](checks/badcut.py) · [测试](checks/test_badcut.py)
 
 令 $P=64L$，其余沿用 M70，包含每一阶段的近似器质量假设和 $2K$ 承诺。设 $i$ 是首次上取整之后的锚量低于本轮起点超过 $\Delta=K/(4L)$ 的阶段。则存在一个 $s$ 在内、$t$ 在外的割 $S$，满足以下三个约束。割的流量和容量均**仅计原图**，$\theta=2^{-i}$，$a=h_{i,*}-\theta K$，$H=h_i(\delta^+S)$，$V=h_i(\delta^-S)$，$F=\theta u(\delta^+S)$，$R=\theta u(\delta^-S)$，$I=V-R$。
 

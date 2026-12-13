@@ -1,6 +1,6 @@
 # M235–253　单棵随机执行树
 
-[路线图](README.md) · [原合并定理](prefix_work.md) · [森林安装](tree_record.md) · [静态分解](static_node.md) · [截止时间](deadline.md)
+[路线图](../ROADMAP.md) · [原合并定理](prefix_work.md) · [森林安装](tree_record.md) · [静态分解](static_node.md) · [截止时间](deadline.md)
 
 **本次推进。** [SingleTrial.once](proofs/M247_SingleTrial.lean) 从一份按分支验证的执行记录同时推出单次重试率上界 $1/4$ 和期望工作上界 $A+1$。[Cutoff.group](proofs/M248_Cutoff.lean) 把外部时限设在 $4(A+1)\le L\le S^4$ 时，同一档的拒绝或中断概率至多 $3/8$。$A$ 为 M189 的固定成本加预付报告费用。后文第 7 节列出把具体求解器代入时仍须证明的前提。
 

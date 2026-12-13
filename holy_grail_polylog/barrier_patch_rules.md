@@ -1,6 +1,6 @@
 # 两个局部判据与合并后的选集大小
 
-[跨块投影](barrier_patches.md) · [中心化估计](barrier_centered.md) · [静态消元](barrier_reduce.md)
+[跨块投影](barrier_patches.md) · [中心化估计](barrier_centered.md) · [静态消元](../icml_A_box_sdd_qp/barrier_reduce.md)
 
 **条件选集定理。** 沿用[分块与分层估计](barrier_patches.md)的记号。每块可任选以下一种判据，甚至同时使用。它们都只决定哪些弧可安全延伸。最终在原图上做一次试算，不对各块分别求解再拼接流量。
 
@@ -74,7 +74,7 @@ $H_p\ge1$ 或 $s\ell_0>1$ 时也包含全选的费用。此处只对已知存在
 $$
        |S|=O\big(F[M b^2+E\Gamma(1+\log(1/b))]\big).          \tag{5}
 $$
-若总边数 $M$ 至多为 $k$ 乘多对数，$F,\Gamma$ 均为多对数，且分块本身能在近线性时间内找到，这一步满足[静态消元的条件](barrier_reduce.md)。全部相关调用仍须有统一保证。这条结论给的是跨块影响的计费，不能把任意图的 $\Gamma$ 视作常数。
+若总边数 $M$ 至多为 $k$ 乘多对数，$F,\Gamma$ 均为多对数，且分块本身能在近线性时间内找到，这一步满足[静态消元的条件](../icml_A_box_sdd_qp/barrier_reduce.md)。全部相关调用仍须有统一保证。这条结论给的是跨块影响的计费，不能把任意图的 $\Gamma$ 视作常数。
 
 ## 4　长环和带很多平行弧的连接
 

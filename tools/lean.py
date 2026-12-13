@@ -8,6 +8,23 @@ from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[1]
 ALLOWED = {'propext', 'Classical.choice', 'Quot.sound'}
+# Topic folders. Each may hold checks/, proofs/ and evidence/; file names are unique across them.
+GROUPS = ('icml_A_box_sdd_qp', 'icml_B_predicted_maxflow', 'maxflow_single_chain',
+          'holy_grail_polylog', 'route1_archive')
+
+
+def locate(kind, name):
+    """The one topic folder file kind/name, e.g. locate('evidence', 'cones.txt')."""
+    path, = [p for p in (ROOT / g / kind / name for g in GROUPS) if p.is_file()]
+    return path
+
+
+def group_files(kind, pattern):
+    return [p for g in GROUPS for p in (ROOT / g / kind).glob(pattern)]
+
+
+def proof_files():
+    return sorted(group_files('proofs', '*.lean'), key=module_order)
 
 
 def module_order(path):
@@ -85,8 +102,8 @@ def replay_all(files, bench):
 
 
 if __name__ == '__main__':
-    bench = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else ROOT.parents[1] / 'lean_accel/bench'
-    files = sorted((ROOT / 'proofs').glob('*.lean'), key=module_order)
+    bench = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else ROOT.parent / 'lean_accel/bench'
+    files = proof_files()
     if not files or any(p.is_symlink() for p in files):
         raise ValueError('Expected local proof files')
     print(subprocess.check_output(['lean', '--version'], cwd=bench, text=True).strip(), file=sys.stderr)

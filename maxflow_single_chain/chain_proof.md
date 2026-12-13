@@ -1,6 +1,6 @@
 # M144–150　从森林割测试到单次尝试
 
-[路线图](README.md) · [合并稿](attempt.md) · [原尺度计势](bank.md) · [公理记录](evidence/axioms.tsv)
+[路线图](../ROADMAP.md) · [合并稿](attempt.md) · [原尺度计势](bank.md) · [公理记录](../tools/axioms.tsv)
 
 **证明范围。** 这组 Lean 模块连接了 M102、M110、M122、M125 和 M137 的数值证明。核心结论是 [Stage.leakage](proofs/M147_Stage.lean) 与 [TrialBound.once](proofs/M150_Trial.lean)。前者的输入含图、父指针、有限条件分布以及每条历史上的事件数上界，输出未扣费的阶段越界概率界。后者把阶段界与两笔首错前总账合并。构造这些输入的动态图程序仍需单独验证。此处的单次尝试使用 [M137](attempt.md) 的原始末段恢复器。
 

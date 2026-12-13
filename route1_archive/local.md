@@ -1,6 +1,6 @@
 # M74–M75　只联合处理树路径有重叠的增大边
 
-[路线图](README.md) · [倒数响应](harmonic.md) · [静态族](static.md) · [局部图](checks/kernel.py) · [求解器](checks/local.py) · [测试](checks/test_local.py)
+[路线图](../ROADMAP.md) · [倒数响应](harmonic.md) · [静态族](static.md) · [局部图](checks/kernel.py) · [求解器](checks/local.py) · [测试](checks/test_local.py)
 
 **条件定理。** 对 M49 的承诺内层，令每次完整静态族的质量为 $\alpha$，每条原边至多跨 $d$ 行。下文算法只在预定的 $\lceil\log_2(m+1)\rceil$ 个阶段开始和末次修复时构造全图层次族。任一时刻把超过起点宽度两倍的缓存边标出。标出边按其在层次树上的路径**共用树边**取传递闭包。若每次需要处理的类至多 $k$ 条原边，且 $k,d,\alpha$ 均为多对数，那么使用近线性静态族即可在近线性时间给出 $\rho=2$ 的弱流。允许很多互不重叠的类同时存在，也允许边任意倍增。**没有证明一般图的 $k$ 界。** 即使某个类很大，也可改用第 5 节的累计代价条件。
 

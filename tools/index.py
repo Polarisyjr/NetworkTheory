@@ -1,5 +1,5 @@
 """Only the explicitly reviewed modules belong in the active index."""
-from lean import ROOT, declarations, module_order
+from lean import ROOT, declarations, proof_files
 
 SCOPES = {
     'M01': '势垒单边不等式、见证比率与给定余项时的下降。需另证势垒预算。',
@@ -268,14 +268,14 @@ SCOPES = {
 
 
 def modules():
-    files = sorted((ROOT / 'proofs').glob('*.lean'), key=module_order)
+    files = proof_files()
     if [p.stem.split('_')[0] for p in files] != list(SCOPES):
         raise ValueError('Proof set differs from the reviewed module list')
     return files
 
 
 def render():
-    parts = ['# 现行证明索引', '', '[路线图](README.md) · [子定理](lemmas.md) · [受限反例](barriers.md) · [公理记录](evidence/axioms.tsv)', '',
+    parts = ['# 现行证明索引', '', '[路线图](ROADMAP.md) · [子定理](route1_archive/lemmas.md) · [受限反例](route1_archive/barriers.md) · [公理记录](tools/axioms.tsv)', '',
              'M 编号沿用来源。每一项只覆盖链接中的声明，图构造、轨迹可达性和时间界需要各自的证明。', '']
     for p in modules():
         key = p.stem.split('_')[0]

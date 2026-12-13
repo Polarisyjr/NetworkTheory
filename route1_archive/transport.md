@@ -1,6 +1,6 @@
 # M70　保留上一阶段的非负部分
 
-[路线图](README.md) · [固定割求解](lagged.md) · [散度减半](contraction.md) · [实现](checks/transport.py) · [测试](checks/test_transport.py) · [局部机证](proofs/M70_Transport.lean)
+[路线图](../ROADMAP.md) · [固定割求解](lagged.md) · [散度减半](contraction.md) · [实现](checks/transport.py) · [测试](checks/test_transport.py) · [局部机证](proofs/M70_Transport.lean)
 
 **后续审计。** [M72](skew.md) 证明不平衡割必要条件。[M73](masked.md) 已构造一般保证失败的实例，适用于单点族、保留平行弧和默认栈序。以下条件推导保留。
 

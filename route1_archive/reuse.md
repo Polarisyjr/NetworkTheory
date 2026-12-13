@@ -1,6 +1,6 @@
 # M78　一次商图构造可以支持多次更新
 
-[路线图](README.md) · [商图](quotient.md) · [第二层定时器](checks/replay_tree.py) · [阶段求解器](checks/reuse_hot.py) · [局部机证](proofs/M78_Reuse.lean)
+[路线图](../ROADMAP.md) · [商图](quotient.md) · [第二层定时器](checks/replay_tree.py) · [阶段求解器](checks/reuse_hot.py) · [局部机证](proofs/M78_Reuse.lean)
 
 **结论。** 在 M76 的阶段中，每当普通旧行队列空，先尝试上一份商图族。商图的点和树不变，实际权重、残差都按当前缓存维护。若新建商图时保留 $k_q$ 行，在它们的叶序分段中有 $p_q$ 个非空有序段对（含段的标签相同的情形），则使用合格的多对数深度静态族时，全程代价为
 $$

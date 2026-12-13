@@ -1,6 +1,6 @@
 # M66–M67　倒数响应、静态割族与可检查的停止条件
 
-[研究入口](README.md) · [几何合并与修复](lagged.md) · [倒数更新](checks/harmonic.py) · [外层连接](checks/balance.py) · [回放](checks/test_balance.py)
+[研究入口](../ROADMAP.md) · [几何合并与修复](lagged.md) · [倒数更新](checks/harmonic.py) · [外层连接](checks/balance.py) · [回放](checks/test_balance.py)
 
 **结论。** 在有 $2K$ 见证时，给定任意依次选取的静态层次族，所有阶段的有效更新步数之和为 $O(J^2m\log(2mK))$。不再需要 M65 的逐阶段平方误差假设。读边通知总数也有全程上界。**静态族的重建次数还没有一般的多对数保证。** 每次重新建族与初始化都要计费。第 4 节给出两个能提前结束的充分条件，以及尚待证明的部分。
 

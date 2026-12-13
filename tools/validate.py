@@ -2,18 +2,18 @@
 from ast import literal_eval
 import csv
 import re
-from lean import ROOT, ALLOWED, declarations, dependencies
+from lean import ROOT, ALLOWED, GROUPS, declarations, dependencies, group_files, locate
 from index import modules, render
 
 
 def evidence(name):
-    with (ROOT / 'evidence' / name).open() as f:
+    with (ROOT / 'tools' / name).open() as f:
         return list(csv.DictReader(f, delimiter='\t'))
 
 
 def certificate(name, n, arcs, record=None):
     if record is None:
-        record = (ROOT / 'evidence' / (name+'.txt')).read_text().strip()
+        record = locate('evidence', name+'.txt').read_text().strip()
     prefix = 'zero start, stage, certificate, counts '
     assert record.startswith(prefix)
     stage, tail = record[len(prefix):].split(' ',1)
@@ -60,7 +60,7 @@ def certificate(name, n, arcs, record=None):
 
 
 def last_certificate(name,n,arcs,seed):
-    data = (ROOT/'evidence'/('last_'+name+'.txt')).read_text().splitlines()
+    data = locate('evidence', 'last_'+name+'.txt').read_text().splitlines()
     assert len(data)==4
     prefix = 'n, arcs, seed, b, stages, resets '+str(n)+' '+str(arcs)+' '+str(seed)+' '
     assert data[0].startswith(prefix)
@@ -94,15 +94,22 @@ def main():
     if not __debug__:
         raise RuntimeError("Assertions required")
     count = 0
-    for doc in ROOT.glob('*.md'):
+    # Active notes: the root documents and the top level of each topic folder.
+    # misc/, audit folders and route1_archive/deprecated/ are not part of the checked library.
+    docs = sorted(ROOT.glob('*.md')) + sorted(p for g in GROUPS for p in (ROOT / g).glob('*.md'))
+    for doc in docs:
         src = doc.read_text()
         for target in re.findall(r'\]\(([^)]+)\)', src):
+            if '://' in target:
+                continue
             name, _, fragment = target.partition('#')
-            path = ROOT / name
-            if doc.name == 'README.md' and name == 'deprecated/README.md':
-                continue  # The optional archive is not needed to run this check.
+            path = doc.parent / name
             assert not path.is_symlink() and ROOT in path.resolve().parents
-            assert 'deprecated' not in path.resolve().relative_to(ROOT).parts
+            if doc.parent == ROOT and doc.name in ('README.md', 'ROADMAP.md'):
+                assert path.exists(), (doc, target)  # the two entry pages may point anywhere in the tree
+                continue
+            parts = path.resolve().relative_to(ROOT).parts
+            assert 'deprecated' not in parts and parts[0] != 'misc', (doc, target)
             assert path.is_file(), (doc, target)
             if fragment:
                 assert fragment.startswith("L") and 1 <= int(fragment[1:]) <= len(
@@ -128,15 +135,15 @@ def main():
     assert [(r['module'], r['kind'], r['declaration']) for r in rows] == expected
     assert all(set(r['axioms'].split(', ')) <= ALLOWED | {'none'} for r in rows)
     assert len(expected) == len({name for _, _, name in expected})
-    tests = (ROOT / 'evidence' / 'tests.txt').read_text()
+    tests = (ROOT / 'tools' / 'tests.txt').read_text()
     names = re.findall(r'^checks/test_\w+\.py$',tests,re.M)
-    assert names == sorted('checks/'+f.name for f in (ROOT/'checks').glob('test_*.py'))
+    assert names == sorted('checks/'+f.name for f in group_files('checks', 'test_*.py'))
     single = [(0,1,3)]
     triangle = [(0,1,4),(1,2,2),(0,2,1)]
     last_certificate('single',2,single,111)
     last_certificate('triangle',3,triangle,109)
     integrated = tests.split('checks/test_integrated.py\n',1)[1].split('\n\n',1)[0]
-    cones = (ROOT / 'evidence' / 'cones.txt').read_text().strip()
+    cones = locate('evidence', 'cones.txt').read_text().strip()
     for version,group in (('integrated',integrated), ('cones',cones)):
         trace,one,three = group.splitlines()
         tag = 'controlled entry '

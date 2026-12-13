@@ -1,6 +1,6 @@
 # M102　固定倍率的对偶更新与阶段停止
 
-[路线图](README.md) · [局部机证](proofs/M102_Shift.lean) · [精确恢复](tight_tree.md) · [随机重建](escalation.md) · [枚举版](checks/shift_dual.py) · [回放](checks/test_shift_dual.py)
+[路线图](../ROADMAP.md) · [局部机证](proofs/M102_Shift.lean) · [精确恢复](tight_tree.md) · [随机重建](escalation.md) · [枚举版](checks/shift_dual.py) · [回放](checks/test_shift_dual.py)
 
 此处的目标是让 [M100](escalation.md) 只在离最优还远时保证进展。允许已经接近最优时过早或过晚停止，不要求在停止时对所有割出具证书。采用正整数费用转运、倒数响应与两倍递增的线性目标倍率。对偶割方法的背景可见 <https://arxiv.org/pdf/2407.10830> 第 6 节。以下直接给出本版本的算术。
 

@@ -1,6 +1,6 @@
 # M49　把精确有向最大流归约到允许失衡和越界的单次计算
 
-[路线图](README.md) · [局部机证](proofs/M49_Deficit.lean) · [外层实现](checks/deficit.py) · [一个可解情形 M50](segments.md)
+[路线图](../ROADMAP.md) · [局部机证](proofs/M49_Deficit.lean) · [外层实现](checks/deficit.py) · [一个可解情形 M50](segments.md)
 
 **纸笔定理。** 对整数容量有向最大流，下面的静态问题若有确定性近线性求解器，且 $\rho$ 为多对数，就得到 $O(m\,\mathrm{polylog}\,n)$ 算法。这里假设 $m,U$ 为 $n$ 的多项式，先剔除孤点或另计 $O(n)$。归约也处理整数供需可行性，不涵盖一般线性费用最小化。该分支从零伪流开始，独立于 M34 的势垒和内点假设。
 

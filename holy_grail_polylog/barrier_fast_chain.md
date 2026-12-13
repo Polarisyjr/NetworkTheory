@@ -1,6 +1,6 @@
 # 用非线性链逼近平方根轮数界
 
-[一般上界](barrier_true_tail.md) · [线性链](barrier_chain.md) · [试算规则](barrier_batch.md) · [数值复核](checks/test_barrier_fast_chain.py)
+[一般上界](barrier_true_tail.md) · [线性链](barrier_chain.md) · [试算规则](../icml_A_box_sdd_qp/barrier_batch.md) · [数值复核](checks/test_barrier_fast_chain.py)
 
 **子定理草稿。** 对一般递归输入，空集启动、仅按当前试算位移过线来加边的规则，在一个准确锚点步上可能需要
 $$

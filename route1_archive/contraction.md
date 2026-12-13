@@ -1,6 +1,6 @@
 # M68–M69　固定阶段的散度减半和路径证书
 
-[路线图](README.md) · [M49 弱目标](deficit.md) · [固定割 M64](lagged.md) · [倒数更新 M66](harmonic.md) · [代码](checks/contract.py) · [回放](checks/test_contract.py)
+[路线图](../ROADMAP.md) · [M49 弱目标](../icml_B_predicted_maxflow/deficit.md) · [固定割 M64](lagged.md) · [倒数更新 M66](harmonic.md) · [代码](checks/contract.py) · [回放](checks/test_contract.py)
 
 **目前的分界。** 下面的方法预先固定对数个有向阶段，每个阶段只用一次静态拥塞近似器。在该近似器有保证时，各阶段的求解成本与最后的失衡误差都已有上界。剩下的量是新增 $t\to s$ 弧最终保留了多少预算。本文给出可核验的下界，以及由真实容量造成的损失上界。**还不能保证临时增长上限的损失足够小。** 这一步不沿用 M67 的重建轮数假设。
 

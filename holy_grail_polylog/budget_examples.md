@@ -40,7 +40,7 @@ $$
 
 [直接分流](checks/budget_fill.py) 对任何图都可尝试。取源割和汇割的较小值 $B$，从源注入 $B$，只沿汇距减少一的弧按容量比例发送。在每点先把量截到 $H_u$，再逐弧下取整到分母 $Q$，这里 $Q$ 为严格大于 $8m$ 的最小二次幂。汇实际收到 $J$。按汇距从小到大反向清理，令汇需要 $J$，每点从已收到的量中任取足够的前驱份额，其他部分丢弃。逐点足够，因为所需量不会超过该点原先的发送量。得到值 $J$ 的守恒分数流。
 
-以 $\lceil J\rceil$ 为整数目标，剩余正质量为 $\lceil J\rceil-J<1$，由[欧拉舍入](deficit.md)恢复值为 $\lceil J\rceil$ 的盒内整数流。若
+以 $\lceil J\rceil$ 为整数目标，剩余正质量为 $\lceil J\rceil-J<1$，由[欧拉舍入](../icml_B_predicted_maxflow/deficit.md)恢复值为 $\lceil J\rceil$ 的盒内整数流。若
 $$
                   B-\lceil J\rceil\le p,
 $$

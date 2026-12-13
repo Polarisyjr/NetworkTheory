@@ -1,6 +1,6 @@
 # M73　M70 在保留平行弧的三点图上可以失败
 
-[路线图](README.md) · [算法与参数](transport.md) · [首次超标割](skew.md) · [行求解器](checks/cut_sweep.py) · [局部代数](proofs/M73_Masked.lean) · [参数检查](checks/test_masked.py)
+[路线图](../ROADMAP.md) · [算法与参数](transport.md) · [首次超标割](skew.md) · [行求解器](checks/cut_sweep.py) · [局部代数](proofs/M73_Masked.lean) · [参数检查](checks/test_masked.py)
 
 **结论。** 对 [transport](checks/transport.py) 的单点族版本，取 $P=64L$、质量 $\alpha=1$ 和默认后进先出队列。存在满足 $2K$ 承诺的无限输入族，连完整的 $L$ 个阶段和最后对称修复也无法通过 $\rho=8$ 的验算。这里讨论 transport 本身，未调用 exact 的备用算法。下文是一项纸笔反例，所需规模非常大。它保留平行弧和入源、出汇弧。合并平行弧、删去端点反向弧、改用其他层次族都需要重新分析。
 

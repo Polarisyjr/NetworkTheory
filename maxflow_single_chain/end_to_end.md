@@ -1,6 +1,6 @@
 # 一套固定版本的端到端审查
 
-[入口](README.md) · [随机执行树](execution.md) · [转运恢复](recovery.md) · [操作计费](table_work.md) · [程序核验](reproduce.md)
+[入口](../ROADMAP.md) · [随机执行树](execution.md) · [转运恢复](recovery.md) · [操作计费](table_work.md) · [程序核验](../reproduce.md)
 
 这份审查针对下述抽象 RAM 算法。它给出从原输入到原图验收的纸笔组合推导，各段所用的图论与概率子引理链接到正文。仓库没有从原图出发直接导出渐近时间定理的一条 Lean 声明，也没有实现这套正式参数的通用高速程序。以下把数学算法、诊断程序、形式化对象分开，以便独立复审。
 

@@ -1,6 +1,6 @@
 # M131　逐轮乘权行界允许多项式的选割损失
 
-[路线图](README.md) · [选树接口](cones.md) · [局部激活](local_roots.md) · [失败判据](bank.md) · [局部机证](proofs/M131_Triangles.lean) · [回放](checks/test_triangles.py)
+[路线图](../ROADMAP.md) · [选树接口](cones.md) · [局部激活](local_roots.md) · [失败判据](bank.md) · [局部机证](proofs/M131_Triangles.lean) · [回放](checks/test_triangles.py)
 
 **受限反例 T。** 把 M113 第 2–4 节替换成任意逐轮满足其式 (1) 的选树器，仍执行第 5 节的整数乘权、截断和抽轮，采用 M126 激活与 M122 的森林侧和末图测试。在多对数收缩比下，存在连通无向二次幂容量图、平衡需求 $g$ 和比较向量 $x$，顶层满足 M125 的远阶段标量条件，却在 $1<J\le m^{\Omega(1)}$ 的整个区间没有候选，全部重抽也一样。这里 $m$ 是顶层边数。各层允许精确商图。
 

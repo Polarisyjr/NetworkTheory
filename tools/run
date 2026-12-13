@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Run one check from the repository root, e.g.
+#   tools/run icml_B_predicted_maxflow/checks/test_reference.py
+# The script runs inside its topic folder with every folder's checks/ on the import path.
+# Interpreter flags default to -BS (standard library only); scripts that need NumPy take
+#   PYFLAGS=-Bu tools/run holy_grail_polylog/checks/curve_grid.py
+set -eu
+root="$(cd "$(dirname "$0")/.." && pwd)"
+script="${1:?usage: tools/run <folder>/checks/<script>.py [args]}"; shift
+case "$script" in /*) script="${script#"$root"/}";; esac
+group="${script%%/*}"
+path="$(printf '%s:' "$root"/*/checks)"
+cd "$root/$group"
+PYTHONPATH="${path%:}" exec python3 ${PYFLAGS:--BS} "${script#*/}" "$@"
