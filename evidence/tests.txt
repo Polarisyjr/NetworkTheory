@@ -609,6 +609,19 @@ checks/test_curve_online.py
 all order two matrices and streams 256 512 1024
 larger streams, changes, distinct output queries 24 371 750
 
+checks/test_curve_open_spectrum.py
+fixed-total first and second factorial moment checks 54
+transcripts and conditional likelihood checks 6 24
+classes, changed raw signed sums with identical factors 5 2
+n, blocks, cuts, candidates, first-cut reads 16 24 4 21 [32, 32, 32]
+normalized residual fourth moments 0=45999/32768 1=84865/32768 2=1499289/16384
+classes, changed raw signed sums with identical factors 15 36
+n, blocks, cuts, candidates, first-cut reads 128 88 4 118 [518, 422, 222]
+normalized residual fourth moments 1=14351985681/8589934592 2=297073/1048576
+classes, changed raw signed sums with identical factors 20 102
+n, blocks, cuts, candidates, first-cut reads 512 368 8 559 [2041, 1615, 886]
+normalized residual fourth moments 2=3060980964921/137438953472 3=14781689/4194304
+
 checks/test_curve_overlay.py
 grid 56 3 31 8 (126, 117, 113, 0) (17, 6, 6, 4)
 grid 164 2 21 12 (338, 98, 192, 0) (62, 18, 19, 12)
