@@ -24,7 +24,7 @@ def clean(out):
 
 
 class Grid:
-    def __init__(self,L,seed):
+    def __init__(self,L,seed,missing_edges=True):
         assert L>=2 and not L&(L-1)
         self.L = L
         rng = Random(seed)
@@ -43,7 +43,7 @@ class Grid:
                 q = unit(p,i,1)
                 if vertex(p,L)==vertex(q,L):
                     j,b = None,0
-                elif i==0 and 0<p[0]<L-1 and rng.random()<.18 and p[1]%2==0:
+                elif missing_edges and i==0 and 0<p[0]<L-1 and rng.random()<.18 and p[1]%2==0:
                     missing.append((p,q))
                     continue
                 else:

@@ -222,6 +222,13 @@ checks/test_curve_anchor.py
 power states rows signed_resets 8 12 96 192
 power states rows signed_resets 16 12 107 214
 
+checks/test_curve_aspect.py
+L ratio trials hits mixed_columns 4 1 6 419 348
+L ratio trials hits mixed_columns 4 2 6 508 168
+L ratio trials hits mixed_columns 4 4 6 564 0
+L ratio trials hits mixed_columns 4 1073741824 6 564 0
+L ratio trials hits mixed_columns 8 4 1 964 92
+
 checks/test_curve_batch_bits.py
 dyadic snapshots, endpoint sign changes 72 28
 
