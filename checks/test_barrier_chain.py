@@ -17,7 +17,7 @@ def drain(p,selected):
     return .5*(p/(2+hypot(2,p)))
 
 
-def trial(h,prefix,delta=DELTA,visit=None):
+def trial(h,prefix,delta=DELTA,visit=None,alpha=1.):
     u = delta/(16*(h+1)**2)
     count = 1024*(h+1)**3/(delta**2)
 
@@ -28,9 +28,9 @@ def trial(h,prefix,delta=DELTA,visit=None):
             d = drain(p,j<=prefix)
             if d>=DROP and not moved:
                 moved = j
-            flow += d
+            flow += alpha*d
             p += flow
-        t = flow/(count*u)
+        t = flow/(alpha*count*u)
         # Difference of derivatives without subtraction of close values.
         if t>=1/4:
             return float('inf'),p,t,moved
@@ -55,7 +55,7 @@ def trial(h,prefix,delta=DELTA,visit=None):
             d = drain(p,j<=prefix)
             if j>prefix:
                 record.append((j,p,d))
-            flow += d
+            flow += alpha*d
             p += flow
         visit(prefix,moved,record)
     return moved,lo

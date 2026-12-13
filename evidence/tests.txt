@@ -47,6 +47,12 @@ length, trials, maximum new drains 256 9 34
 length, trials, maximum new drains 512 16 36
 length, trials, maximum new drains 1024 29 38
 
+checks/test_barrier_coupling.py
+length, original rounds, unit rounds, probes, max new 8 1 1 5 8
+length, original rounds, unit rounds, probes, max new 32 1 2 10 31
+length, original rounds, unit rounds, probes, max new 128 1 4 20 35
+length, original rounds, unit rounds, probes, max new 512 1 14 70 39
+
 checks/test_barrier_damping.py
 damping levels, graph instances, exact coordinates 5 100 700
 

@@ -524,3 +524,5 @@ python3 -BS checks/chain_last.py --triangle
 运行 `python3 -BS checks/test_barrier_retries.py` 核对[温和更换](barrier_retries.md)的三次连续越界和标量不等式。可选用 NumPy 运行 `OPENBLAS_NUM_THREADS=1 python3 -Bu checks/barrier_retries.py` 重放[串联和网格记录](evidence/barrier_retries.txt)。`nonzero` 只统计前一轮平方和高于 $10^{-8}$ 的温和更换。`max_mild_ratio` 是这些更换后与更换前平方和之比的最大值。
 
 运行 `python3 -BS checks/test_barrier_damping.py` 核对[阻尼路径](barrier_damping.md)与[图表示](barrier_diagonal.md)。五种参数各 20 个有理数实例，反推右端，精确比较对角项变换、图求逆公式、物理驻点、能量和速度界。测试没有执行完整的递归调度。
+
+运行 `python3 -BS checks/test_barrier_coupling.py` 对照[两条链的耦合缩放](barrier_coupling.md)。两种轮数均只计加入负载的批次，不含最终认证。`probes` 是第二种图搜索时的试算数。按相同路径合并计算，原图的变量数仍按展开计。
