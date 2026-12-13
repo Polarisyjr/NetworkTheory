@@ -104,7 +104,8 @@ def run(n,arcs,s,t,H,initial,audit=False,*,refresh=True):
                 a = z.i
                 i = detach(a)
                 _,v,c = arcs[i]
-                assert not left[i] and heappop(out[a])[1]==i
+                _,chosen = heappop(out[a])
+                assert not left[i] and chosen==i
                 left[i] = c
                 used[i] += c
                 prices[i] *= 2
