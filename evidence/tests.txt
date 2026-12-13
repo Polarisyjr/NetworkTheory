@@ -242,6 +242,13 @@ L arcs flow=cut interior_half_axial 4 136 8 8
 L arcs flow=cut interior_half_axial 8 1296 32 96
 L arcs flow=cut interior_half_axial 16 11296 128 896
 
+checks/test_curve_balance.py
+vertices edges iterations load_x1000_before_after 11 28 1 2352 2197
+vertices edges iterations load_x1000_before_after 4 6 0 1204 1204
+compressed ladder length old_new_load_x1000 4 3098 2176
+compressed ladder length old_new_load_x1000 8 5021 2285
+compressed ladder length old_new_load_x1000 16 9339 2363
+
 checks/test_curve_batch_bits.py
 dyadic snapshots, endpoint sign changes 72 28
 
