@@ -575,6 +575,13 @@ residue windows and terminal boundary OK
 conditional hit 3/4
 conditional cutoff comparisons 7488 excluded shared chains 14
 
+checks/test_curve_many_switches.py
+large parameter choices 42
+circular runs, including rounding across root 6510 341
+b,v,k 8 3 21 levels [17180, 7914, 1983, 1718] accepted [20, 15, 16, 18, 21, 20, 18, 20]
+b,v,k 9 3 21 levels [34681, 16499, 8248, 3988] accepted [53, 46, 47, 45, 51, 49, 54, 45]
+versions candidates trails cycles 69 18446 1875 3286
+
 checks/test_curve_midpoint_bits.py
 right-half rank identities and bounds 15384
 distinct private slots 30 256
