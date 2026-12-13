@@ -478,6 +478,18 @@ checks/test_curve_ranges.py
 windows splits switches changed loads queries new refreshes writes stale
 7714 3849 20 340 36288 7155 15464 30789
 
+checks/test_curve_requests.py
+grid 56 3 1466 762 762 10 0 12
+grid 164 10 6389 1810 1810 5 5 78
+grid 744 46 27867 10449 10449 5 14 389
+slot joins, trims and raised mass schedules OK
+distinct unfinished logs, sparse-clash erasures 108 12
+failure 256 16 1 None
+failure 256 128 5 1024
+iid 2048 2048 65587 39239 39239 2 410 10209
+iid 4096 256 97996 50049 50049 2 21 2288
+selected chords, disjoint directed cycles, used edges 512 512 3069
+
 checks/test_curve_separator.py
 grid 3 intervals 31 dense 1798 visited pruned emitted 605 238 80
 grid 4 intervals 31 dense 5146 visited pruned emitted 1779 689 216

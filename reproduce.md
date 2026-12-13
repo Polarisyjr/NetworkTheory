@@ -654,3 +654,5 @@ python3 -BS checks/chain_last.py --triangle
 运行 `python3 -BS checks/test_curve_dialogue.py` 检查[批量交互](curve_layered_dialogue.md)的等值嵌入、矩形恒等式和按输入分组的权重。矩阵实验用 Frobenius 范数上界做有限检查，未机证谱估计。
 
 运行 `python3 -BS checks/test_curve_sieve.py` 检查[全图共享路径表](curve_sieve.md)的整数表宽、共享段权重、候选清单和网格拉回。最大一组含 2,097,152 条边，需要存储各层的显式路径记录。
+
+运行 `python3 -BS checks/test_curve_requests.py` 核对[指定点对路由](curve_requests.md)的非等宽层、候选筛选、冲突撤回和网格净注入。包含满置换、预选原边闭环、稀疏需求和两组失败退出，有限规模用单独给定的参数。
