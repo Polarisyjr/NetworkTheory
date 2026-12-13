@@ -614,3 +614,5 @@ python3 -BS checks/chain_last.py --triangle
 运行 `python3 -BS checks/test_curve_slices.py` 检查[一维核](curve_slices.md)的吸收、耦合、绝对差和抽样质量界。运行 `python3 -BS checks/test_curve_slices_grid.py` 核对有理矩形展开与三维逐段穿越期望，另对取自支撑的具体列验证守恒。
 
 运行 `python3 -BS checks/test_curve_detours.py` 核对[替代路](curve_detours.md)的换路、计数器、路径守恒和出现表转置。
+
+运行 `python3 -BS checks/test_curve_catalog.py` 检查[通用抽样表](curve_catalog.md)的两次压缩。用上下两个有理矩阵作保守消元，`negative pivot` 是预期的欠采样失败见证。
