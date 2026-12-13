@@ -550,3 +550,5 @@ python3 -BS checks/chain_last.py --triangle
 运行 `python3 -BS checks/test_walk_labels.py` 复核[在线增广](walk_labels.md)。依次检查持久路径、分层可达性、逐次通知、枚举割、平行通道、三维网格和稀疏无环下界。网格给出整个整数求解的阶段数，其他两组只计第一批分数增广。
 
 运行 `python3 -BS checks/test_walk_gap.py` 对照[单阈值归约](walk_gap.md)。逐次核对延迟和真实价格，枚举全部割检查分数流近似比，测试使用全图最短路提供路径。
+
+运行 `python3 -BS checks/test_walk_slots.py` 复核[跨层容量共享](walk_slots.md)。350 个含重边和自环的小图样本用枚举割验收。整面供需网格给出边长、删边种子、整数最大流值和各批接受的预算。最后三行比较连接弧优先和出口优先时首次接受的预算。

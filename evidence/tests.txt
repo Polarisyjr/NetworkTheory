@@ -766,6 +766,18 @@ repeated edge, sibling repricings 23 calls 3483
 nested repetition 64 calls 69193
 exact against all cuts 15 total batches 25 max batches 7
 
+checks/test_walk_slots.py
+enumerated cuts 350 cycle pushes at sampled budgets 8526
+face grid 3 0 9 [1, 1, 1, 2, 2, 8]
+face grid 3 3 6 [1, 1, 1, 1]
+face grid 4 0 16 [1, 1, 1, 2, 4, 4, 4, 4, 8]
+face grid 4 3 10 [1, 2, 2, 2, 4, 4, 8]
+face grid 6 0 36 [1, 1, 2, 4, 4, 8, 8, 8, 8, 8, 8, 16, 16, 16]
+face grid 6 3 16 [1, 2, 2, 4, 4, 4, 4, 8]
+chains, arcs, first accepted budget in each order 8 87 8 1
+chains, arcs, first accepted budget in each order 12 179 16 1
+chains, arcs, first accepted budget in each order 16 303 16 1
+
 checks/test_walk_trees.py
 both price schedules vs all cuts 4
 three bundles 4 4
