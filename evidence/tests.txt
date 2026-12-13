@@ -435,6 +435,20 @@ negacyclic determinant projection and second derivatives 64
 dyadic repeated variables and cancellation 256
 normalized determinant mean square 81/64 graphs 256
 
+checks/test_curve_interval.py
+moment 2 1 4 18432 (64, 64, 56, 33)
+moment 2 2 3 696320 (512, 256, 249, 228)
+moment 2 3 2 153600 (256, 64, 60, 54)
+moment 3 1 4 1683504 (196, 156, 142, 101)
+matched interval energies 120 open paths 4268
+adversarial pairs of marks 5880 product equality 3788
+lookahead trials 65 [('background', 2021), ('charged', 2), ('filtered', 865), ('good', 112), ('raw', 1378)]
+grid 54 4 2 18 2 4 4 (2, 8, 29)
+grid 170 5 2 40 5 15 10 (5, 25, 108)
+grid 390 6 2 81 11 33 22 (11, 66, 246)
+iid 1024 7 2 128 25 100 50 (25, 175, 804)
+iid 4096 9 3 517 29 87 58 (29, 261, 602)
+
 checks/test_curve_joint.py
 side arcs local_inequalities prefix_tests peak_input 3 58 16 65 1/4
 side arcs local_inequalities prefix_tests peak_input 4 166 16 65 5/16

@@ -676,3 +676,5 @@ python3 -BS checks/chain_last.py --triangle
 运行 `python3 -BS checks/test_curve_hessian.py` 核对[标量恢复](curve_hessian.md)的路径清单、网格拉回、全部混合导数向量积、次数选择、重复变量和二进有理常数。两层两点穷举 256 张图，行列式均方为 $81/64$。
 
 运行 `python3 -BS checks/test_curve_endpoint_rank.py` 核对[端点秩下界](curve_endpoint_rank.md)的两组条件矩、路径系数、行列式修剪、列缩放和保留列的二次型。测试用精确整数或分数，只检验有限实例。
+
+运行 `python3 -BS checks/test_curve_interval.py` 核对[区间高阶矩](curve_interval_norm.md)的图形重建、逐行积分、[匹配后的区间系数](curve_interval_rank.md)、[稀疏标记](curve_marks.md)的定向误报、延长筛选、网格拉回和独立端点验收。标记生成用到已知闭迹，解码时不传入该清单。
