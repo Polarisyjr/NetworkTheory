@@ -711,6 +711,19 @@ iid 16384 17 2 2 1 0 [(1, 292922, 16610, 37, 612), (2, 590857, 17398, 75, 1241),
 checks/test_curve_stream.py
 trials samples clips flow_reads dual_reads 8 416336 5 128 128
 
+checks/test_curve_switch.py
+all selector settings 84 84
+tree cuts 110950 separated gaps 1266
+weighted sample moments 36
+joint heavy positions 450 selected rows 171
+single-layer incoming test [0, 104976, 426465, 0]
+grid 54 5 3 (432, 1728, 239, 151, 77, 33, 19) used 95
+grid 164 5 3 (1312, 5248, 255, 209, 93, 43, 20) used 100
+grid 400 5 3 (3200, 12800, 241, 218, 112, 56, 30) used 150
+iid 1024 10 0 (32768, 32768, 1028, 356, 356, 356, 356) used 3560
+iid 1024 10 2 (65536, 65536, 4049, 1378, 689, 704, 356) used 3560
+iid 1024 10 4 (131072, 131072, 16411, 5622, 1393, 1438, 356) used 3560
+
 checks/test_curve_tail.py
 k, events, max single speed change, total change 256 13833 0.00024346 0.301647
 k, events, max single speed change, total change 512 27416 0.00011523 0.301315
