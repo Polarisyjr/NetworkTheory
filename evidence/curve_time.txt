@@ -1,0 +1,4 @@
+L N B flow time intervals hits support candidates reversals omissions_detected
+3 58 64 3 16 80 6400 2019 25333 51 73
+4 166 64 8 64 96 29539 7891 115971 174 94
+5 390 64 12 128 104 79551 19785 322549 443 104

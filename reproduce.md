@@ -564,3 +564,5 @@ python3 -BS checks/chain_last.py --triangle
 运行 `python3 -BS checks/test_curve_batches.py` 核对[整段筛选](curve_batches.md)的有理数投影和两种补偿。另用 NumPy 运行 `OPENBLAS_NUM_THREADS=1 python3 -Bu checks/curve_batches.py` 重放[整面供需实验](evidence/curve_batches.txt)。末三列为单个通过区间的最大切换数、通过区间的候选总数和包括失败父节点的候选总数。
 
 运行 `python3 -BS checks/test_curve_batch_bits.py` 核对[端点重置](curve_batch_bits.md)。在保留左端符号的干扰下，72 个二进端点逐个与枚举激活集比较。
+
+运行 `python3 -BS checks/test_curve_time.py` 核对[时间聚合](curve_time.md)中的局部逆、投影交换和前缀计费。另用 NumPy 运行 `OPENBLAS_NUM_THREADS=1 python3 -Bu checks/curve_time.py` 重放[漏项实验](evidence/curve_time.txt)，运行 `OPENBLAS_NUM_THREADS=1 python3 -Bu checks/curve_promote.py` 重放[空集扩充与倍增实验](evidence/curve_promote.txt)。三者分别是有理数公式检查、给定真实切换支撑的诊断和自主决定加入哪些坐标的稠密实现。

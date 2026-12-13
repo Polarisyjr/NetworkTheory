@@ -231,6 +231,10 @@ checks/test_curve_tail.py
 k, events, max single speed change, total change 256 13833 0.00024346 0.301647
 k, events, max single speed change, total change 512 27416 0.00011523 0.301315
 
+checks/test_curve_time.py
+nine updates, mixed signs, three aggregate solves 80 80
+prefix brackets, failed endpoints 2000 1770
+
 checks/test_cut_batches.py
 load scale, calls, fractional steps [(4, 2, 0), (16, 5, 4), (16, 2, 0), (2, 2, 0), (8, 5, 4), (8, 2, 0)]
 cut batches [('band', 3), ('cuts', 480), ('fractional', 25), ('largest_child', 25), ('max_calls', 9), ('scaled', 36)]
