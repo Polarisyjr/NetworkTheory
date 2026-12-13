@@ -670,3 +670,5 @@ python3 -BS checks/chain_last.py --triangle
 运行 `python3 -BS checks/test_curve_overlay.py` 核对[平均出度为二的随机层](curve_overlay.md)的游走建表、实际原边共用、删圈前后的在线路由、独立端点图原边覆盖和超限退出。
 
 运行 `python3 -BS checks/test_curve_palette.py` 检查[公共着色与顶点集合](curve_palette.md)的二元方程修正、子表解码、末层命中、唯一匹配剥除、网格拉回和独立端点图完整清单对照。
+
+运行 `python3 -BS checks/test_curve_signal.py` 检查[带噪提示和原图探针](curve_signal.md)的短窗口、完整闭迹对照、网格拉回和独立或共享探针。运行 `python3 -BS checks/test_curve_probes.py` 检查[单边改动](curve_probes.md)的原像数、路径矩、独占终点、联合交换及格点概率小例。

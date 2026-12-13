@@ -555,6 +555,14 @@ grid 6 nonempty 8 peak 5
 8192 16 [41736, 20461, 9824, 4501] 95 11 12 454 44
 32768 32 [164413, 81595, 40177, 19468, 9107] 392 8 10 948 125
 
+checks/test_curve_probes.py
+closed graph and word pairs, preimages 16384 32768
+power sum bounds 36
+private sums, coordinates 12 703
+central binomial ratios 8621
+shared public vectors, joint exchange outcomes 896 4096
+two-dimensional central mass checks 3
+
 checks/test_curve_ranges.py
 windows splits switches changed loads queries new refreshes writes stale
 7714 3849 20 340 36288 7155 15464 30789
@@ -612,6 +620,14 @@ iid 64 width bits [1, 2, 2] cuts [0, 0, 2] [1024, 1036, 576] 93 160
 iid 512 width bits [1, 2, 2, 3] cuts [0, 0, 2, 3] [16384, 16517, 8119, 8002] 549 1200
 iid 4096 width bits [2, 2, 3, 3] cuts [0, 2, 3, 6] [262144, 130802, 130692, 65256] 4207 15280
 iid 32768 width bits [2, 3, 4, 4] cuts [0, 1, 3, 7] [2097152, 2098764, 2095634, 1042202] 32374 152496
+
+checks/test_curve_signal.py
+grid 56 3 3 8 [5, 4, 3, 1, 2, 3, 2]
+grid 164 4 4 17 [7, 9, 2, 1, 5, 4, 3]
+grid 388 5 4 28 [11, 10, 4, 1, 2, 3, 4]
+iid 4096 7 7 133 [67, 52, 23, 0, 5, 10, 10]
+signed probes exact first and second moments 24
+channel tail checks 60
 
 checks/test_curve_skew.py
 grid power N ceil(D/Z) visits cycles cuts 3 544 58 8 12 0 3
