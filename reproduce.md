@@ -622,3 +622,7 @@ python3 -BS checks/chain_last.py --triangle
 运行 `python3 -BS checks/test_curve_bridge.py` 用整数递推核对[条件方差](curve_bridge.md)。运行 `python3 -BS checks/test_curve_bridge_grid.py` 检查端口打包、闭合游走和全环流空间上的矩阵下界。
 
 运行 `python3 -BS checks/test_curve_bridge_reverse.py` 核对[反向提取](curve_bridge_reverse.md)的边不交性、长度、逐列不等式和总迹收费。
+
+运行 `python3 -BS checks/test_curve_joint.py` 检查[同一输入的双侧投影](curve_joint.md)的局部权重、二进合并和未补偿的反例。另运行 `OPENBLAS_NUM_THREADS=1 python3 -B checks/curve_joint_grid.py` 做稠密数值对照，需 NumPy。
+
+运行 `python3 -BS checks/test_curve_joint_slow.py` 在一条和两条弱连接上精确计算[慢方向修正](curve_joint_slow.md)前后的 Frobenius 误差。

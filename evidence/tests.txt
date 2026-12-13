@@ -316,6 +316,15 @@ checks/test_curve_guard.py
 exact inserts, reused signed measurements 523
 one-sided nearest gap, largest unmasked displacement ratio 604462909807314587353088
 
+checks/test_curve_joint.py
+side arcs local_inequalities prefix_tests peak_input 3 58 16 65 1/4
+side arcs local_inequalities prefix_tests peak_input 4 166 16 65 5/16
+uncompensated derivative score -251/32
+
+checks/test_curve_joint_slow.py
+interfaces edges length squared_error_below 1 17 256 2^-30
+interfaces edges length squared_error_below 2 22 256 2^-30
+
 checks/test_curve_ladder.py
 grid k h vertices arcs 21 4 1986 2308
 grid k h vertices arcs 42 6 5906 6870

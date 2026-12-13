@@ -1,0 +1,4 @@
+L N phases steps uphill peak drift block_input output_error flow=cut
+3 58 160 24510 8 1.62 1.159 0.138 1.3e-07 3
+4 166 187 79969 29 1.635 1.185 0.142 1.5e-07 8
+5 390 210 200486 94 1.621 1.182 0.128 1.8e-07 12
