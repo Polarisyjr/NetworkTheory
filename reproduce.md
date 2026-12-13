@@ -516,3 +516,7 @@ python3 -BS checks/chain_last.py --triangle
 运行 `python3 -BS checks/test_barrier_reduce.py` 检查[静态消元](barrier_reduce.md)，以及 `python3 -BS checks/test_barrier_chain.py` 检查[顺次选择下界](barrier_chain.md)。两个程序都是浮点诊断。可选用 NumPy 运行 `OPENBLAS_NUM_THREADS=1 python3 -Bu checks/barrier_grid.py` 复算[批量选择网格](evidence/barrier_grid.txt)。`steps` 是参数采样点数，`trials` 包括每个采样点的首次试算及重试，`sum_selected` 为各次试算前集合大小之和，`false_positive` 统计已入选但本段终点移动低于检测线的边次。程序用稠密求解并在流割验收成功后提前停止。
 
 运行 `python3 -BS checks/test_barrier_screen.py` 检查[共端点筛选](barrier_screen.md)。它用回代求解串联例，按同一步长比较原选择规则，另在混合方向图上按预设势逐尺度检查覆盖。运行 `python3 -BS checks/test_barrier_lift.py` 检查[有符号双份图和路径下界](barrier_lift.md)，末列为逆矩阵总和除以两倍未正则化逆矩阵迹。两者均为浮点诊断，不执行完整递归。
+
+运行 `python3 -BS checks/test_barrier_ports.py`，以有理数检查[删除和收缩](barrier_ports.md)及[双侧杠杆筛选](barrier_leverage.md)的代数界。另有两项可选 NumPy 诊断。
+* `OPENBLAS_NUM_THREADS=1 python3 -Bu checks/barrier_envelope.py` 对照[网格记录](evidence/barrier_envelope.txt)。从第二个参数点开始，`accepted` 为区间通过步数，`split` 为其中使用异常坐标集的步数，`fallback` 是不通过步数，`actual_far`、`selected`、`extra` 分别为实测远坐标、入选坐标及多选坐标的累计次数。只在已通过步上检查漏选。
+* `OPENBLAS_NUM_THREADS=1 python3 -Bu checks/barrier_ports.py` 对照[合并响应记录](evidence/barrier_ports.txt)，含随机系统、两组同向平行边和[定向网格](barrier_grid_gap.md)。`box`、`split` 和 `fallback` 分别表示原判断的直接通过、分组后通过与未通过。最后四行用稠密线性代数验证定向网格的小规模数据。浮点程序不验证概率、总成本或一般图的统一覆盖。

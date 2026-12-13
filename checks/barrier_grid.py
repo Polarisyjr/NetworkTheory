@@ -5,7 +5,7 @@ from curve_grid import cube
 from random_curve import decode
 
 
-def simulate(n,g,delta,r=1/64):
+def simulate(n,g,delta,r=1/64,observer=None):
     import numpy as np
     U = sum(u for a,b,u in g)
     h = g+[(1,0,U)]
@@ -79,6 +79,8 @@ def simulate(n,g,delta,r=1/64):
         worst = max(worst,rounds)
         largest = max(largest,int(free.sum()))
         extra += int(np.count_nonzero(free&(np.abs(x-v)<.75*width)))
+        if observer is not None and count>1:
+            observer(A,theta,delta,v,x,2**14*n)
         p,v = y,x
         if theta>=1:
             cert = decode(n,g,0,1,v*u)

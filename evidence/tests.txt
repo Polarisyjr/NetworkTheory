@@ -55,6 +55,9 @@ length, inverse row-sum test 128 29.279
 length, inverse row-sum test 512 116.562
 length, inverse row-sum test 2048 465.69
 
+checks/test_barrier_ports.py
+exact systems, parallel, cyclic, fully contracted 160 40 40 40
+
 checks/test_barrier_reduce.py
 Schur comparisons, contractions, uncorrected residuals above 1e-5 200 2600 200
 

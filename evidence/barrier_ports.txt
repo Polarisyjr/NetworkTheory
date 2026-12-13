@@ -1,0 +1,22 @@
+random systems, accepted boxes 500 411
+heavy log2_light original delete_contract
+3 26 box pass
+3 30 split pass
+3 34 split pass
+3 38 fallback pass
+3 42 fallback pass
+30 26 box pass
+30 30 split pass
+30 34 fallback pass
+30 38 fallback pass
+30 42 fallback pass
+1000 26 box pass
+1000 30 box pass
+1000 34 fallback pass
+1000 38 fallback pass
+1000 42 fallback pass
+side arcs infinity_norm energy_over_m_delta2 trace_P_over_m
+4 144 2.1686 0.11504 0.8673
+5 300 2.1963 0.13017 0.8712
+6 540 2.199 0.1423 0.8742
+8 1344 2.2006 0.15943 0.8781
