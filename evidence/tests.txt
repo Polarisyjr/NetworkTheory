@@ -329,6 +329,11 @@ L virtual physical moves changes due peak 4 136 135 720 199 71 5
 L virtual physical moves changes due peak 4 136 132 660 177 63 5
 L virtual physical moves changes due peak 8 1296 1263 108 26 1 4
 
+checks/test_curve_dialogue.py
+null and planted masses 1 3/4
+rectangles and planted observations 1031 256
+adaptive weighted partitions OK
+
 checks/test_curve_draw.py
 side power swaps active uphill rates 3 544 32 24 20 4
 side power swaps active uphill rates 4 32 49 92 75 4
@@ -391,6 +396,28 @@ root times 10^9 bracket 2945915865 2945915866
 d P guaranteed slack exponent 768 3107 256
 d P guaranteed slack exponent 960 3875 320
 d P guaranteed slack exponent 1152 4643 384
+
+checks/test_curve_layered.py
+enumerated graphs, cycles, mean conflicts per cycle 65536 65536 15/8
+mass and squared-norm transfers OK
+query 0 hit 1/8
+query 1 hit 15/64
+query 2 hit 169/512
+query 3 hit 169/512
+query 4 hit 1/8
+small graph exhaustive witness comparison OK
+type labels layer_degrees mean_count visits unique selected covered
+grid 56 [3, 2, 2, 3] 36 989 29 24 96
+nonempty 25
+grid 164 [4, 3, 3, 4] 144 5174 119 77 308
+nonempty 81
+grid 744 [5, 5, 5, 5] 625 44229 665 494 1976
+nonempty 495
+iid 64 [3, 2, 2, 3] 36 1149 26 21 84
+iid 256 [4, 4, 4, 4] 256 10190 239 167 668
+iid 1024 [6, 5, 5, 6] 900 73240 802 623 2492
+iid 4096 [8, 8, 8, 8] 4096 588733 3839 3101 12404
+iid 8192 [10, 9, 9, 10] 8100 1638337 7877 6551 26204
 
 checks/test_curve_locality.py
 rational propagation cases, local steps, excursions 120 720 120

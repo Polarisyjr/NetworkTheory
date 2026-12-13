@@ -648,3 +648,7 @@ python3 -BS checks/chain_last.py --triangle
 运行 `python3 -BS checks/test_curve_correlated.py` 检查[联合配对](curve_correlated.md)的后缀分布、同步选择、盲配对对照与原边验收。较大的实验用 `python3 -BS checks/curve_correlated_stress.py` 生成[压力记录](evidence/curve_correlated_stress.txt)，会存约七百多万个两段对象。
 
 运行 `python3 -BS checks/test_curve_lookahead.py` 检查[提前读取窗口](curve_lookahead.md)的计费、条件概率和共享记录。
+
+运行 `python3 -BS checks/test_curve_layered.py` 核对[分层闭环](curve_layered.md)的连续共享段计数、二阶矩、唯一半程、原边拆环以及网格拉回。另可用 `python3 -BS checks/curve_layered_stress.py` 重放[十万标签试验](evidence/curve_layered_stress.txt)。
+
+运行 `python3 -BS checks/test_curve_dialogue.py` 检查[批量交互](curve_layered_dialogue.md)的等值嵌入、矩形恒等式和按输入分组的权重。矩阵实验用 Frobenius 范数上界做有限检查，未机证谱估计。
