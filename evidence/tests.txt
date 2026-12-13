@@ -309,6 +309,21 @@ edges exponent columns sampled support contacts 28 1 336 110 644 409
 negative pivot at rate drift index 16 0 21
 edges exponent columns sampled support contacts 28 2 336 88 521 473
 
+checks/test_curve_chord_switch.py
+principal nullity versus tours 8505
+immediate replay sizes 4
+single-switch comparisons and positive gains 52920 19596
+box endpoint outcomes and multiplicity 16 24
+width peak guaranteed total shortest 0 0 47 48 1
+width peak guaranteed total shortest 1 1 43 44 1
+width peak guaranteed total shortest 16 7 45 46 4
+width peak guaranteed total shortest 256 74 84 98 7
+width peak guaranteed total shortest 4096 1054 190 199 3
+stream box cycles, lifted and total 16 6 7
+simple cycles, limit, coverage 24 128 879
+simple cycles, limit, coverage 49 4096 2304
+host n, chords, closed trails, used edge IDs 4096 512 25 2304
+
 checks/test_curve_chords.py
 L seed P edits chords logit_reports 3 126 17 58 1711 0
 L seed P edits chords logit_reports 3 451 17 52 1378 0

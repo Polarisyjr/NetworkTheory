@@ -684,3 +684,5 @@ python3 -BS checks/chain_last.py --triangle
 运行 `python3 -BS checks/test_curve_switch.py` 检查[联合建表](curve_switch.md)的所有开关设置、两半配对、网格拉回、实际使用编号及[稀疏开关](curve_switch_tree.md)的树切分、联合重位置、抽稀二阶矩和逆向集合大小。
 
 运行 `python3 -BS checks/test_curve_corridor.py` 检查[有向路径打包](curve_corridor.md)的整数参数、共享位置计数、候选枚举、跨批替换、原边还原和网格拉回。小例用手选参数，包含因弦数不足而返回空的网格。
+
+运行 `python3 -BS checks/test_curve_chord_switch.py` 检查[随机弦接续](curve_chord_switch.md)的二元零空间公式、正增量事件、即时重放、分段询问、随机盒子、分组枚举及原图简单环逐边还原。
