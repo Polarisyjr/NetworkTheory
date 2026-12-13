@@ -530,3 +530,5 @@ python3 -BS checks/chain_last.py --triangle
 运行 `python3 -BS checks/test_barrier_root_chain.py` 复算[根目标上的长链](barrier_root_chain.md)。用有理数核对旧点的局部方程和参数，浮点回代检查新点。每批取四次试算的最大新增前缀，末列为最终归一化末端势向下取整。
 
 运行 `python3 -BS checks/test_barrier_voltage.py` 以有理数核对[顶点残差谱判据](barrier_voltage.md)、带符号偶环和根长链筛选。可选用 NumPy 运行 `OPENBLAS_NUM_THREADS=1 python3 -Bu checks/barrier_voltage.py` 重放[浮点网格对照](evidence/barrier_voltage.txt)。`passed` 为存在通过尺度的步数，`selected` 合并接地与谱判据，`spectral_only_vs_decrement` 统计谱判据安全而同一预测处单个牛顿误差界未认证的边次。最后一列为相对导数尺度超过程序浮点容差的势差偏差步数。
+
+运行 `python3 -BS checks/test_barrier_centered.py` 检查[中心化判据](barrier_centered.md)的加权图不等式、路由能量和逐边电阻界。另有二分图和长环的精确试探向量计算。
