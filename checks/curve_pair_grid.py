@@ -3,7 +3,7 @@ from curve_grid import cube
 from random_curve import lift,decode
 
 
-def run(side,seed):
+def run(side,seed,repair_stats=None):
     import numpy as np
     n,g = cube(side,seed,True)
     arcs,c = lift(g,0,1)
@@ -74,6 +74,28 @@ def run(side,seed):
             writes += 1
             if writes%1024==0:
                 M = fresh()
+        if repair_stats is not None:
+            from curve_pair_restore import repair
+            scale = 1<<40
+            beta = r/(8192*L)
+            # Quantize the observed pair before repair. Only the rounded arrays
+            # and the local metric go to the two integer solvers.
+            q = np.rint(y*root/beta)*beta/root
+            z = np.rint(grad/root/beta)*beta*root
+            raw = [int(round(v*scale)) for v in q]
+            mid = [int(round(v*scale)) for v in z+t*c]
+            width = [int(np.ceil(32*beta*scale/f)) for f in root]
+            band = [int(np.ceil(2*beta*scale*f)) for f in root]
+            out,den,dual,stats = repair(n,arcs,raw,width,mid,band)
+            for j,v in enumerate(stats):
+                repair_stats[j] += v
+            yy = np.array([v/(scale*den) for v in out])
+            gg = np.array([v/scale for v in dual])-t*c
+            assert max(abs((yy-y)*root))<=14*beta
+            assert max(abs((gg-grad)/root))<=6*beta
+            y,grad = yy,gg
+            x = root*(y-a)
+            assert max(np.hypot(x,L*((grad-target)/root-x)))<=1.25*r
         assert max(abs(D@y))<1.e-6
         assert max(abs(dual_check@(grad+t*c)))<1.e-6
         squared += counts@counts

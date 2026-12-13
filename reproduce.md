@@ -582,3 +582,5 @@ python3 -BS checks/chain_last.py --triangle
 运行 `python3 -BS checks/test_curve_duplex.py` 核对[双向抽样](curve_duplex.md)。用有理数计算两端真差、路径均值和二阶矩，另以随机估计选择下一轮改写位置。末两列为向右端和向左端抽取的级数样本数。
 
 运行 `python3 -BS checks/test_curve_pair.py` 检查[流量和对偶梯度](curve_pair.md)的时钟、单列动作与重复输入的二进计费。运行 `OPENBLAS_NUM_THREADS=1 python3 -Bu checks/curve_pair_grid.py` 重放[稠密诊断](evidence/curve_pair_grid.txt)。`sum_sq` 是各轮逐弧修改次数平方的总和，`max_scale` 比较同一轮内每条弧的曲率平方根与轮初值，取两个方向倍率的最大值。
+
+运行 `python3 -BS checks/test_curve_pair_restore.py` 复核[两侧修复](curve_pair.md)的整数分子和边界，运行 `OPENBLAS_NUM_THREADS=1 python3 -Bu checks/curve_pair_restore.py` 重放[连续多轮验收](evidence/curve_pair_restore.txt)。末三列为 M64 割更新次数、包含重试的求解次数、树上处理非零残差的轮数。
