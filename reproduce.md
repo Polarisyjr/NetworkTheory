@@ -540,3 +540,5 @@ python3 -BS checks/chain_last.py --triangle
 运行 `python3 -BS checks/test_barrier_true_tail.py`，在[串联下界](barrier_chain.md)上浮点重放每轮选边，独立对照[真实尾部势](barrier_true_tail.md)。末列计更换后仍有遗漏真实远边的轮数。
 
 运行 `python3 -BS checks/test_barrier_fast_chain.py` 核对[非线性链](barrier_fast_chain.md)。前两项统计链长参数和更换批次，后两项为最大单批推进距离和末轮末弧增量电流向下取整。末轮另用 45 位十进制算术检查源端残差异号。
+
+运行 `python3 -BS checks/test_barrier_primal.py` 复核[原变量全局筛选](barrier_primal.md)。检查有符号双层消元、梯形图方格及聚合叶路径。末列为真实解末端归一化位移向下取整。

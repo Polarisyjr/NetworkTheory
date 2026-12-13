@@ -88,6 +88,14 @@ weighted ring batches and final remainders [(3, 72), (3, 72), (3, 72)]
 checks/test_barrier_ports.py
 exact systems, parallel, cyclic, fully contracted 160 40 40 40
 
+checks/test_barrier_primal.py
+signed eliminations 100, ladder squares 48
+h active_scales selected floor_tail
+16 3 16 24
+64 5 64 86
+256 7 256 335
+1024 9 1024 1328
+
 checks/test_barrier_reduce.py
 Schur comparisons, contractions, uncorrected residuals above 1e-5 200 2600 200
 
