@@ -251,6 +251,10 @@ checks/test_curve_packets.py
 seed arcs moment_checks samples 126 28 224 12096
 seed arcs moment_checks samples 451 25 200 12096
 
+checks/test_curve_pair.py
+states signed_trials 16 352
+replay blocks max_count max_level sum_sq 102 16 403 749
+
 checks/test_curve_ranges.py
 windows splits switches changed loads queries new refreshes writes stale
 7714 3849 20 340 36288 7155 15464 30789
