@@ -232,6 +232,10 @@ checks/test_curve_chords.py
 L seed P edits chords logit_reports 3 126 17 58 1711 0
 L seed P edits chords logit_reports 3 451 17 52 1378 0
 
+checks/test_curve_duplex.py
+arcs windows forward reverse 4 8 13146 9450
+arcs windows forward reverse 11 8 15624 10584
+
 checks/test_curve_guard.py
 exact inserts, reused signed measurements 523
 one-sided nearest gap, largest unmasked displacement ratio 604462909807314587353088

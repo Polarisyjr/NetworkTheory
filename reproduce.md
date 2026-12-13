@@ -578,3 +578,5 @@ python3 -BS checks/chain_last.py --triangle
 运行 `python3 -BS checks/test_curve_chords.py` 检查[两端差](curve_chords.md)第 4 节的短区间。在同一时刻人工扰动展开点，用 100 位十进制重解所有刷新，报告端点对总数和达到门槛的对数比变化数。另运行 `OPENBLAS_NUM_THREADS=1 python3 -Bu checks/curve_chord_grid.py` 对照[二进合并检查](evidence/curve_chord_grid.txt)，最后两列为直接舍入偏移差的非零数和总条目数。
 
 运行 `python3 -BS checks/test_curve_packets.py` 检查[列抽样](curve_packets.md)的加权游走期望、二阶矩、两端投影和五项级数。运行 `OPENBLAS_NUM_THREADS=1 python3 -Bu checks/curve_packet_grid.py` 重放[周期网格实验](evidence/curve_packet_grid.txt)。最后两列为稀疏报告数和补零后的最大误差，独立的盒内线性解只用于验收。
+
+运行 `python3 -BS checks/test_curve_duplex.py` 核对[双向抽样](curve_duplex.md)。用有理数计算两端真差、路径均值和二阶矩，另以随机估计选择下一轮改写位置。末两列为向右端和向左端抽取的级数样本数。
