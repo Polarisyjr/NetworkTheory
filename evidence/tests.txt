@@ -261,6 +261,11 @@ checks/test_curve_bridge_grid.py
 side edges walks packed cycles empty peak_load 3 28 840 662 172 1 79
 side edges walks packed cycles empty peak_load 4 82 2460 1915 397 0 169
 
+checks/test_curve_bridge_reverse.py
+side edges packed_at_3_8_32_256 3 28 0 16 17 17
+side edges packed_at_3_8_32_256 4 82 0 15 25 33
+fractional reroute and sharp length threshold ok
+
 checks/test_curve_catalog.py
 edges exponent columns sampled support contacts 28 0 336 112 597 448
 edges exponent columns sampled support contacts 28 1 336 110 644 409

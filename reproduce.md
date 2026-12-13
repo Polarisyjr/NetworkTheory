@@ -620,3 +620,5 @@ python3 -BS checks/chain_last.py --triangle
 运行 `python3 -BS checks/test_curve_verify.py` 检查[抽样表验收](curve_verify.md)。末五项为完整表的结果，以及分别破坏线性空间、费用阈值、对称性和覆盖后的拒绝阶段。
 
 运行 `python3 -BS checks/test_curve_bridge.py` 用整数递推核对[条件方差](curve_bridge.md)。运行 `python3 -BS checks/test_curve_bridge_grid.py` 检查端口打包、闭合游走和全环流空间上的矩阵下界。
+
+运行 `python3 -BS checks/test_curve_bridge_reverse.py` 核对[反向提取](curve_bridge_reverse.md)的边不交性、长度、逐列不等式和总迹收费。
