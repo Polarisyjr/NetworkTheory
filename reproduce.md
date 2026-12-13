@@ -652,3 +652,5 @@ python3 -BS checks/chain_last.py --triangle
 运行 `python3 -BS checks/test_curve_layered.py` 核对[分层闭环](curve_layered.md)的连续共享段计数、二阶矩、唯一半程、原边拆环以及网格拉回。另可用 `python3 -BS checks/curve_layered_stress.py` 重放[十万标签试验](evidence/curve_layered_stress.txt)。
 
 运行 `python3 -BS checks/test_curve_dialogue.py` 检查[批量交互](curve_layered_dialogue.md)的等值嵌入、矩形恒等式和按输入分组的权重。矩阵实验用 Frobenius 范数上界做有限检查，未机证谱估计。
+
+运行 `python3 -BS checks/test_curve_sieve.py` 检查[全图共享路径表](curve_sieve.md)的整数表宽、共享段权重、候选清单和网格拉回。最大一组含 2,097,152 条边，需要存储各层的显式路径记录。
