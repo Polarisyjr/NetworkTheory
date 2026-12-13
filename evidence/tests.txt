@@ -492,6 +492,23 @@ replay blocks max_count max_level sum_sq 102 16 403 749
 checks/test_curve_pair_restore.py
 cases moves passes trees 150 288 160 150
 
+checks/test_curve_palette.py
+masks 56 9 9 165
+grid 56 2 44 9 23 448 234 1 41
+masks 164 8 8 308
+grid 164 2 157 8 36 2624 656 2 80
+masks 388 27 27 1104
+grid 388 2 237 27 34 6208 797 5 295
+joint color assignments 768
+disjoint two-row events 15432 65536
+integer schedules and optimal cut depth OK
+alternating cycles and ancestors 4096 parallel checked
+masks 4096 249 249 10792
+iid 4096 2 4025 249 374 262144 16915 5 2050
+iid 4096 3 4025 249 724 262144 33138 3 1230
+iid 4096 4 4025 249 1212 262144 65777 2 820
+iid 4096 5 4025 249 2149 262144 131278 1 410
+
 checks/test_curve_pivot.py
 arcs power residual_actions reset_actions certified 58 544 32 3 True
 side arcs prefixes resets differences 3 58 25 18 939
