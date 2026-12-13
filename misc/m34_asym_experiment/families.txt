@@ -1,0 +1,14 @@
+hidden 16 m 195 K 16384 forward/reverse 1 1 16368 16368 bridge 0
+hidden 32 m 387 K 32768 forward/reverse 1 1 32736 32736 bridge 0
+hidden 64 m 771 K 65536 forward/reverse 1 1 65472 65472 bridge 0
+hidden 128 m 1539 K 131072 forward/reverse 1 1 130944 130944 bridge 0
+hubs 4 m 156 K 16384 forward/reverse 9616 9616 9616 9616 bridge 16384
+hubs 8 m 1144 K 131072 forward/reverse 43432 43432 43432 43432 bridge 131072
+hubs 16 m 8688 K 1048576 forward/reverse 184576 184576 184576 184576 bridge 1048576
+hubs 32 m 67552 K 8388608 forward/reverse 762112 762112 762112 762112 bridge 8388608
+serial hubs 2 K 4096 best among 18 prefixes 3754 by block 4096
+serial hubs 4 K 32768 best among 66 prefixes 19244 by block 32768
+serial hubs 8 K 262144 best among 258 prefixes 86920 by block 262144
+two copies 4 K 65536 by block 38488
+two copies 8 K 524288 by block 173840
+two copies 16 K 4194304 by block 738784

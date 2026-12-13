@@ -1,0 +1,7 @@
+500 compressed graphs compared to all original cuts
+paired 4 m 116 vertices 47 after compression 11 steps 4 1 1
+paired 8 m 428 vertices 187 after compression 19 steps 8 1 1
+paired 16 m 1628 vertices 755 after compression 35 steps 16 1 1
+wide 4 m 344 vertices 95 after compression 95 steps 4 4 1
+wide 8 m 1688 vertices 439 after compression 439 steps 8 8 1
+wide 16 m 7448 vertices 1895 after compression 1895 steps 16 16 1

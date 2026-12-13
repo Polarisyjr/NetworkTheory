@@ -1,0 +1,7 @@
+parallel checked 180 of 180
+copies 2 arcs 112 flow 4 steps 2 1
+copies 4 arcs 1376 flow 16 steps 4 1
+copies 8 arcs 13504 flow 64 steps 8 1
+linked 2 arcs 114 flow 4 steps 2
+linked 4 arcs 1382 flow 16 steps 4
+linked 8 arcs 13518 flow 64 steps 8

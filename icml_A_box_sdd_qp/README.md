@@ -1,0 +1,38 @@
+# ICML A · 盒约束对角占优二次规划的近线性算法
+
+[仓库入口](../README.md) · [路线图](../ROADMAP.md)
+
+**命题。** 对 $\min_{l\le x\le u}\tfrac12x^\top Qx+c^\top x$，其中 $Q$ 经给定正对角缩放后对称对角占优（允许有符号非对角元和奇异），用 $(k+\operatorname{nnz}Q)$ 乘多对数次算术运算求到指定精度。结论在算术模型下，调用外部的近似 Schur 补和图线性求解器，没有完整的 Word-RAM 分析。
+
+## 阅读顺序
+
+1. [barrier_batch.md](barrier_batch.md)　光滑对数障碍路径、每步的远坐标计数、试算与选择规则。
+2. [barrier_reduce.md](barrier_reduce.md)　把未选坐标并入图线性方程，常数精度 Schur 补加显式校正，递归的规模条件。
+3. [barrier_screen.md](barrier_screen.md)　共端点情形的全局筛选，辅助非线性系统只需多对数次线性求解。
+4. [barrier_primal.md](barrier_primal.md)　本专题的主结果：在原变量上用比较矩阵一次筛出全部远坐标，消元后仍在同一类里。第 4 节是两行梯形图上的分块预条件下界。
+5. [barrier_lift.md](barrier_lift.md)　有符号双层图和路径谱下界。
+
+相关但不属于本结果的笔记在圣杯目录：[顺次选择下界](../holy_grail_polylog/barrier_chain.md)、[非线性链](../holy_grail_polylog/barrier_fast_chain.md)、[区间证书](../holy_grail_polylog/barrier_reflect.md)。
+
+## 状态（2026-12-13）
+
+- 已人工复核：`barrier_primal.md` 第 1–2 节（自和谐下界、能量界、比较矩阵、辅助系统的比较与计数）。
+- 读过、前后自洽但没有逐行重推：`barrier_reduce.md` 第 2–4 节的收缩和递归计费。
+- 没有：单篇成稿、Word-RAM 位复杂度、按定理参数跑通完整递归的实验（理论常数要求 $\delta<2^{-20}$）。
+- 必须对比的先行工作：Chen、Peng、Wang，*ℓ2-norm Flow Diffusion in Near-Linear Time*（FOCS 2021，arXiv 2105.14629）已在 $O(m\log^8 n\log(1/\epsilon))$ 时间解 $\min\tfrac12x^\top Lx+d^\top x,\ x\ge b$，即单侧下界、拉普拉斯矩阵。本结果相对它的增量是双侧盒约束和不同的技术路线。无符号情形另有几乎线性时间的凸流算法可用。
+- 应用上的限制：图全变差与 fused lasso 的对偶矩阵是 $BB^\top$，不是对角占优，不在本类中。
+
+## 复核
+
+~~~bash
+tools/run icml_A_box_sdd_qp/checks/test_barrier_primal.py
+tools/run icml_A_box_sdd_qp/checks/test_barrier_reduce.py
+tools/run icml_A_box_sdd_qp/checks/test_barrier_screen.py
+tools/run icml_A_box_sdd_qp/checks/test_barrier_lift.py
+~~~
+
+这些是小规模代数检查，不测试稀疏化、递归深度或总时间。
+
+## audit 目录
+
+[audit/AUDIT_REPORT.md](audit/AUDIT_REPORT.md) 和 [audit/ICML_PAPER_BLUEPRINT.md](audit/ICML_PAPER_BLUEPRINT.md) 是另一个代理写的独立审计和投稿蓝图，附一个独立实现和一份 Lean 文件。其中的独立实现和对抗测试有参考价值。它的文献对比表漏掉了上面的 FOCS 2021 论文，"首次打破 $\sqrt n$""Oral 候选"等判定不成立，引用时请以本页为准。

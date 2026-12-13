@@ -1,0 +1,14 @@
+# copied 2026-12-11 17:48 UTC from clean_sota/track_A_clean_ipm (originals untouched)
+4991a134a4a9  08:14  docs/01_architecture_and_audit.md
+15c96c382f83  16:21  docs/06_replacement_paths_and_epoch_recourse.md
+879cd88dfcd4  17:47  docs/07_dynamic_repair_barriers_and_routeB_plan.md
+70f373c3a41b  17:27  docs/08_signed_ippr_complete_proofs.md
+9aa405e35fca  17:26  docs/10_focs_referee_interface_audit.md
+7f0f7da07545  07:55  experiments/verify_stage2B_real_ipm_snake_counterexample.py
+e67f0eb86c3d  16:21  experiments/verify_trackA_bundle_repair.cpp
+8b479cf7333d  16:13  experiments/verify_trackA_epoch_certificate.py
+9839af616c94  16:53  experiments/verify_trackA_routeA_attacks.cpp
+79c73a1d431e  17:44  experiments/verify_trackA_signed_ippr_complete.py
+51ba55c9426a  08:42  experiments/verify_trackA_vtbrt_and_ccrwp.py
+e782129cf235  17:29  lean/TrackA_RefereeFinalAudit_Fixes.lean
+91825ab59ab0  17:05  lean/TrackA_SignedIPPR_CompleteProofs.lean

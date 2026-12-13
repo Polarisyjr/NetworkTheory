@@ -1,0 +1,4 @@
+signed rounding: 500 circulations, 36 leakage recoveries, malformed inputs
+random graphs: 400 [('joint_oracle_ok', 400), ('joint_oracle_reverse', 10), ('positive', 291), ('probe_ok', 400), ('probe_reverse', 2), ('series_oracle_ok', 400), ('series_oracle_reverse', 10), ('split_oracle_ok', 400), ('split_oracle_reverse', 15), ('threshold', 4346), ('two_orders_ok', 400), ('two_orders_reverse', 8), ('unpaired_ok', 400), ('unpaired_reverse', 12)] forced cancellation: passed
+layered entropy inequality: [('small_D', 263), ('tested', 300)]
+all 4096 unit digraphs, positive 3072 joint threshold at B=opt 3072

@@ -1,0 +1,8 @@
+ladder 4 arcs 32 accepted steps 4 1 calls 7 4
+ladder 8 arcs 114 accepted steps 8 1 calls 12 5
+ladder 16 arcs 422 accepted steps 16 1 calls 21 6
+ladder 32 arcs 1614 accepted steps 32 1 calls 38 7
+double 4 arcs 64 accepted steps 4 1 calls 7 4
+double 8 arcs 228 accepted steps 8 1 calls 12 5
+double 16 arcs 844 accepted steps 16 1 calls 21 6
+double 32 arcs 3228 accepted steps 32 1 calls 38 7
