@@ -739,5 +739,11 @@ checks/test_unit_prune.py
 small graph deletions, pruned vertices, unit pushes 144 492 3747677
 dense test, deleted, removed degree, saturated long exits 160 256 110
 
+checks/test_walk_pack.py
+parallel choices 4096 gates 52 calls 88858 ratio per mille 764
+repeated edge, sibling repricings 23 calls 3483
+nested repetition 64 calls 69193
+exact against all cuts 15 total batches 25 max batches 7
+
 checks/test_witness.py
 adaptive split/delete traces 32 [('appeared', 5032), ('charge', 33), ('cuts', 7424), ('promoted', 3934), ('repair', 32), ('tokens', 2363)]
