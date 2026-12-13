@@ -257,6 +257,11 @@ checks/test_curve_chords.py
 L seed P edits chords logit_reports 3 126 17 58 1711 0
 L seed P edits chords logit_reports 3 451 17 52 1378 0
 
+checks/test_curve_detours.py
+L virtual physical moves changes due peak 4 136 135 720 199 71 5
+L virtual physical moves changes due peak 4 136 132 660 177 63 5
+L virtual physical moves changes due peak 8 1296 1263 108 26 1 4
+
 checks/test_curve_draw.py
 side power swaps active uphill rates 3 544 32 24 20 4
 side power swaps active uphill rates 4 32 49 92 75 4
