@@ -334,6 +334,18 @@ grid power N ceil(D/Z) visits cycles cuts 3 544 58 8 12 0 3
 grid power N ceil(D/Z) visits cycles cuts 3 24 58 1 20 1 0
 grid power N ceil(D/Z) visits cycles cuts 4 24 166 1 21 4 1
 
+checks/test_curve_slices.py
+edges wired laws atoms 3 0 45 261
+edges wired laws atoms 3 1 54 208
+edges wired laws atoms 5 0 75 675
+edges wired laws atoms 5 1 90 594
+edges wired laws atoms 9 0 135 2079
+edges wired laws atoms 9 1 162 1938
+
+checks/test_curve_slices_grid.py
+L ordinary tensors boxes columns 2 12 112 372 26
+L ordinary tensors boxes columns 4 136 1216 45120 274
+
 checks/test_curve_split.py
 L symmetric swaps common cycles cuts 3 0 30 29 19 10
 L symmetric swaps common cycles cuts 3 1 33 27 0 0
