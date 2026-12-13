@@ -358,6 +358,11 @@ arcs power residual_actions reset_actions certified 58 544 32 3 True
 side arcs prefixes resets differences 3 58 25 18 939
 side arcs prefixes resets differences 4 166 25 19 2251
 
+checks/test_curve_pivot_blocks.py
+side blocks promoted nodes pruned visits gram pruned 3 1 1 16 0 16 936 20
+side blocks promoted nodes pruned visits gram pruned 3 3 3 76 8 38 1040 108
+side blocks promoted nodes pruned visits gram pruned 4 4 4 104 10 50 2592 449
+
 checks/test_curve_ranges.py
 windows splits switches changed loads queries new refreshes writes stale
 7714 3849 20 340 36288 7155 15464 30789

@@ -628,3 +628,5 @@ python3 -BS checks/chain_last.py --triangle
 运行 `python3 -BS checks/test_curve_joint_slow.py` 在一条和两条弱连接上精确计算[慢方向修正](curve_joint_slow.md)前后的 Frobenius 误差。
 
 运行 `python3 -BS checks/test_curve_pivot.py` 检查[抽样换档](curve_pivot.md)的近似换档、条件期望下降和带覆盖的区间读数。
+
+运行 `python3 -BS checks/test_curve_pivot_blocks.py` 核对[换档列](curve_pivot_blocks.md)、边界势差、两级能量剪枝和每个操作前缀。
