@@ -656,3 +656,5 @@ python3 -BS checks/chain_last.py --triangle
 运行 `python3 -BS checks/test_curve_sieve.py` 检查[全图共享路径表](curve_sieve.md)的整数表宽、共享段权重、候选清单和网格拉回。最大一组含 2,097,152 条边，需要存储各层的显式路径记录。
 
 运行 `python3 -BS checks/test_curve_requests.py` 核对[指定点对路由](curve_requests.md)的非等宽层、候选筛选、冲突撤回和网格净注入。包含满置换、预选原边闭环、稀疏需求和两组失败退出，有限规模用单独给定的参数。
+
+运行 `python3 -BS checks/test_curve_replay.py` 检查[隐藏终点的消息界](curve_replay.md)中只凭入选槽的终点重放扫描，并枚举自适应选表时可覆盖的终点向量。
