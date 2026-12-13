@@ -636,3 +636,5 @@ python3 -BS checks/chain_last.py --triangle
 运行 `python3 -BS checks/test_curve_pivot_sweep.py` 检查[跨换档能量和行和下界](curve_pivot_sweep.md)的二次账、带回弧的全投影、网格嵌入和串并联计算。
 
 运行 `python3 -BS checks/test_curve_balance.py` 核对[单套电导](curve_balance.md)的物理路由、最坏符号、容量相似变换、电导扰动公式和串联压缩试验。
+
+运行 `python3 -BS checks/test_curve_balance_path.py` 核对[固定权重试算](curve_balance_path.md)的投影残差、区间延伸、环流修复和接受拒绝两种情形。另用 `OPENBLAS_NUM_THREADS=1 python3 -B checks/curve_balance_grid.py` 重放[浮点试验](evidence/curve_balance_grid.txt)，需要 NumPy，末端验收整数流割。

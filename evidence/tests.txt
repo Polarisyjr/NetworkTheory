@@ -249,6 +249,14 @@ compressed ladder length old_new_load_x1000 4 3098 2176
 compressed ladder length old_new_load_x1000 8 5021 2285
 compressed ladder length old_new_load_x1000 16 9339 2363
 
+checks/test_curve_balance_path.py
+11 58 1/1048576 5 inside
+11 58 1/8 14 inside
+11 58 4 15 outside
+4 10 1/1048576 6 inside
+4 10 1/8 14 inside
+4 10 4 14 outside
+
 checks/test_curve_batch_bits.py
 dyadic snapshots, endpoint sign changes 72 28
 
