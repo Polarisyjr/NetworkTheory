@@ -786,6 +786,24 @@ cascade k,h,arcs,phases,slow 4 2 58 157 78
 cascade k,h,arcs,phases,slow 8 2 130 340 254
 cascade k,h,arcs,phases,slow 16 2 274 737 644
 
+checks/test_walk_meet.py
+shared original edge, cumulative flow and two loads 4 4 3
+reverse repair, initial and final middle arc, max flow 1 0 2
+all cuts with both trackers, bypasses 300 89
+middle face 3 0 72 9 1 36 162
+middle face 3 3 61 6 1 24 92
+middle face 4 0 176 16 1 80 400
+middle face 4 3 141 10 2 131 505
+middle face 6 0 612 36 1 322 1697
+middle face 6 3 468 16 4 644 2520
+middle face 8 0 1472 64 1 887 4861
+middle face 8 3 1142 31 6 6227 29351
+middle face 10 0 2900 100 11 75874 460595
+middle face 10 3 2234 41 7 34875 172611
+auto gates 2 583 2 1 373 1142
+auto gates 4 2626 4 2 2327 7219
+auto gates 8 11188 8 3 13423 41735
+
 checks/test_walk_pack.py
 parallel choices 4096 gates 52 calls 88858 ratio per mille 764
 repeated edge, sibling repricings 23 calls 3483
@@ -836,6 +854,15 @@ face grid 3 0 9 4 4
 face grid 3 3 6 3 3
 face grid 4 0 16 4 4
 face grid 4 3 10 3 3
+
+checks/test_walk_waves.py
+full parameters verified for exponents 1 to 80
+waves 2 0 583 5 27 81 3864 1619 7722
+waves 2 1 583 5 27 81 4525 1655 10267
+waves 4 0 2626 11 53 1113 29313 10045 82925
+waves 4 1 2626 10 54 1134 45181 14864 137314
+waves 8 0 11188 22 106 11130 314388 88367 1003343
+waves 8 1 11188 18 110 11550 408965 126584 1520890
 
 checks/test_witness.py
 adaptive split/delete traces 32 [('appeared', 5032), ('charge', 33), ('cuts', 7424), ('promoted', 3934), ('repair', 32), ('tokens', 2363)]

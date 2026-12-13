@@ -8,7 +8,7 @@ from walk_slots import reachable
 from deficit import div,round_deficit
 
 
-def batch(n,arcs,s,t,guess,audit=False,*,refresh=True,regions=None):
+def batch(n,arcs,s,t,guess,audit=False,*,refresh=True,regions=None,starts=None,distances=False):
     m = len(arcs)
     M = sum(c for u,v,c in arcs)
     assert s!=t and 0<guess<=2*M
@@ -21,13 +21,14 @@ def batch(n,arcs,s,t,guess,audit=False,*,refresh=True,regions=None):
         prices = regions.seed(n,arcs,s,t,H,guess,prices)
     mass = sum(p*c for p,(_,_,c) in zip(prices,arcs))
     assert 16*mass<=16*M+H*guess
-    result = run(n,arcs,s,t,H,prices,audit,refresh=refresh,regions=regions)
+    result = run(n,arcs,s,t,H,prices,audit,refresh=refresh,regions=regions,starts=starts,distances=distances)
     factor = 64 if seeded else 32 if regions else 16
-    assert result[3][2]*guess<=factor*total**2
+    if not distances:
+        assert result[3][2]*guess<=factor*total**2
     return result
 
 
-def run(n,arcs,s,t,H,initial,audit=False,*,refresh=True,regions=None):
+def run(n,arcs,s,t,H,initial,audit=False,*,refresh=True,regions=None,trace=None,starts=None,distances=False):
     """Start with full quotas and supplied positive prices, for snapshot tests."""
     m = len(arcs)
     M = sum(c for _,_,c in arcs)
@@ -61,6 +62,8 @@ def run(n,arcs,s,t,H,initial,audit=False,*,refresh=True,regions=None):
 
     def lift(u,new):
         assert new>=d[u]
+        if trace is not None and new>d[u]:
+            trace.rise(u)
         d[u] = new
         while watch[u] and watch[u][0][0]<new:
             _,a,tag = heappop(watch[u])
@@ -110,10 +113,25 @@ def run(n,arcs,s,t,H,initial,audit=False,*,refresh=True,regions=None):
                 assert d[u]>=d[arcs[i][1]]+prices[i]
 
     rebuild()
+    tracker = None
+    if distances:
+        from walk_distances import Distances
+        assert not loc
+        tracker = Distances(n,arcs,t,H,d,prices,audit)
+        refresh = False
     if loc:
         loc.note(0,d,prices)
+    # In paired mode each tuple has disjoint arms meeting only at t.
+    # Process tuples monotonically since all labels are nondecreasing.
+    jobs = [(s,)] if starts is None else starts
+    index = 0
+    demands = [0]*n
     pushes = 0
-    while d[s]<H:
+    while index<len(jobs):
+        job = jobs[index]
+        if sum(d[v] for v in job)>=H:
+            index += 1
+            continue
         if not loc and refresh and stale-last>=m:
             rebuild()
             last = stale
@@ -121,36 +139,68 @@ def run(n,arcs,s,t,H,initial,audit=False,*,refresh=True,regions=None):
             continue
         if audit:
             check()
-        u = tree[s].root().i
-        if u==t:
-            root = tree[s]
-            root.access()
-            delta = root.minimum
+        delta = M+1
+        for source in job:
+            u = tree[source].root().i
+            if u!=t:
+                break
+            tree[source].access()
+            delta = min(delta,tree[source].minimum)
+        else:
             assert 0<delta<=M
-            root.sub(delta)
+            if trace is not None:
+                trace.push(active,d,prices,unit)
             x += delta
             pushes += 1
-            while root.minimum==0:
-                z = root
-                while True:
-                    z.push()
-                    if z.l and z.l.minimum==0:
-                        z = z.l
-                    elif not z.val:
-                        break
-                    else:
-                        z = z.r
-                a = z.i
-                i = detach(a)
-                _,v,c = arcs[i]
-                _,chosen = heappop(out[a])
-                assert not left[i] and chosen==i
-                left[i] = c
-                used[i] += c
-                prices[i] *= 2
-                publish(a,v,i)
-                events += 1
+            changed = []
+            for source in job:
+                demands[source] += delta
+                demands[t] -= delta
+                if source==t:
+                    continue
+                root = tree[source]
                 root.access()
+                root.sub(delta)
+                while root.minimum==0:
+                    z = root
+                    while True:
+                        z.push()
+                        if z.l and z.l.minimum==0:
+                            z = z.l
+                        elif not z.val:
+                            break
+                        else:
+                            z = z.r
+                    a = z.i
+                    i = detach(a)
+                    _,v,c = arcs[i]
+                    _,chosen = heappop(out[a])
+                    assert not left[i] and chosen==i
+                    left[i] = c
+                    used[i] += c
+                    prices[i] *= 2
+                    publish(a,v,i)
+                    events += 1
+                    changed.append(i)
+                    root.access()
+            if tracker:
+                best = tracker.affected(changed)
+                for v in best:
+                    if active[v] is not None:
+                        detach(v)
+                    out[v].clear()
+                for v,b in best.items():
+                    lift(v,b)
+                for v in best:
+                    tracker.install(v)
+                    for i in tracker.inc[v]:
+                        w = arcs[i][0]
+                        if active[w]==i:
+                            detach(w)
+                    for i in tracker.out[v]:
+                        w = arcs[i][1]
+                        if w!=v:
+                            publish(v,w,i)
             continue
 
         assert active[u] is None and d[u]<H
@@ -159,7 +209,7 @@ def run(n,arcs,s,t,H,initial,audit=False,*,refresh=True,regions=None):
         while row and row[0][0]<H:
             b,i = row[0]
             v = arcs[i][1]
-            if b>=d[v]+2*prices[i]:
+            if b>=d[v]+(4 if tracker else 2)*prices[i]:
                 break
             heappop(row)
             hit = loc.charge(i,d,prices) if loc else None
@@ -174,6 +224,7 @@ def run(n,arcs,s,t,H,initial,audit=False,*,refresh=True,regions=None):
         new = max(d[u],min(H,row[0][0])) if row else H
         assert new>=d[u]
         if new>d[u]:
+            assert not tracker
             lift(u,new)
             lifts += 1
         if new<H:
@@ -192,9 +243,14 @@ def run(n,arcs,s,t,H,initial,audit=False,*,refresh=True,regions=None):
         if i is not None:
             detach(u)
     y = [a+c-l for a,(_,_,c),l in zip(used,arcs,left)]
-    assert div(n,arcs,y)==[x*((i==s)-(i==t)) for i in range(n)]
-    assert all(b*(1 if loc else 2)*p*unit<=H for b,p in zip(retries,initial))
+    assert div(n,arcs,y)==demands
+    assert all(sum(d[v] for v in job)>=H for job in jobs)
+    if not tracker:
+        assert all(b*(1 if loc else 2)*p*unit<=H for b,p in zip(retries,initial))
     volume = loc.work if loc else 0
+    if tracker:
+        volume = tracker.work
+        assert stale<=volume
     assert moves<=m*(1+rebuilds)+stale+events+volume
     assert rebuilds<=pushes<=events
     if refresh and not loc:
@@ -206,6 +262,8 @@ def run(n,arcs,s,t,H,initial,audit=False,*,refresh=True,regions=None):
     assert z<=power((H//unit).bit_length())
     stats = (moves,lifts,stale,events,max(retries))
     stats += loc.stats(stale) if loc else (rebuilds,)
+    if tracker:
+        stats += tracker.nodes,tracker.work
     return y,x,z,stats,[a//unit for a in d],[p//unit for p in prices]
 
 
@@ -224,7 +282,7 @@ def fraction(n,arcs,s,t,audit=False,*,regions=None):
     raise AssertionError('a reachable graph admits one unit')
 
 
-def exact(n,arcs,s,t,audit=False,*,regions=None):
+def exact(n,arcs,s,t,audit=False,*,regions=None,solver=fraction,forward_first=False):
     flow = [0]*len(arcs)
     value = 0
     records = []
@@ -234,11 +292,14 @@ def exact(n,arcs,s,t,audit=False,*,regions=None):
             if flow[i]<c and (not regions or (u!=t and v!=s and u!=v)):
                 residual.append((u,v,c-flow[i]))
                 ids.append((i,1))
-            if flow[i] and (not regions or (v!=t and u!=s and u!=v)):
+            if not forward_first and flow[i] and (not regions or (v!=t and u!=s and u!=v)):
                 residual.append((v,u,flow[i]))
                 ids.append((i,-1))
-        y,x,z,r = fraction(n,residual,s,t,audit,regions=regions)
+        y,x,z,r = solver(n,residual,s,t,audit,regions=regions)
         if not x:
+            if forward_first:
+                forward_first = False
+                continue
             side = reachable(n,residual,s)
             assert t not in side
             assert sum(c for u,v,c in arcs if u in side and v not in side)==value

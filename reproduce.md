@@ -556,3 +556,7 @@ python3 -BS checks/chain_last.py --triangle
 运行 `python3 -BS checks/test_walk_height.py` 复核[单标号更新](walk_height.md)。500 张小图枚举割，另核对单点更新、启用全图重算、缩小的高价快照和统一初价重放。`face grid` 给出边长、删边种子、流值、整数批数、全程过期刷新次数、单次试验中一条弧的最大刷新次数和全程额外重算次数。
 
 运行 `python3 -BS checks/test_walk_regions.py` 检查[局部重算](walk_regions.md)。前两组分别用普通初价和出口分组初价，第三组按价格和外部标号独立切分时间。`branches` 统计缩小高价快照的支路数、弧数、总刷新、计数事件、旧版本刷新、重算体积和根重算次数。`face grid` 统计网格边长、删边种子、整数流值、整数批数、总刷新、重算体积和根重算次数。
+
+运行 `python3 -BS checks/test_walk_waves.py` 核对[连续出口下界](walk_waves.md)的常数与缩小试验。`waves` 依次记录列数、是否打乱区域顺序、弧数、推送量、未用行数、强制改写下界、实测上升数、计数事件和重算体积。
+
+运行 `python3 -BS checks/test_walk_meet.py` 核对[成对起点](walk_meet.md)。测试投影重复、撤流、随机枚举割和最短路审计。`middle face` 与 `auto gates` 在实例参数后列弧数、整数最大流、整数批数、全部猜测中截断距离严格上升的点次与加权体积。
