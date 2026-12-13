@@ -678,3 +678,5 @@ python3 -BS checks/chain_last.py --triangle
 运行 `python3 -BS checks/test_curve_endpoint_rank.py` 核对[端点秩下界](curve_endpoint_rank.md)的两组条件矩、路径系数、行列式修剪、列缩放和保留列的二次型。测试用精确整数或分数，只检验有限实例。
 
 运行 `python3 -BS checks/test_curve_interval.py` 核对[区间高阶矩](curve_interval_norm.md)的图形重建、逐行积分、[匹配后的区间系数](curve_interval_rank.md)、[稀疏标记](curve_marks.md)的定向误报、延长筛选、网格拉回和独立端点验收。标记生成用到已知闭迹，解码时不传入该清单。
+
+运行 `python3 -BS checks/test_curve_stagger.py` 检查[无提示交替标记](curve_stagger.md)的完整编号清单、补层、共享掩码、预算取整、端口网格拉回和独立端点结果。运行 `python3 -BS checks/test_curve_feature.py` 用精确分数检查[有符号局部特征](curve_feature.md)的投影、阈值积分、近似残差及不相接项的计费。

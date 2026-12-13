@@ -408,6 +408,10 @@ bucket assignments per matrix 729 matrices 3
 endpoint path expansions 48
 ridge deletions 2 balanced rows 8 remaining columns 24
 
+checks/test_curve_feature.py
+disjoint families and closed paths [(736, 36), (629, 33), (384, 32)]
+closed-only and full energy 4 16
+
 checks/test_curve_forest_pack.py
 grid 3 56 1 6 1
 grid 4 164 7 42 7
@@ -691,6 +695,18 @@ kappa R length min_k 2 128 16777217 34078721
 kappa R length min_k 16 1024 1073741825 2151677953
 kappa R length min_k 1024 65536 4398046511105 8796361457665
 kappa R length min_k 1073741824 68719476736 4835703278458516698824705 9671406557198508374360065
+
+checks/test_curve_stagger.py
+full words 45 1200 short input and cap
+open and cyclic overlap masks 6025
+integral budgets 18
+grid 54 6 1 3 0 0 [(1, 290, 56, 6, 30), (2, 652, 71, 15, 66), (8, 2442, 71, 66, 162)]
+grid 170 9 1 3 1 0 [(1, 1393, 196, 18, 90), (2, 2870, 207, 37, 180), (8, 11052, 217, 155, 486)]
+grid 390 12 2 3 0 0 [(1, 5213, 447, 83, 264), (2, 10757, 495, 171, 540), (8, 41100, 495, 520, 1608)]
+iid 4096 12 1 6 0 0 [(1, 24156, 4096, 60, 384), (8, 194703, 4433, 516, 3228), (64, 1560573, 6388, 4093, 14952)]
+iid 5000 16 1 5 3 0 [(1, 47269, 5058, 232, 1712), (4, 189857, 5355, 1004, 6096), (32, 1507563, 5704, 8154, 24336)]
+iid 4096 16 2 3 1 0 [(1, 68904, 4104, 126, 1312), (2, 138471, 4238, 240, 2480), (8, 557796, 4485, 947, 8064)]
+iid 16384 17 2 2 1 0 [(1, 292922, 16610, 37, 612), (2, 590857, 17398, 75, 1241), (4, 1180564, 17398, 146, 2363)]
 
 checks/test_curve_stream.py
 trials samples clips flow_reads dual_reads 8 416336 5 128 128
