@@ -64,6 +64,15 @@ length, original rounds, unit rounds, probes, max new 512 1 14 70 39
 checks/test_barrier_damping.py
 damping levels, graph instances, exact coordinates 5 100 700
 
+checks/test_barrier_fast_chain.py
+h batches max_advance floor_final_current
+8 1 9 68
+32 2 30 249
+64 3 32 490
+128 4 34 971
+256 8 36 1932
+512 14 38 3852
+
 checks/test_barrier_lift.py
 signed double covers 400
 length, inverse row-sum test 8 1.995
