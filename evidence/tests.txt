@@ -366,6 +366,17 @@ blocks 512 joint [(1, 200584, 613096, 5309), (32, 4125, 4330, 395)] 13 6 192
 blocks 2048 blind [(1, 41147, 811, 778)] 6 4 32
 blocks 2048 joint [(1, 589167, 165729, 14470)] 256 98 784
 
+checks/test_curve_corridor.py
+integer plans 3976 shared masks 65802
+full lists 240 candidates 35
+ports cycles coverage 4096 2 98 {'short': 0, 'wide': 0, 'conflict': 0, 'success': 2, 'built': 128}
+ports cycles coverage 8300 4 375 {'short': 0, 'wide': 0, 'conflict': 8, 'success': 2, 'built': 128}
+ports cycles coverage 8300 8 1464 {'short': 0, 'wide': 0, 'conflict': 0, 'success': 8, 'built': 64}
+ports cycles coverage 24576 4 549 {'short': 0, 'wide': 0, 'conflict': 0, 'success': 4, 'built': 512}
+grid insufficient chords 125 530 2
+ports cycles coverage 942 1 46 {'short': 0, 'wide': 0, 'conflict': 0, 'success': 1, 'built': 32}
+grid 216 471 nonzero columns 1
+
 checks/test_curve_detours.py
 L virtual physical moves changes due peak 4 136 135 720 199 71 5
 L virtual physical moves changes due peak 4 136 132 660 177 63 5

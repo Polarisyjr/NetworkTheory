@@ -682,3 +682,5 @@ python3 -BS checks/chain_last.py --triangle
 运行 `python3 -BS checks/test_curve_stagger.py` 检查[无提示交替标记](curve_stagger.md)的完整编号清单、补层、共享掩码、预算取整、端口网格拉回和独立端点结果。运行 `python3 -BS checks/test_curve_feature.py` 用精确分数检查[有符号局部特征](curve_feature.md)的投影、阈值积分、近似残差及不相接项的计费。
 
 运行 `python3 -BS checks/test_curve_switch.py` 检查[联合建表](curve_switch.md)的所有开关设置、两半配对、网格拉回、实际使用编号及[稀疏开关](curve_switch_tree.md)的树切分、联合重位置、抽稀二阶矩和逆向集合大小。
+
+运行 `python3 -BS checks/test_curve_corridor.py` 检查[有向路径打包](curve_corridor.md)的整数参数、共享位置计数、候选枚举、跨批替换、原边还原和网格拉回。小例用手选参数，包含因弦数不足而返回空的网格。
