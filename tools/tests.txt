@@ -232,6 +232,20 @@ checks/test_curve_chords.py
 L seed P edits chords logit_reports 3 126 17 58 1711 0
 L seed P edits chords logit_reports 3 451 17 52 1378 0
 
+checks/test_curve_draw.py
+side power swaps active uphill rates 3 544 32 24 20 4
+side power swaps active uphill rates 4 32 49 92 75 4
+side power swaps active uphill rates 5 32 102 176 155 4
+
+checks/test_curve_draw_barrier.py
+side cube_pairs long_vertical_pairs 4 145 24
+side cube_pairs long_vertical_pairs 5 301 52
+side cube_pairs long_vertical_pairs 8 1345 224
+side cube_pairs long_vertical_pairs 15 9451 1582
+log_side P K_bits positive_drift 64 395 59 True
+log_side P K_bits positive_drift 128 779 63 True
+log_side P K_bits positive_drift 256 1547 67 True
+
 checks/test_curve_duplex.py
 arcs windows forward reverse 4 8 13146 9450
 arcs windows forward reverse 11 8 15624 10584

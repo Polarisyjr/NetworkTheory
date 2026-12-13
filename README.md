@@ -1,6 +1,6 @@
 # NetworkTheory · 整理后的分支 `clean`
 
-精确网络流（主要是整数容量有向最大流）的研究仓库。本分支把原来平铺的 route1 仓库和 `TCS_Network/` 下的其他目录按用途分成六个目录。它在 2026-12-13 从 `research/low-slack` 的提交 `ed79355` 分出，文件内容没有改动，只改了位置、相对链接和复核工具的路径。
+精确网络流（主要是整数容量有向最大流）的研究仓库。本分支把原来平铺的 route1 仓库和 `TCS_Network/` 下的其他目录按用途分成六个目录。它在 2026-12-13 从 `research/low-slack` 分出，目前合并到该分支的提交 `d89af28`。笔记和代码的内容没有改动，只改了位置、相对链接和复核工具的路径。
 
 ## 目录
 
@@ -33,8 +33,18 @@ cd holy_grail_polylog && python3 -BS checks/test_random_curve.py
 
 ~~~bash
 python3 -B tools/validate.py            # 链接、索引、公理记录、证书
-python3 -B tools/recheck.py --jobs 8    # 重跑全部 169 个测试并逐行比对 tools/tests.txt
+python3 -B tools/recheck.py --jobs 8    # 重跑全部记录在案的测试并逐行比对 tools/tests.txt
 python3 -B tools/lean.py <带 Mathlib 的 Lake 项目>   # 重放 262 个 Lean 文件
+~~~
+
+## 与研究分支同步
+
+`research/low-slack` 仍在用平铺布局更新。把它的新提交并进来之后，在根目录运行下面的命令：新文件会移进指定目录（默认圣杯目录），失效的相对链接和根文档里的命令会改到新位置。原路线图 README 的改动需要手工并入 `ROADMAP.md`。
+
+~~~bash
+git merge research/low-slack
+python3 -B tools/relink.py holy_grail_polylog
+python3 -B tools/validate.py
 ~~~
 
 ## 怎么读这些材料的可信度

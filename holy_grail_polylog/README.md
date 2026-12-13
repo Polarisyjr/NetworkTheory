@@ -11,7 +11,7 @@
 顶点变量的情形已经闭合，单独放在 [ICML A](../icml_A_box_sdd_qp/README.md)。
 
 **随机分段二次障碍的全局路径。** 全程切换次数的期望为 $O(mP^{3/2})$，缺的是不扫描全图就定位下一次切换。
-[random_curve.md](random_curve.md) · [curve_events.md](curve_events.md) · [curve_locality.md](curve_locality.md) · [curve_tail.md](curve_tail.md) · [curve_batches.md](curve_batches.md) · [curve_batch_bits.md](curve_batch_bits.md) · [curve_variation.md](curve_variation.md) · [curve_time.md](curve_time.md) · [curve_guard.md](curve_guard.md) · [curve_ranges.md](curve_ranges.md) · [curve_online.md](curve_online.md) · [curve_anchor.md](curve_anchor.md) · [curve_chords.md](curve_chords.md) · [curve_packets.md](curve_packets.md) · [curve_duplex.md](curve_duplex.md) · [curve_pair.md](curve_pair.md) · [curve_ladder.md](curve_ladder.md) · [curve_stream.md](curve_stream.md) · [curve_frame.md](curve_frame.md) · [curve_separator.md](curve_separator.md) · [curve_skew.md](curve_skew.md)
+[random_curve.md](random_curve.md) · [curve_events.md](curve_events.md) · [curve_locality.md](curve_locality.md) · [curve_tail.md](curve_tail.md) · [curve_batches.md](curve_batches.md) · [curve_batch_bits.md](curve_batch_bits.md) · [curve_variation.md](curve_variation.md) · [curve_time.md](curve_time.md) · [curve_guard.md](curve_guard.md) · [curve_ranges.md](curve_ranges.md) · [curve_online.md](curve_online.md) · [curve_anchor.md](curve_anchor.md) · [curve_chords.md](curve_chords.md) · [curve_packets.md](curve_packets.md) · [curve_duplex.md](curve_duplex.md) · [curve_pair.md](curve_pair.md) · [curve_ladder.md](curve_ladder.md) · [curve_stream.md](curve_stream.md) · [curve_frame.md](curve_frame.md) · [curve_separator.md](curve_separator.md) · [curve_skew.md](curve_skew.md) · [curve_draw.md](curve_draw.md) · [curve_draw_barrier.md](curve_draw_barrier.md)
 
 **共享游走的打包与单阈值最短路。** 已收束，重遇有向减边最短路的维护成本。
 [walk_pack.md](walk_pack.md) · [walk_trees.md](walk_trees.md) · [walk_labels.md](walk_labels.md) · [walk_gap.md](walk_gap.md) · [walk_slots.md](walk_slots.md) · [walk_height.md](walk_height.md) · [walk_regions.md](walk_regions.md) · [walk_waves.md](walk_waves.md) · [walk_meet.md](walk_meet.md)
@@ -27,4 +27,4 @@
 
 ## 状态
 
-本目录没有 Lean 证明。`checks/` 里一部分是有理数精确检查，一部分是需要 NumPy 的浮点诊断，后者的运行方式见[复核说明](../reproduce.md)。约定的试金石是单位容量三维网格子图。上游分支 `research/low-slack` 仍在更新，本目录对应提交 `ed79355`。
+本目录没有 Lean 证明。`checks/` 里一部分是有理数精确检查，一部分是需要 NumPy 的浮点诊断，后者的运行方式见[复核说明](../reproduce.md)。约定的试金石是单位容量三维网格子图。上游分支 `research/low-slack` 仍在更新，本目录目前对应它的提交 `d89af28`，同步方法见[仓库入口](../README.md)。

@@ -594,3 +594,5 @@ tools/run maxflow_single_chain/checks/chain_last.py --triangle
 运行 `tools/run holy_grail_polylog/checks/test_curve_separator.py` 核对[边界能量](holy_grail_polylog/curve_separator.md)的持久化表和全部二进区间。末三列为访问的结点数、剪枝次数和返回的叶子数。
 
 运行 `tools/run holy_grail_polylog/checks/test_curve_skew.py` 核对[基本环和基本割](holy_grail_polylog/curve_skew.md)的静态选树、质量平衡及下降量。运行 `OPENBLAS_NUM_THREADS=1 PYFLAGS=-Bu tools/run holy_grail_polylog/checks/curve_skew_grid.py` 对照[整面供需连续试验](holy_grail_polylog/evidence/curve_skew_grid.txt)。使用浮点回溯和启发式重建，最后一列为已验收的流割值。
+
+运行 `tools/run holy_grail_polylog/checks/test_curve_draw.py` 逐项检查[直接抽样](holy_grail_polylog/curve_draw.md)的条件期望和单边换树。运行 `tools/run holy_grail_polylog/checks/test_curve_draw_barrier.py` 核对[分档反例](holy_grail_polylog/curve_draw_barrier.md)的两侧根、路径及大参数不等式。运行 `OPENBLAS_NUM_THREADS=1 PYFLAGS=-Bu tools/run holy_grail_polylog/checks/curve_draw_grid.py` 对照[无回溯连续试验](holy_grail_polylog/evidence/curve_draw_grid.txt)。最后三列为最大残差、定期抽查的权重比最大值及整数流割值。
