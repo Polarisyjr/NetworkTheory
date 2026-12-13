@@ -553,6 +553,21 @@ iid 2048 2048 65587 39239 39239 2 410 10209
 iid 4096 256 97996 50049 50049 2 21 2288
 selected chords, disjoint directed cycles, used edges 512 512 3069
 
+checks/test_curve_router.py
+grid initial rollback cap 56 0 224
+grid 56 (56, 0, 4, 372) (50, 2, 5, 351) (5, 11, 1, 31)
+fresh chords, disjoint cycles, covered abstract edges 27 3 23
+grid 164 (164, 0, 10, 2350) (136, 6, 8, 1940) (5, 24, 1, 79)
+fresh chords, disjoint cycles, covered abstract edges 84 7 80
+grid initial rollback cap 388 0 1552
+grid 388 (388, 0, 12, 8184) (339, 8, 8, 6818) (6, 39, 1, 139)
+fresh chords, disjoint cycles, covered abstract edges 203 6 161
+prefix sums versus all middle words 5332
+rotating refresh, maximum missed credit in units of 1/N 7 2048
+iid initial minimum 256 2 1
+iid 256 (256, 0, 7, 4639) (209, 7, 7, 4057) (4, 24, 1, 84)
+fresh chords, disjoint cycles, covered abstract edges 126 5 104
+
 checks/test_curve_separator.py
 grid 3 intervals 31 dense 1798 visited pruned emitted 605 238 80
 grid 4 intervals 31 dense 5146 visited pruned emitted 1779 689 216
