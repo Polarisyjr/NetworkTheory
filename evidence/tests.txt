@@ -298,6 +298,32 @@ checks/test_curve_chords.py
 L seed P edits chords logit_reports 3 126 17 58 1711 0
 L seed P edits chords logit_reports 3 451 17 52 1378 0
 
+checks/test_curve_correlated.py
+wedge joins, outer suffix law and large integer layouts OK
+labels size mode wedges candidates paths buckets kept covered
+56 1 blind 332 61 42 3 2 16
+grid nonempty 3
+56 1 joint 1148 823 103 17 3 24
+grid nonempty 7
+164 1 blind 1898 2704 647 24 5 40
+grid nonempty 7
+164 1 joint 10504 83541 807 49 7 56
+grid nonempty 10
+744 1 blind 13814 2239 1644 166 35 280
+grid nonempty 46
+744 1 joint 102674 126186 5324 957 44 352
+grid nonempty 60
+2048 1 blind 10035 377 360 0 0 0
+2048 1 joint 32559 4124 1843 32 25 200
+8192 1 blind 94874 2161 2061 7 7 56
+8192 1 joint 524849 65506 21836 827 243 1944
+8192 4 blind 26311 2542 2125 206 41 698
+8192 4 joint 261671 260204 10595 1882 71 1171
+blocks 512 blind [(1, 12150, 2248, 1622), (0, 0, 0, 0)] 0 0 0
+blocks 512 joint [(1, 200584, 613096, 5309), (32, 4125, 4330, 395)] 13 6 192
+blocks 2048 blind [(1, 41147, 811, 778)] 6 4 32
+blocks 2048 joint [(1, 589167, 165729, 14470)] 256 98 784
+
 checks/test_curve_detours.py
 L virtual physical moves changes due peak 4 136 135 720 199 71 5
 L virtual physical moves changes due peak 4 136 132 660 177 63 5
@@ -368,6 +394,11 @@ d P guaranteed slack exponent 1152 4643 384
 
 checks/test_curve_locality.py
 rational propagation cases, local steps, excursions 120 720 120
+
+checks/test_curve_lookahead.py
+residue windows and terminal boundary OK
+conditional hit 3/4
+conditional cutoff comparisons 7488 excluded shared chains 14
 
 checks/test_curve_online.py
 all order two matrices and streams 256 512 1024
