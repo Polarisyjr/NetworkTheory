@@ -99,6 +99,11 @@ path length, nonempty screen rounds 1024 9
 same-step sequential trials and max new 29 38
 mixed systems, marked rows 20 110
 
+checks/test_barrier_true_tail.py
+chain, promotions, severe, with remaining tail 32 2 2 1
+chain, promotions, severe, with remaining tail 128 5 5 4
+chain, promotions, severe, with remaining tail 512 15 15 14
+
 checks/test_barrier_voltage.py
 rational systems, voltage pairs 120 896
 signed-only cycles, root chain screens 5 6

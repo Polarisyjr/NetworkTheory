@@ -536,3 +536,5 @@ python3 -BS checks/chain_last.py --triangle
 运行 `python3 -BS checks/test_barrier_patches.py` 核对[跨块电流](barrier_patches.md)的投影、收缩、自环和分层。32 个有理数图的 520 种限制均直接计算矩阵，另测三组带权环。`increased diagonals` 计存在至少一条边对角元增大的限制数。
 
 运行 `python3 -BS checks/test_barrier_boundary.py` 核对[真实终点的重试界](barrier_true_tail.md)和[边界净注入](barrier_boundary.md)。另以整数缩放检查两角向均匀分布的流。可选用 NumPy 运行 `OPENBLAS_NUM_THREADS=1 python3 -Bu checks/barrier_patch_grid.py` 重放[三维网格记录](evidence/barrier_patch_grid.txt)。`rank` 是分块投影差的秩，`mixed_squares` 计跨块单位方格，最后一列计贪心取出的边不相交方格。
+
+运行 `python3 -BS checks/test_barrier_true_tail.py`，在[串联下界](barrier_chain.md)上浮点重放每轮选边，独立对照[真实尾部势](barrier_true_tail.md)。末列计更换后仍有遗漏真实远边的轮数。
