@@ -702,3 +702,5 @@ python3 -BS checks/chain_last.py --triangle
 运行 `python3 -BS checks/test_curve_reuse.py` 检查[同色路径共用中间图](curve_reuse.md)的重叠计数、按组与逐路搜索、私有坐标独立性、超限和两遍重放。手工输入分别验收全色供货和部分供货下的原边简单环。
 
 运行 `python3 -BS checks/test_curve_midpoint_bits.py` 检查[末层的隐藏位](curve_midpoint_bits.md)的右半程重叠、末编号互异、清单编码和按隐藏字查询的索引。运行 `python3 -BS checks/test_curve_color_routes.py` 比较[平衡请求](curve_color_routes.md)的两种路径表，检查在线改路、长序列中的批次替换、截断失败以及原始有向边上的简单环。
+
+运行 `python3 -BS checks/test_curve_frontier.py` 检查[半程负载](curve_frontier.md)的一层高阶矩、双向逐层计数及无截断列表。运行 `python3 -BS checks/test_curve_separated.py` 核对[两侧计算](curve_separated.md)的八次单位根、四阶换接、方差、隐藏字直和及按实际键动态合并。

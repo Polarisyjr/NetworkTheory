@@ -486,6 +486,12 @@ checks/test_curve_frame.py
 fork arcs 17 63 257 1025
 mixed grid actions rows 521
 
+checks/test_curve_frontier.py
+exact one-step first and high moments 24
+points, queries, full paths, peak endpoint multiplicity, max output 32 512 110 3 5
+points, queries, full paths, peak endpoint multiplicity, max output 128 512 347 13 32
+points, queries, full paths, peak endpoint multiplicity, max output 768 12288 6238 8 21
+
 checks/test_curve_guard.py
 exact inserts, reused signed measurements 523
 one-sided nearest gap, largest unmasked displacement ratio 604462909807314587353088
@@ -746,6 +752,15 @@ fold queries, actual, freely reduced 59 989 781
 fold gates, distinct arms, box cycles, covered circle points 196608 28675 25 401
 original input 4096 [('arm_cycles', 28), ('bag_cycles', 32), ('bags', 12194), ('boxes', 128), ('gates', 196608), ('queries', 61)]
 simple cycles, actual coverage, max length 28 676 38
+
+checks/test_curve_separated.py
+eighth roots 64
+routes, fourth mean, disjoint switches, variance 8 64 8 2376
+centered moments checked for word sizes 2 3 4
+V, public, true, input rows, updates, norm 2 803 402 2403 111 (739, -16, 0, 16)
+V, public, true, input rows, updates, norm 4 1713 402 2403 211 (1627, 9, 0, -9)
+V, public, true, input rows, updates, norm 8 3392 402 2403 173 (3296, 96, 0, -96)
+V, public, true, input rows, updates, norm 16 6739 402 2403 157 (6687, 151, 0, -151)
 
 checks/test_curve_separator.py
 grid 3 intervals 31 dense 1798 visited pruned emitted 605 238 80

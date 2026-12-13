@@ -24,7 +24,7 @@ def draw(n,pairs,bits,h,shifts):
     return trials
 
 
-def eager(n,pairs,bits,h,trials,hidden,low,cap):
+def eager(n,pairs,bits,h,trials,hidden,low,cap=None):
     """One coarse target per request point. Compile all high words at once."""
     visible = 1<<(bits-hidden)
     table = defaultdict(list)
@@ -77,25 +77,27 @@ class Lazy:
             tables = [list(join(l,r,c)) for l,r in zip(tables[::2],tables[1::2])]
         assert not tables
 
-    def query(self,x,c,cap,work):
+    def query(self,x,c,cap=None,work=None):
         y,e = self.last[x]
         rows = [(y,(e,None))]
         for adj in self.backward:
             more = []
             for z,path in rows:
                 for u,j in adj.get(z,()):
-                    work -= 1
-                    if work<0:
-                        return []
+                    if work is not None:
+                        work -= 1
+                        if work<0:
+                            return []
                     more.append((u,(j,path)))
             rows = more
         for bits,bucket in zip(self.cuts[1:],self.parts):
             more = []
             for z,path in rows:
                 for u,left in bucket.get((z,(c^self.shift)%(1<<bits)),()):
-                    work -= 1
-                    if work<0:
-                        return []
+                    if work is not None:
+                        work -= 1
+                        if work<0:
+                            return []
                     more.append((u,(left,path)))
             rows = more
         return sorted(tuple(flatten(p)) for u,p in rows)[:cap]
