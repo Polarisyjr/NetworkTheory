@@ -694,3 +694,5 @@ python3 -BS checks/chain_last.py --triangle
 运行 `python3 -BS checks/test_curve_fold.py` 核对[共享游走表](curve_fold.md)的置换矩与配对交换、正则性、固定点、逐槽引用重数、变留点比例的均分、完整游走分段计费、带符号和绝对用量、自适应置换及圆周上的点不交环。程序按有方向的匹配端口统计，抽样后再展开盒内区间。
 
 运行 `python3 -BS checks/test_curve_seam.py` 核对[跨记录提取短环](curve_seam.md)的原路抵消、窗口支撑、森林分隔与两段重接、有限条件概率，以及从独立端点输入到真实原边的还原。
+
+运行 `python3 -BS checks/test_curve_suffix.py` 检查[端点未公开部分](curve_suffix.md)的加权森林分隔、第二端相遇概率、组内替换、整组抽稀、偏移消息、两次配对和指定点对连树。手选参数包括一次求路失败，成功结果在原边编号上验收。

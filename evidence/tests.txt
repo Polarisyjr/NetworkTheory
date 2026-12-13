@@ -788,6 +788,16 @@ iid 16384 17 2 2 1 0 [(1, 292922, 16610, 37, 612), (2, 590857, 17398, 75, 1241),
 checks/test_curve_stream.py
 trials samples clips flow_reads dual_reads 8 416336 5 128 128
 
+checks/test_curve_suffix.py
+weighted cuts, removed 900 25041
+two unknown endpoints, exact cases 1964
+public rows, pairs, groups 32 16 8
+thin survivors [[100, 101, 103], [104, 105, 107]]
+offset advice, cycles, coverage, max length (29, 112, 5)
+pair 4096 [('colors', 1), ('records', 254), ('rows', 510)] (4, 60, 17)
+group 1024 [] (0, 0, 0)
+group 1024 [('colors', 2), ('records', 4), ('rows', 128)] (1, 12, 12)
+
 checks/test_curve_switch.py
 all selector settings 84 84
 tree cuts 110950 separated gaps 1266
