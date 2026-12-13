@@ -385,6 +385,10 @@ checks/test_curve_time.py
 nine updates, mixed signs, three aggregate solves 80 80
 prefix brackets, failed endpoints 2000 1770
 
+checks/test_curve_verify.py
+seed edges L checks 126 28 78 pass linear mass skew coverage
+seed edges L checks 130 28 90 pass linear mass skew coverage
+
 checks/test_cut_batches.py
 load scale, calls, fractional steps [(4, 2, 0), (16, 5, 4), (16, 2, 0), (2, 2, 0), (8, 5, 4), (8, 2, 0)]
 cut batches [('band', 3), ('cuts', 480), ('fractional', 25), ('largest_child', 25), ('max_calls', 9), ('scaled', 36)]
