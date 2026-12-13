@@ -698,3 +698,5 @@ python3 -BS checks/chain_last.py --triangle
 运行 `python3 -BS checks/test_curve_suffix.py` 检查[端点未公开部分](curve_suffix.md)的加权森林分隔、第二端相遇概率、组内替换、整组抽稀、偏移消息、两次配对和指定点对连树。手选参数包括一次求路失败，成功结果在原边编号上验收。
 
 运行 `python3 -BS checks/test_curve_monochrome.py` 复核[同色连树](curve_monochrome.md)的整数配额、末层相遇、四端计费、真实路径、各虚拟位置的负载和独立端点图上的原边还原。小样本包含一次零步游走导致的配额失败。
+
+运行 `python3 -BS checks/test_curve_reuse.py` 检查[同色路径共用中间图](curve_reuse.md)的重叠计数、按组与逐路搜索、私有坐标独立性、超限和两遍重放。手工输入分别验收全色供货和部分供货下的原边简单环。

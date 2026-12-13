@@ -683,6 +683,15 @@ iid 2048 2048 65587 39239 39239 2 410 10209
 iid 4096 256 97996 50049 50049 2 21 2288
 selected chords, disjoint directed cycles, used edges 512 512 3069
 
+checks/test_curve_reuse.py
+seam rank cases, ordinary and pinned twice 191 63
+full enumeration 4724
+private assignments 16
+rounds, output, distinct IDs, max reuse 8 1024 4152 32
+colors after six rounds 6
+hand-built input (71680, 8, 89, 2, 2) 1 11
+hand-built input (18432, 6, 31, 2, 2) 1 13
+
 checks/test_curve_ring_batch.py
 connected, gains and tree contractions 9726 976
 disjoint triples and connected triples 10404 5994
