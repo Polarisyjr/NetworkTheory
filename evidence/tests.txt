@@ -852,6 +852,16 @@ checks/test_curve_slices_grid.py
 L ordinary tensors boxes columns 2 12 112 372 26
 L ordinary tensors boxes columns 4 136 1216 45120 274
 
+checks/test_curve_slot_probes.py
+two-label masks, linked pairs, lost pairs 4096 1046 29674
+invisible swaps, flipped root 16 0
+nonempty parity graphs 1023
+global affine readout sizes 21
+n d and (bits, extra parts, errors) 96 3 [(3, 1497, 321), (5, 311, 130), (13, 0, 0)]
+n d and (bits, extra parts, errors) 768 4 [(4, 13524, 1654), (6, 3205, 590), (14, 3, 0)]
+n d and (bits, extra parts, errors) 2048 5 [(5, 33694, 5986), (7, 5689, 1640), (15, 2, 2)]
+queries, trails, covered 19 20 160
+
 checks/test_curve_split.py
 L symmetric swaps common cycles cuts 3 0 30 29 19 10
 L symmetric swaps common cycles cuts 3 1 33 27 0 0
