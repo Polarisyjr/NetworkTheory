@@ -309,6 +309,14 @@ grid power N ceil(D/Z) visits cycles cuts 3 544 58 8 12 0 3
 grid power N ceil(D/Z) visits cycles cuts 3 24 58 1 20 1 0
 grid power N ceil(D/Z) visits cycles cuts 4 24 166 1 21 4 1
 
+checks/test_curve_split.py
+L symmetric swaps common cycles cuts 3 0 30 29 19 10
+L symmetric swaps common cycles cuts 3 1 33 27 0 0
+L symmetric swaps common cycles cuts 4 0 50 82 49 33
+L symmetric swaps common cycles cuts 4 1 59 81 0 0
+L symmetric swaps common cycles cuts 5 0 99 192 119 75
+L symmetric swaps common cycles cuts 5 1 106 178 0 0
+
 checks/test_curve_stream.py
 trials samples clips flow_reads dual_reads 8 416336 5 128 128
 

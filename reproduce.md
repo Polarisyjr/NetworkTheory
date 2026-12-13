@@ -598,3 +598,5 @@ python3 -BS checks/chain_last.py --triangle
 运行 `python3 -BS checks/test_curve_draw.py` 逐项检查[直接抽样](curve_draw.md)的条件期望和单边换树。运行 `python3 -BS checks/test_curve_draw_barrier.py` 核对[分档反例](curve_draw_barrier.md)的两侧根、路径及大参数不等式。运行 `OPENBLAS_NUM_THREADS=1 python3 -Bu checks/curve_draw_grid.py` 对照[无回溯连续试验](evidence/curve_draw_grid.txt)。最后三列为最大残差、定期抽查的权重比最大值及整数流割值。
 
 运行 `python3 -BS checks/test_curve_draw_rails.py` 核对[双轨道下界](curve_draw_rails.md)。前三行按缩小长度逐边构造两面网格并删除指定横档测最短绕路，末四行用精确分数检查证明参数。
+
+运行 `python3 -BS checks/test_curve_split.py` 核对[成对换基](curve_split.md)的有理恒等式、分流与代价。运行 `OPENBLAS_NUM_THREADS=1 python3 -Bu checks/curve_split_grid.py` 对照[整面网格记录](evidence/curve_split_grid.txt)。
