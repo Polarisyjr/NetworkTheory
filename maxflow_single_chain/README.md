@@ -2,7 +2,7 @@
 
 [仓库入口](../README.md) · [路线图](../ROADMAP.md) · [Lean 索引](../index.md)
 
-**声称的结果。** 多项式有界整数容量的有向最大流，期望和高概率时间 $O(n)+m\exp(O(\sqrt{\log m\log\log m}))$，见 [deadline.md](deadline.md)（M139）和 [attempt.md](attempt.md)（M137）。**状态：2026-12-13 做过一轮逐条独立核对，约 230 个证明步骤，没有发现错误（见下）。此前另有两轮由其他模型完成的审计（见本页末尾的 audits 目录）。按仓库所有者的说明，参与核对的共有 Fable、Neon、Astra 三个模型；文件里没有记录各自的署名。结论尚未经领域专家审阅，也未发表，引用时请按"有完整证明、经多轮模型核对、待专家审阅的结果"对待。** 作为对照，目前文献中最好的显式界是 van den Brand 等人（FOCS 2024，arXiv 2407.10830）的随机 $m\,e^{O((\log m)^{3/4}\log\log m)}$。
+**声称的结果。** 多项式有界整数容量的有向最大流，期望和高概率时间 $O(n)+m\exp(O(\sqrt{\log m\log\log m}))$，见 [deadline.md](deadline.md)（M139）和 [attempt.md](attempt.md)（M137）。**状态：2026-12-13 做过一轮逐条独立核对，约 230 个证明步骤，没有发现错误（见下）。此前另有两轮由其他模型完成的审计（见本页末尾的 audits 目录）。按仓库所有者的说明，参与核对的共有 Fable、Neon、Astra 三个模型，其中 `verified_maxflow` 的端到端核验由 Neon 完成；文件里没有记录署名。结论尚未经领域专家审阅，也未发表，引用时请按"有完整证明、经多轮模型核对、待专家审阅的结果"对待。** 作为对照，目前文献中最好的显式界是 van den Brand 等人（FOCS 2024，arXiv 2407.10830）的随机 $m\,e^{O((\log m)^{3/4}\log\log m)}$。
 
 ## 从哪里读
 
@@ -30,7 +30,7 @@
 
 ## audits 目录
 
-- [audits/verified_maxflow/AUDIT_REPORT.md](audits/verified_maxflow/AUDIT_REPORT.md)　另一个代理的端到端核验：四个桥接 Lean 模块和一个独立 Python 求解器。它的 Lean 主定理把整棵执行树的合法性（`DataStructureRealization` 中的 `Valid`）作为假设；30 个测试实例最多 16 个点。原报告引用的 `lean/core` 是 `proofs/` 的只读快照，没有重复收入。
+- [audits/verified_maxflow/AUDIT_REPORT.md](audits/verified_maxflow/AUDIT_REPORT.md)　Neon 完成的端到端核验（署名依仓库所有者的说明，文件本身没有记录）：四个桥接 Lean 模块和一个独立 Python 求解器。它的 Lean 主定理把整棵执行树的合法性（`DataStructureRealization` 中的 `Valid`）作为假设；30 个测试实例最多 16 个点。原报告引用的 `lean/core` 是 `proofs/` 的只读快照，没有重复收入。
 - [audits/AUDIT_M97_M111.md](audits/AUDIT_M97_M111.md)　早期对 M97–M112 的审计报告，文中的相对链接指向当时的平铺布局，在这里不可点击。
 
 这两份是 2026-12-13 那一轮之前、由其他模型独立完成的核对。它们与那一轮在重叠的部分结论一致：转运归约与恢复、对偶势步、有根森林、扩散分解、剪枝、升级博弈都没有发现错误。范围上的区别是：第一份的端到端实例最多 16 个点，第二份针对的是较早的 M97–M112 版本。
