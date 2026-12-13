@@ -632,3 +632,5 @@ python3 -BS checks/chain_last.py --triangle
 运行 `python3 -BS checks/test_curve_pivot_blocks.py` 核对[换档列](curve_pivot_blocks.md)、边界势差、两级能量剪枝和每个操作前缀。
 
 运行 `OPENBLAS_NUM_THREADS=1 python3 -B checks/curve_pivot_grid.py` 在保留代理的三张接线三维网格上数值重放[双侧换档](curve_pivot.md)，需 NumPy。
+
+运行 `python3 -BS checks/test_curve_pivot_sweep.py` 检查[跨换档能量和行和下界](curve_pivot_sweep.md)的二次账、带回弧的全投影、网格嵌入和串并联计算。
