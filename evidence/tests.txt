@@ -330,6 +330,15 @@ checks/test_curve_duplex.py
 arcs windows forward reverse 4 8 13146 9450
 arcs windows forward reverse 11 8 15624 10584
 
+checks/test_curve_forest_pack.py
+grid 3 56 1 6 1
+grid 4 164 7 42 7
+grid 6 744 12 72 12
+iid 512 64 None 9 54 6
+iid 2048 64 (4, 4) 45 452 13
+iid 8192 64 (4, 7) 120 1426 14
+iid 16384 64 None 75 609 10
+
 checks/test_curve_frame.py
 fork arcs 17 63 257 1025
 mixed grid actions rows 521

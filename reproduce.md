@@ -640,3 +640,5 @@ python3 -BS checks/chain_last.py --triangle
 运行 `python3 -BS checks/test_curve_balance_path.py` 核对[固定权重试算](curve_balance_path.md)的投影残差、区间延伸、环流修复和接受拒绝两种情形。另用 `OPENBLAS_NUM_THREADS=1 python3 -B checks/curve_balance_grid.py` 重放[浮点试验](evidence/curve_balance_grid.txt)，需要 NumPy，末端验收整数流割。
 
 运行 `python3 -BS checks/test_curve_balance_ladder.py` 检查[网格急转附例](curve_balance_ladder.md)的单元响应、嵌入和权重。
+
+运行 `python3 -BS checks/test_curve_forest_pack.py` 检查[独立端点图的两条新边闭环](curve_forest_pack.md)，含树枝复用限制、独立端点和网格拉回。
