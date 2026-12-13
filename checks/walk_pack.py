@@ -46,7 +46,7 @@ class Circuit:
 
 
 class Batch:
-    def __init__(self, net, root, audit=False):
+    def __init__(self, net, root, audit=False, *, params=None, carried=None):
         self.net, self.root, self.audit = net,root,audit
         size = len(net.kind)
         depth = max(net.depth)
@@ -56,14 +56,24 @@ class Batch:
         self.L = 4*(b+depth+1)
         self.limit = 1 << self.L
         self.den = power(8*size*self.limit)
+        if params is not None:
+            self.L,self.D,self.den = params
+            self.bits = self.D.bit_length()
+            self.limit = 1 << self.L
+            assert self.D >= 4*(depth+1)
         self.upper = 1+self.L*self.den*sum(c for a,b,c in net.arcs)
         self.parent = [[] for _ in range(size)]
         self.price = []
         for v,ch in enumerate(net.child):
             for j in ch:
                 self.parent[j].append(v)
-            self.price.append(self.quote(v) if ch else 1)
+            if ch:
+                self.price.append(self.quote(v))
+            else:
+                previous = 0 if carried is None else carried[v]
+                self.price.append(1 << (previous//(self.den*net.arcs[v][2])))
         self.used = [0]*size
+        self.carried = carried
         self.charge = [0]*size
         self.stock = [[0,0] for _ in range(size)]
         self.frozen = [[0,0] for _ in range(size)]
@@ -97,9 +107,10 @@ class Batch:
         ch = self.net.child[v]
         if not ch:
             stride = self.den*self.net.arcs[v][2]
-            amt = min(want,stride-self.used[v]%stride)
+            before = self.used[v]+(0 if self.carried is None else self.carried[v])
+            amt = min(want,stride-before%stride)
             self.used[v] += amt
-            if self.used[v]%stride == 0:
+            if (before+amt)%stride == 0:
                 self.double(v)
             self.charge[v] += amt*start
         else:
@@ -134,11 +145,13 @@ class Batch:
         assert amt == want or self.price[v] > start
         return amt
 
-    def run(self):
+    def run(self, ceiling=None):
         s,t = self.net.end[self.root]
         assert s != t
         m = len(self.net.arcs)
-        while self.price[self.root]<self.limit:
+        if ceiling is None:
+            ceiling = self.limit
+        while self.price[self.root]<ceiling:
             self.take(self.root,self.upper)
             if self.audit:
                 assert sum(self.charge[:m]) <= 2*self.charge[self.root]+self.den

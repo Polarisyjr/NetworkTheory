@@ -745,5 +745,17 @@ repeated edge, sibling repricings 23 calls 3483
 nested repetition 64 calls 69193
 exact against all cuts 15 total batches 25 max batches 7
 
+checks/test_walk_trees.py
+both price schedules vs all cuts 4
+three bundles 4 4
+three bundles 8 8
+three bundles 16 15
+face grid 2 0 4 1 1
+face grid 2 3 4 1 1
+face grid 3 0 9 4 4
+face grid 3 3 6 3 3
+face grid 4 0 16 4 4
+face grid 4 3 10 3 3
+
 checks/test_witness.py
 adaptive split/delete traces 32 [('appeared', 5032), ('charge', 33), ('cuts', 7424), ('promoted', 3934), ('repair', 32), ('tokens', 2363)]

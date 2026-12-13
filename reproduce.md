@@ -544,3 +544,5 @@ python3 -BS checks/chain_last.py --triangle
 运行 `python3 -BS checks/test_barrier_primal.py` 复核[原变量全局筛选](barrier_primal.md)。检查有符号双层消元、梯形图方格及聚合叶路径。末列为真实解末端归一化位移向下取整。
 
 运行 `python3 -BS checks/test_walk_pack.py` 复核[共享游走电路](walk_pack.md)。用整数价格与份数检查库存、重复用边、前缀开销以及残量图上的舍入。小图的真实缺口逐批用枚举割独立计算。
+
+运行 `python3 -BS checks/test_walk_trees.py` 检查[按价补充游走](walk_trees.md)的两种门槛、三段串联重建和整面供需网格。`face grid` 各列为边长、删边种子（零为完整图）、整数流值、整数增广批次、总建电路次数。
