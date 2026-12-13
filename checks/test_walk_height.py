@@ -50,21 +50,10 @@ def traps(k):
           k,guess,old[3][2],new[3][2],new[3][5])
 
 
-def resets(k):
-    # Check the constants on the full family without allocating all its leaves.
+def instance(k):
     ell = k.bit_length()-1
-    assert k==1<<ell
     r,h = ell+12,ell+11
-    leaves = (1<<26)*k*(1+ell)**2
-    m = k*2*(r+h+leaves)
-    H = power(16*m)
-    K = power(16*k*h*H.bit_length())
-    P = H*K//(16*m)
     D = 1<<h
-    assert K<=power(m) and H>24*P*D and P>=1
-    assert 8*(leaves+2*m)<64*k*leaves and 4*h>=3*r
-
-    # Only the high-price segment. Here the leaf count and H are smaller.
     leaves = 2*r+2*h
     width = 1+r+h+leaves
     n = 2+k*width
@@ -84,6 +73,25 @@ def resets(k):
             a.extend([(v,b,1),(b,v,1)])
             prices.extend([1,1])
             expected.extend([0,0])
+    return n,a,prices,expected
+
+
+def resets(k):
+    # Check the constants on the full family without allocating all its leaves.
+    ell = k.bit_length()-1
+    assert k==1<<ell
+    r,h = ell+12,ell+11
+    leaves = (1<<26)*k*(1+ell)**2
+    m = k*2*(r+h+leaves)
+    H = power(16*m)
+    K = power(16*k*h*H.bit_length())
+    P = H*K//(16*m)
+    D = 1<<h
+    assert K<=power(m) and H>24*P*D and P>=1
+    assert 8*(leaves+2*m)<64*k*leaves and 4*h>=3*r
+
+    # Only the high-price segment. Here the leaf count and H are smaller.
+    n,a,prices,expected = instance(k)
     y,x,z,stats,d,p = run(n,a,0,1,32*D,prices)
     assert x==k*h and stats[-1]==k and stats[2]>=k*len(a)
     assert y==expected

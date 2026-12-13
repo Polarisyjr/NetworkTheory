@@ -554,3 +554,5 @@ python3 -BS checks/chain_last.py --triangle
 运行 `python3 -BS checks/test_walk_slots.py` 复核[跨层容量共享](walk_slots.md)。350 个含重边和自环的小图样本用枚举割验收。整面供需网格给出边长、删边种子、整数最大流值和各批接受的预算。最后三行比较连接弧优先和出口优先时首次接受的预算。
 
 运行 `python3 -BS checks/test_walk_height.py` 复核[单标号更新](walk_height.md)。500 张小图枚举割，另核对单点更新、启用全图重算、缩小的高价快照和统一初价重放。`face grid` 给出边长、删边种子、流值、整数批数、全程过期刷新次数、单次试验中一条弧的最大刷新次数和全程额外重算次数。
+
+运行 `python3 -BS checks/test_walk_regions.py` 检查[局部重算](walk_regions.md)。前两组分别用普通初价和出口分组初价，第三组按价格和外部标号独立切分时间。`branches` 统计缩小高价快照的支路数、弧数、总刷新、计数事件、旧版本刷新、重算体积和根重算次数。`face grid` 统计网格边长、删边种子、整数流值、整数批数、总刷新、重算体积和根重算次数。

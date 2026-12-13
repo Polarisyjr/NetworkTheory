@@ -792,6 +792,27 @@ repeated edge, sibling repricings 23 calls 3483
 nested repetition 64 calls 69193
 exact against all cuts 15 total batches 25 max batches 7
 
+checks/test_walk_regions.py
+enumerated cuts, local repairs, paid, masked, work, root 320 438 4258 1041 6084 27
+seeded partitions vs all cuts 168
+random trees, paid, masked, greedy cover, repairs, root 24 3182 1348 11229 739 51
+branches, arcs, stale, paid, masked, work, root 2 300 904 702 202 2568 0
+branches, arcs, stale, paid, masked, work, root 4 648 1928 1516 412 5584 0
+branches, arcs, stale, paid, masked, work, root 8 1392 4168 3256 912 11944 0
+branches, arcs, stale, paid, masked, work, root 16 2976 8912 6960 1952 25776 0
+branches, arcs, stale, paid, masked, work, root 32 6336 19072 14816 4256 55232 0
+branches, arcs, stale, paid, masked, work, root 64 13440 40448 31424 9024 118400 0
+face grid 3 0 9 1 0 0 0
+face grid 3 3 6 2 75 0 0
+face grid 4 0 16 1 0 0 0
+face grid 4 3 10 3 115 23 0
+face grid 6 0 36 3 1297 213 0
+face grid 6 3 16 2 1720 2346 0
+face grid 8 0 64 4 6371 4467 0
+face grid 8 3 31 4 18628 57964 0
+face grid 10 0 100 5 24622 38302 0
+face grid 10 3 41 5 30880 92998 0
+
 checks/test_walk_slots.py
 enumerated cuts 350 cycle pushes at sampled budgets 8526
 face grid 3 0 9 [1, 1, 1, 2, 2, 8]
