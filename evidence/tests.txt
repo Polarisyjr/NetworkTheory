@@ -270,6 +270,21 @@ dyadic snapshots, endpoint sign changes 72 28
 checks/test_curve_batches.py
 exact gradient transfers, projection envelopes and perturbations 120
 
+checks/test_curve_block_stream.py
+grid 388 328 10 80 11
+grid 744 723 45 272 27
+grid 1244 1301 112 736 64
+open and circular shared-layer masks OK
+junction masks 3522
+18 exact lists, largest group/full tables 1259 4461
+group/full 11 4 2357 8619
+group/full 13 5 9169 33759
+group/full 13 3 9137 67207
+iid 256 2 16 367 16743 23 7 112
+iid 1024 2 16 1238 68070 65 36 576
+iid 4096 2 16 4418 295481 251 157 2512
+iid 16384 3 24 17450 2389323 539 356 8544
+
 checks/test_curve_boxes.py
 L missing ordinary trials peak_row 2 0 12 6 4
 L missing ordinary trials peak_row 4 6 130 8 26
