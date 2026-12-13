@@ -704,3 +704,5 @@ python3 -BS checks/chain_last.py --triangle
 运行 `python3 -BS checks/test_curve_midpoint_bits.py` 检查[末层的隐藏位](curve_midpoint_bits.md)的右半程重叠、末编号互异、清单编码和按隐藏字查询的索引。运行 `python3 -BS checks/test_curve_color_routes.py` 比较[平衡请求](curve_color_routes.md)的两种路径表，检查在线改路、长序列中的批次替换、截断失败以及原始有向边上的简单环。
 
 运行 `python3 -BS checks/test_curve_frontier.py` 检查[半程负载](curve_frontier.md)的一层高阶矩、双向逐层计数及无截断列表。运行 `python3 -BS checks/test_curve_separated.py` 核对[两侧计算](curve_separated.md)的八次单位根、四阶换接、方差、隐藏字直和及按实际键动态合并。
+
+运行 `python3 -BS checks/test_curve_edge_load.py` 检查[内部边负载](curve_edge_load.md)的逐层记录数、拼接新位、单编号增量替换与极大打包。每次改动后全量重建对照。

@@ -449,6 +449,12 @@ checks/test_curve_duplex.py
 arcs windows forward reverse 4 8 13146 9450
 arcs windows forward reverse 11 8 15624 10584
 
+checks/test_curve_edge_load.py
+n, edits, initial/final, before/after new bits, touched by level 32 8 38 29 125 62 [16, 25, 40, 25]
+n, edits, initial/final, before/after new bits, touched by level 256 16 136 107 553 133 [78, 100, 50, 29]
+n, edits, initial/final, before/after new bits, touched by level 256 16 141 100 1168 235 [87, 93, 138, 45]
+n, edits, initial/final, before/after new bits, touched by level 512 32 493 349 2148 502 [137, 157, 185, 133, 170]
+
 checks/test_curve_endpoint_rank.py
 bucket assignments per matrix 729 matrices 3
 endpoint path expansions 48
