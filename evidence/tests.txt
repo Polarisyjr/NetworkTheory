@@ -218,6 +218,9 @@ dimension, children, block, two gaps 8 16 256 20 18
 vertices, edges before and after coalescing 256 32768 16384
 singleton ratios at depths 1..6 8 64 512 4096 32768 262144
 
+checks/test_curve_batches.py
+exact gradient transfers, projection envelopes and perturbations 120
+
 checks/test_curve_locality.py
 rational propagation cases, local steps, excursions 120 720 120
 
