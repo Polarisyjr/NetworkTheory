@@ -313,6 +313,33 @@ checks/test_curve_chords.py
 L seed P edits chords logit_reports 3 126 17 58 1711 0
 L seed P edits chords logit_reports 3 451 17 52 1378 0
 
+checks/test_curve_chrono.py
+forest 56 0 False 132 28 11 1 27
+forest 164 0 False 384 56 22 2 54
+forest 744 0 False 1702 128 54 0 128
+timestamp/sign cases, deepest level 201448 3
+forced descent False 1024 10
+forced descent True 144 10
+hits with adaptive second partition 48 256
+forest 32 0 False 106 27 10 6 21
+forest 32 2 False 106 27 10 15 12
+forest 32 11 False 109 28 9 13 15
+forest 32 0 True 112 32 7 5 27
+forest 32 2 True 112 32 7 14 18
+forest 32 11 True 112 32 7 8 24
+forest 128 0 False 431 61 20 1 60
+forest 128 2 False 431 61 20 19 42
+forest 128 11 False 431 61 20 34 27
+forest 128 0 True 437 76 14 10 66
+forest 128 2 True 437 76 14 31 45
+forest 128 11 True 437 76 14 33 43
+forest 256 0 False 852 75 33 4 71
+forest 256 2 False 852 75 33 25 50
+forest 256 11 False 852 75 33 51 24
+forest 256 0 True 876 110 25 11 99
+forest 256 2 True 876 110 25 48 62
+forest 256 11 True 876 110 25 66 44
+
 checks/test_curve_correlated.py
 wedge joins, outer suffix law and large integer layouts OK
 labels size mode wedges candidates paths buckets kept covered

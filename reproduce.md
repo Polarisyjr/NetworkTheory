@@ -660,3 +660,5 @@ python3 -BS checks/chain_last.py --triangle
 运行 `python3 -BS checks/test_curve_replay.py` 检查[隐藏终点的消息界](curve_replay.md)中只凭入选槽的终点重放扫描，并枚举自适应选表时可覆盖的终点向量。
 
 运行 `python3 -BS checks/test_curve_block_stream.py` 检查[分组找环](curve_block_stream.md)的开放区间和闭迹计数、分岔增量、贪心平方和、与完整表的逐编号对照、超限退出和网格拉回。
+
+运行 `python3 -BS checks/test_curve_chrono.py` 检查[前缀森林](curve_chrono.md)的时间戳分裂、前缀快照和逐环收费。测试另构造两种强制十层分裂，并保留第一端排序和冗余边。
