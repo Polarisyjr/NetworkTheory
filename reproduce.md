@@ -706,3 +706,5 @@ python3 -BS checks/chain_last.py --triangle
 运行 `python3 -BS checks/test_curve_frontier.py` 检查[半程负载](curve_frontier.md)的一层高阶矩、双向逐层计数及无截断列表。运行 `python3 -BS checks/test_curve_separated.py` 核对[两侧计算](curve_separated.md)的八次单位根、四阶换接、方差、隐藏字直和及按实际键动态合并。
 
 运行 `python3 -BS checks/test_curve_edge_load.py` 检查[内部边负载](curve_edge_load.md)的逐层记录数、拼接新位、单编号增量替换与极大打包。每次改动后全量重建对照。
+
+运行 `python3 -BS checks/test_curve_one_bit.py` 检查[中间编号预测](curve_one_bit.md)的有限密度和重抽期望、圆周重叠、分桶查询、可见路径恢复与真实简单环。慢速预测器按首编号单独传播计数，解码器看不到完整候选表。

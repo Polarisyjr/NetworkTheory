@@ -595,6 +595,16 @@ physical projected steps, pieces, kept 3391 10 1
 end to end 0 {} 0 0
 end to end 18 (36864, 512, 19, 1, 1) 1 10
 
+checks/test_curve_one_bit.py
+exact graphs, score, energy, overlap, erased expectation 4096 11/16 810757675/2147483648 1 276311/1048576
+checked circular overlap sets 8 127
+checked circular overlap sets 16 32767
+n, oracle calls, candidates, visible, packed, simple cycles, covered 16 1336 0 0 0 0 0
+n, oracle calls, candidates, visible, packed, simple cycles, covered 16 2456 0 0 0 0 0
+n, oracle calls, candidates, visible, packed, simple cycles, covered 16 340 7 0 0 0 0
+n, oracle calls, candidates, visible, packed, simple cycles, covered 16 3576 7 1 1 2 8
+n, oracle calls, candidates, visible, packed, simple cycles, covered 128 1876 118 3 2 3 32
+
 checks/test_curve_online.py
 all order two matrices and streams 256 512 1024
 larger streams, changes, distinct output queries 24 371 750
