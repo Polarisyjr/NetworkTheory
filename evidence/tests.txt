@@ -451,6 +451,19 @@ checks/test_curve_feature.py
 disjoint families and closed paths [(736, 36), (629, 33), (384, 32)]
 closed-only and full energy 4 16
 
+checks/test_curve_fold.py
+integer plans 4096
+pair swap means, last size and trials 9 945
+bucket sizes, permutations (1, 2) 6
+bucket sizes, permutations (2, 2, 1) 120
+bucket sizes, permutations (3, 1, 2) 720
+bucket sizes, permutations (7,) 5040
+all pairs, absolute and signed 256 6648 1468
+layers and choices [(512, 256, 2, 3), (256, 512, 2, 10), (128, 1024, 4, 20), (64, 2048, 4, 160)]
+adaptive permutation, entries, steps, peak 512 786432 11605 13
+sample, volume cap, simple load, disjoint, coverage 249 82 23 15 1060
+sample, volume cap, simple load, disjoint, coverage 15 102 4 4 495
+
 checks/test_curve_forest_pack.py
 grid 3 56 1 6 1
 grid 4 164 7 42 7
