@@ -630,3 +630,5 @@ python3 -BS checks/chain_last.py --triangle
 运行 `python3 -BS checks/test_curve_pivot.py` 检查[抽样换档](curve_pivot.md)的近似换档、条件期望下降和带覆盖的区间读数。
 
 运行 `python3 -BS checks/test_curve_pivot_blocks.py` 核对[换档列](curve_pivot_blocks.md)、边界势差、两级能量剪枝和每个操作前缀。
+
+运行 `OPENBLAS_NUM_THREADS=1 python3 -B checks/curve_pivot_grid.py` 在保留代理的三张接线三维网格上数值重放[双侧换档](curve_pivot.md)，需 NumPy。
