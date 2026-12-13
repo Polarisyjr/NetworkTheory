@@ -562,3 +562,5 @@ python3 -BS checks/chain_last.py --triangle
 运行 `python3 -BS checks/test_walk_meet.py` 核对[成对起点](walk_meet.md)。测试投影重复、撤流、随机枚举割和最短路审计。`middle face` 与 `auto gates` 在实例参数后列弧数、整数最大流、整数批数、全部猜测中截断距离严格上升的点次与加权体积。
 
 运行 `python3 -BS checks/test_curve_batches.py` 核对[整段筛选](curve_batches.md)的有理数投影和两种补偿。另用 NumPy 运行 `OPENBLAS_NUM_THREADS=1 python3 -Bu checks/curve_batches.py` 重放[整面供需实验](evidence/curve_batches.txt)。末三列为单个通过区间的最大切换数、通过区间的候选总数和包括失败父节点的候选总数。
+
+运行 `python3 -BS checks/test_curve_batch_bits.py` 核对[端点重置](curve_batch_bits.md)。在保留左端符号的干扰下，72 个二进端点逐个与枚举激活集比较。
