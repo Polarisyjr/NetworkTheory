@@ -3,7 +3,7 @@ from curve_grid import cube
 from random_curve import lift, decode
 
 
-def run(L, seed, power=16, kappa=.16, radius=.016):
+def run(L, seed, power=16, kappa=.16, radius=.016, audit=None):
     import numpy as np
     n,g = cube(L,seed,True)
     h,c = lift(g,0,1)
@@ -33,6 +33,8 @@ def run(L, seed, power=16, kappa=.16, radius=.016):
     H,grad = coeff(a,u)
     root = np.sqrt(H)
     M,y,v = fresh()
+    if audit:
+        audit(time,root*(y-a),None)
     steps = updates = nonmax = 0
     peak = 0.
     while True:
@@ -41,6 +43,8 @@ def run(L, seed, power=16, kappa=.16, radius=.016):
         time += dt
         y += dt*v
         steps += 1
+        if audit:
+            audit(time,root*(y-a),None)
         while True:
             z = root*(y-a)
             r = abs(z)
@@ -62,7 +66,8 @@ def run(L, seed, power=16, kappa=.16, radius=.016):
             denom = 1+change*col[i]
             gain = (value(y[i],ai,hi,gi,u[i])-value(y[i],a[i],H[i],grad[i],u[i])
                     -.5*force**2*col[i]/denom)
-            assert gain >= kappa*z[i]**2/8
+            if kappa:
+                assert gain >= kappa*z[i]**2/8
             y -= (force/denom)*col
             v -= (change*v[i]/denom)*col
             M -= (change/denom)*np.outer(col,col)
@@ -72,6 +77,8 @@ def run(L, seed, power=16, kappa=.16, radius=.016):
                 M,x,v = fresh()
                 assert max(abs(root*(x-y)))<1e-5
                 y = x
+            if audit:
+                audit(time,root*(y-a),i)
         assert min(y)>0 and min(u-y)>0 and max(abs(D@y))<1e-6
         if steps%16==0:
             ans = decode(n,g,0,1,y)

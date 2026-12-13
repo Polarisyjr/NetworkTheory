@@ -228,6 +228,10 @@ dyadic snapshots, endpoint sign changes 72 28
 checks/test_curve_batches.py
 exact gradient transfers, projection envelopes and perturbations 120
 
+checks/test_curve_chords.py
+L seed P edits chords logit_reports 3 126 17 58 1711 0
+L seed P edits chords logit_reports 3 451 17 52 1378 0
+
 checks/test_curve_guard.py
 exact inserts, reused signed measurements 523
 one-sided nearest gap, largest unmasked displacement ratio 604462909807314587353088
