@@ -672,3 +672,7 @@ python3 -BS checks/chain_last.py --triangle
 运行 `python3 -BS checks/test_curve_palette.py` 检查[公共着色与顶点集合](curve_palette.md)的二元方程修正、子表解码、末层命中、唯一匹配剥除、网格拉回和独立端点图完整清单对照。
 
 运行 `python3 -BS checks/test_curve_signal.py` 检查[带噪提示和原图探针](curve_signal.md)的短窗口、完整闭迹对照、网格拉回和独立或共享探针。运行 `python3 -BS checks/test_curve_probes.py` 检查[单边改动](curve_probes.md)的原像数、路径矩、独占终点、联合交换及格点概率小例。
+
+运行 `python3 -BS checks/test_curve_hessian.py` 核对[标量恢复](curve_hessian.md)的路径清单、网格拉回、全部混合导数向量积、次数选择、重复变量和二进有理常数。两层两点穷举 256 张图，行列式均方为 $81/64$。
+
+运行 `python3 -BS checks/test_curve_endpoint_rank.py` 核对[端点秩下界](curve_endpoint_rank.md)的两组条件矩、路径系数、行列式修剪、列缩放和保留列的二次型。测试用精确整数或分数，只检验有限实例。

@@ -403,6 +403,11 @@ checks/test_curve_duplex.py
 arcs windows forward reverse 4 8 13146 9450
 arcs windows forward reverse 11 8 15624 10584
 
+checks/test_curve_endpoint_rank.py
+bucket assignments per matrix 729 matrices 3
+endpoint path expansions 48
+ridge deletions 2 balanced rows 8 remaining columns 24
+
 checks/test_curve_forest_pack.py
 grid 3 56 1 6 1
 grid 4 164 7 42 7
@@ -419,6 +424,16 @@ mixed grid actions rows 521
 checks/test_curve_guard.py
 exact inserts, reused signed measurements 523
 one-sided nearest gap, largest unmasked displacement ratio 604462909807314587353088
+
+checks/test_curve_hessian.py
+grid 56 8 (859, 4295, 76, 56, 4) (879, 4395, 181, 130, 3) (1053, 5265, 975, 568, 2)
+grid 164 16 (2984, 14920, 153, 121, 5) (3042, 15210, 422, 351, 4) (3651, 18255, 4683, 3246, 1)
+grid 388 33 (6281, 31405, 148, 148, 30) (6395, 31975, 426, 423, 29) (10581, 52905, 11656, 11153, 15)
+iid 1024 139 (41307, 206535, 1129, 1046, 92) (41803, 209015, 3156, 2912, 89) (47480, 237400, 64341, 25752, 0)
+scalar and all Hessian rows, signed fields 12
+negacyclic determinant projection and second derivatives 64
+dyadic repeated variables and cancellation 256
+normalized determinant mean square 81/64 graphs 256
 
 checks/test_curve_joint.py
 side arcs local_inequalities prefix_tests peak_input 3 58 16 65 1/4
