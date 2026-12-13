@@ -218,6 +218,10 @@ dimension, children, block, two gaps 8 16 256 20 18
 vertices, edges before and after coalescing 256 32768 16384
 singleton ratios at depths 1..6 8 64 512 4096 32768 262144
 
+checks/test_curve_anchor.py
+power states rows signed_resets 8 12 96 192
+power states rows signed_resets 16 12 107 214
+
 checks/test_curve_batch_bits.py
 dyadic snapshots, endpoint sign changes 72 28
 

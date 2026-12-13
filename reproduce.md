@@ -572,3 +572,5 @@ python3 -BS checks/chain_last.py --triangle
 运行 `python3 -BS checks/test_curve_ranges.py` 核对[动态平方和归约](curve_ranges.md)的端点差、刷新与区间搜索。运行 `OPENBLAS_NUM_THREADS=1 python3 -Bu checks/curve_range_grid.py` 对照[整面供需网格](evidence/curve_range_grid.txt)。`difference_checks` 计有过状态更新且单独核对端点差的内部节点，`stale` 计退出节点时未刷新的坐标次。
 
 运行 `python3 -BS checks/test_curve_online.py` 复核[通用在线接口的限制](curve_online.md)。检查固定负载、一次性曲率增加、不同输出弧、布尔乘积和两种查询精度的分离。
+
+运行 `python3 -BS checks/test_curve_anchor.py` 核对[局部二次近似](curve_anchor.md)的单点更新、最优值增长和高次幂漂移。运行 `OPENBLAS_NUM_THREADS=1 python3 -Bu checks/curve_anchor_grid.py` 对照[网格检查](evidence/curve_anchor_grid.txt)。`nonmax` 为选中非最大偏移的次数，最后一列是刷新前最大归一化偏移与试验半径之比。
