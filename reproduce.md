@@ -532,3 +532,7 @@ python3 -BS checks/chain_last.py --triangle
 运行 `python3 -BS checks/test_barrier_voltage.py` 以有理数核对[顶点残差谱判据](barrier_voltage.md)、带符号偶环和根长链筛选。可选用 NumPy 运行 `OPENBLAS_NUM_THREADS=1 python3 -Bu checks/barrier_voltage.py` 重放[浮点网格对照](evidence/barrier_voltage.txt)。`passed` 为存在通过尺度的步数，`selected` 合并接地与谱判据，`spectral_only_vs_decrement` 统计谱判据安全而同一预测处单个牛顿误差界未认证的边次。最后一列为相对导数尺度超过程序浮点容差的势差偏差步数。
 
 运行 `python3 -BS checks/test_barrier_centered.py` 检查[中心化判据](barrier_centered.md)的加权图不等式、路由能量和逐边电阻界。另有二分图和长环的精确试探向量计算。
+
+运行 `python3 -BS checks/test_barrier_patches.py` 核对[跨块电流](barrier_patches.md)的投影、收缩、自环和分层。32 个有理数图的 520 种限制均直接计算矩阵，另测三组带权环。`increased diagonals` 计存在至少一条边对角元增大的限制数。
+
+运行 `python3 -BS checks/test_barrier_boundary.py` 核对[真实终点的重试界](barrier_true_tail.md)和[边界净注入](barrier_boundary.md)。另以整数缩放检查两角向均匀分布的流。可选用 NumPy 运行 `OPENBLAS_NUM_THREADS=1 python3 -Bu checks/barrier_patch_grid.py` 重放[三维网格记录](evidence/barrier_patch_grid.txt)。`rank` 是分块投影差的秩，`mixed_squares` 计跨块单位方格，最后一列计贪心取出的边不相交方格。

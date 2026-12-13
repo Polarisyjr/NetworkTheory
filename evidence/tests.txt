@@ -39,6 +39,10 @@ depth, K, R, J, failures, forced pass, states, worst escape 3 2 5 3000 376 176 2
 depth, K, R, J, failures, forced pass, states, worst escape 3 4 1 240 724 26 408 36846538812851359/7205759403792793600
 depth, K, R, J, failures, forced pass, states, worst escape 2 22 2 150 292 0 185 5061831202674215895517485266990596873022354779785711508469983005181157/1413477651822707463666638000594334812661987117500495166497284961034095820800000000
 
+checks/test_barrier_boundary.py
+two corners, maximum combined load [(8, '259/768'), (16, '2051/6144'), (32, '16387/49152')]
+scalar tests, missed true far, identities, routes with margin 4000 515 500 426
+
 checks/test_barrier_centered.py
 weighted systems, arc checks 100 1200
 grounding separations, path centers 4 24
@@ -67,6 +71,10 @@ length, inverse row-sum test 32 7.457
 length, inverse row-sum test 128 29.279
 length, inverse row-sum test 512 116.562
 length, inverse row-sum test 2048 465.69
+
+checks/test_barrier_patches.py
+graphs, restrictions, loops, increased diagonals 32 520 474 484
+weighted ring batches and final remainders [(3, 72), (3, 72), (3, 72)]
 
 checks/test_barrier_ports.py
 exact systems, parallel, cyclic, fully contracted 160 40 40 40
