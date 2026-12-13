@@ -47,6 +47,9 @@ length, trials, maximum new drains 256 9 34
 length, trials, maximum new drains 512 16 36
 length, trials, maximum new drains 1024 29 38
 
+checks/test_barrier_damping.py
+damping levels, graph instances, exact coordinates 5 100 700
+
 checks/test_barrier_lift.py
 signed double covers 400
 length, inverse row-sum test 8 1.995
@@ -60,6 +63,9 @@ exact systems, parallel, cyclic, fully contracted 160 40 40 40
 
 checks/test_barrier_reduce.py
 Schur comparisons, contractions, uncorrected residuals above 1e-5 200 2600 200
+
+checks/test_barrier_retries.py
+mild retries, scalar pairs, positive gains 3 4000 520
 
 checks/test_barrier_screen.py
 path length, nonempty screen rounds 32 4

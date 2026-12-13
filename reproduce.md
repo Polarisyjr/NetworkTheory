@@ -520,3 +520,7 @@ python3 -BS checks/chain_last.py --triangle
 运行 `python3 -BS checks/test_barrier_ports.py`，以有理数检查[删除和收缩](barrier_ports.md)及[双侧杠杆筛选](barrier_leverage.md)的代数界。另有两项可选 NumPy 诊断。
 * `OPENBLAS_NUM_THREADS=1 python3 -Bu checks/barrier_envelope.py` 对照[网格记录](evidence/barrier_envelope.txt)。从第二个参数点开始，`accepted` 为区间通过步数，`split` 为其中使用异常坐标集的步数，`fallback` 是不通过步数，`actual_far`、`selected`、`extra` 分别为实测远坐标、入选坐标及多选坐标的累计次数。只在已通过步上检查漏选。
 * `OPENBLAS_NUM_THREADS=1 python3 -Bu checks/barrier_ports.py` 对照[合并响应记录](evidence/barrier_ports.txt)，含随机系统、两组同向平行边和[定向网格](barrier_grid_gap.md)。`box`、`split` 和 `fallback` 分别表示原判断的直接通过、分组后通过与未通过。最后四行用稠密线性代数验证定向网格的小规模数据。浮点程序不验证概率、总成本或一般图的统一覆盖。
+
+运行 `python3 -BS checks/test_barrier_retries.py` 核对[温和更换](barrier_retries.md)的三次连续越界和标量不等式。可选用 NumPy 运行 `OPENBLAS_NUM_THREADS=1 python3 -Bu checks/barrier_retries.py` 重放[串联和网格记录](evidence/barrier_retries.txt)。`nonzero` 只统计前一轮平方和高于 $10^{-8}$ 的温和更换。`max_mild_ratio` 是这些更换后与更换前平方和之比的最大值。
+
+运行 `python3 -BS checks/test_barrier_damping.py` 核对[阻尼路径](barrier_damping.md)与[图表示](barrier_diagonal.md)。五种参数各 20 个有理数实例，反推右端，精确比较对角项变换、图求逆公式、物理驻点、能量和速度界。测试没有执行完整的递归调度。

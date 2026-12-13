@@ -5,7 +5,7 @@ from curve_grid import cube
 from random_curve import decode
 
 
-def simulate(n,g,delta,r=1/64,observer=None):
+def simulate(n,g,delta,r=1/64,observer=None,visit_trial=None):
     import numpy as np
     U = sum(u for a,b,u in g)
     h = g+[(1,0,U)]
@@ -72,6 +72,8 @@ def simulate(n,g,delta,r=1/64,observer=None):
             mass += int(free.sum())
             x,y = trial(v,theta,p,free)
             add = (np.abs(x-v)>=.75*width)&(~free)
+            if visit_trial is not None:
+                visit_trial(count,rounds,v,x,free,add)
             if not np.any(add):
                 break
             free |= add

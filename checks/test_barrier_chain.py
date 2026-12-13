@@ -17,7 +17,7 @@ def drain(p,selected):
     return .5*(p/(2+hypot(2,p)))
 
 
-def trial(h,prefix,delta=DELTA):
+def trial(h,prefix,delta=DELTA,visit=None):
     u = delta/(16*(h+1)**2)
     count = 1024*(h+1)**3/(delta**2)
 
@@ -48,13 +48,23 @@ def trial(h,prefix,delta=DELTA):
             lo = mid
     residual,p,t,moved = shoot(lo)
     assert abs(residual)<1e-12 and p<43*(h+1)**2 and 0<t<delta/2
+    if visit is not None:
+        p = flow = lo
+        record = []
+        for j in range(h,0,-1):
+            d = drain(p,j<=prefix)
+            if j>prefix:
+                record.append((j,p,d))
+            flow += d
+            p += flow
+        visit(prefix,moved,record)
     return moved,lo
 
 
-def run(h,delta=DELTA):
+def run(h,delta=DELTA,visit=None):
     prefix = calls = largest = 0
     while True:
-        new,tail = trial(h,prefix,delta)
+        new,tail = trial(h,prefix,delta,visit)
         calls += 1
         if new==prefix:
             assert prefix==h and tail>1
