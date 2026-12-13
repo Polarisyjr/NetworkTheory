@@ -355,6 +355,19 @@ forest 256 0 True 876 110 25 11 99
 forest 256 2 True 876 110 25 48 62
 forest 256 11 True 876 110 25 66 44
 
+checks/test_curve_circle_walk.py
+gap charges 6370
+exhaustive instances, matching candidates 48 299
+circle height, cycles, covered 2 12 602 {'overflow': 0, 'rounds': 4, 'rows': 40338, 'candidates': 14, 'conflicts': 2, 'pruned': 0}
+circle height, cycles, covered 3 16 2043 {'overflow': 0, 'rounds': 4, 'rows': 87773, 'candidates': 23, 'conflicts': 7, 'pruned': 17}
+circle height, cycles, covered 4 8 1656 {'overflow': 0, 'rounds': 2, 'rows': 115699, 'candidates': 50, 'conflicts': 42, 'pruned': 879}
+truncated groups 16
+unequal boxes 9 259
+old, new, max length, covered 3 22 301 4603
+nested pops, reversal, parallel pair checked
+independent n, cycles, max length, covered 16384 7 91 430
+asymptotic integer plans 79
+
 checks/test_curve_correlated.py
 wedge joins, outer suffix law and large integer layouts OK
 labels size mode wedges candidates paths buckets kept covered

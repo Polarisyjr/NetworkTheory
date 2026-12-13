@@ -688,3 +688,5 @@ python3 -BS checks/chain_last.py --triangle
 运行 `python3 -BS checks/test_curve_chord_switch.py` 检查[随机弦接续](curve_chord_switch.md)的二元零空间公式、正增量事件、即时重放、分段询问、随机盒子、分组枚举及原图简单环逐边还原。
 
 运行 `python3 -BS checks/test_curve_ring_batch.py` 核对[批量缩短旧环](curve_ring_batch.md)的生成树压缩、跨环计数、间隙还原、零长间隙和路径构造补边。有限图用手选参数，不把一次缩短当作可重复的覆盖保证。
+
+运行 `python3 -BS checks/test_curve_circle_walk.py` 复核[圆周上的分批游走](curve_circle_walk.md)的缺口计费、候选多重集、清理和预算、栈上取长环、旧环缩短和独立端点图逐边还原。小例采用手选参数，另验渐近参数的整数等式。

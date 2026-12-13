@@ -178,7 +178,7 @@ def trace(k,length,chords,choice):
     return out
 
 
-def refine(pairs,old,fresh,width,cap):
+def refine(pairs,old,fresh,width,cap,circle_solver=None):
     """Old disjoint directed cycles contain edge IDs <fresh. Ignore wrap gaps."""
     k = len(old)
     assert 1<=width<=k
@@ -206,7 +206,11 @@ def refine(pairs,old,fresh,width,cap):
     result = []
     for i,ids in enumerate(saved):
         arcs = [(where[pairs[e][0]],where[pairs[e][1]]) for e in ids]
-        for c in physical(length,arcs,12*(start[i+1]-start[i]),length//2,stitch=True):
+        if circle_solver is None:
+            found = physical(length,arcs,12*(start[i+1]-start[i]),length//2,stitch=True)
+        else:
+            found = circle_solver(length,arcs)
+        for c in found:
             if any(e>=0 and e%length==length-1 for e,s in c):
                 continue
             result.append([(ids[-1-e] if e<0 else old[e//length][e%length],s)
