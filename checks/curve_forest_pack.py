@@ -16,35 +16,11 @@ def pack(n,pairs,d,shape=None):
     a,b = shape or sizes(n,d)
     B = 1+a*b
     k = n//(4*B)
+    tree = build(n,pairs,len(pairs)//2,a,b,2*k)
+    if tree is None:
+        return [],(a,b,k,'depleted')
+    parent,arm,hubs = tree
     half = len(pairs)//2
-    out = defaultdict(list)
-    for e in range(half):
-        out[pairs[e][0]].append(e)
-    parent = {}
-    arm = {}
-    hubs = {}
-    first = 0
-    for h in range(2*k):
-        while first in parent:
-            first += 1
-        root = first
-        parent[root] = None
-        for i in range(a):
-            nodes = []
-            for j in range(b):
-                u = root if not j else nodes[(j-1)//2]
-                while out[u]:
-                    e = out[u].pop()
-                    v = pairs[e][1]
-                    if v not in parent:
-                        break
-                else:
-                    return [],(a,b,k,'depleted')
-                parent[v] = u,e
-                arm[v] = h,i
-                hubs[v] = h
-                nodes.append(v)
-
     def climb(v):
         path = []
         while parent[v] is not None:
@@ -81,3 +57,35 @@ def pack(n,pairs,d,shape=None):
                           [(e,-1)]+climb(x)+reverse(climb(u)))
         base = None
     return cycles,(a,b,k,len(table))
+
+
+def build(n,pairs,half,a,b,count):
+    """Disjoint trees. Only the first half of the edge IDs is used."""
+    out = defaultdict(list)
+    for e in range(half):
+        out[pairs[e][0]].append(e)
+    parent = {}
+    arm = {}
+    hubs = {}
+    first = 0
+    for h in range(count):
+        while first in parent:
+            first += 1
+        root = first
+        parent[root] = None
+        for i in range(a):
+            nodes = []
+            for j in range(b):
+                u = root if not j else nodes[(j-1)//2]
+                while out[u]:
+                    e = out[u].pop()
+                    v = pairs[e][1]
+                    if v not in parent:
+                        break
+                else:
+                    return None
+                parent[v] = u,e
+                arm[v] = h,i
+                hubs[v] = h
+                nodes.append(v)
+    return parent,arm,hubs

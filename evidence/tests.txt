@@ -402,6 +402,20 @@ rail length floor_rung_load 16 3
 rail length floor_rung_load 32 7
 rail length floor_rung_load 64 15
 
+checks/test_curve_prefix_pack.py
+unequal cells, independent suffixes, integer plans, weighted tuples OK
+labels q stages candidates kept cycles covered longest
+56 4 [89, 41] 12 2 4 14 7
+grid 3 nonempty 4 peak 3
+164 8 [484, 228, 102] 18 2 3 34 16
+grid 4 nonempty 3 peak 3
+744 16 [4385, 2124, 993, 440] 49 4 12 110 32
+grid 6 nonempty 8 peak 5
+1024 4 [4660, 2269] 252 21 21 200 12
+8192 8 [41736, 20461, 9824] 244 37 37 736 24
+8192 16 [41736, 20461, 9824, 4501] 95 11 12 454 44
+32768 32 [164413, 81595, 40177, 19468, 9107] 392 8 10 948 125
+
 checks/test_curve_ranges.py
 windows splits switches changed loads queries new refreshes writes stale
 7714 3849 20 340 36288 7155 15464 30789

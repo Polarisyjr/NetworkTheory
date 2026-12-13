@@ -642,3 +642,5 @@ python3 -BS checks/chain_last.py --triangle
 运行 `python3 -BS checks/test_curve_balance_ladder.py` 检查[网格急转附例](curve_balance_ladder.md)的单元响应、嵌入和权重。
 
 运行 `python3 -BS checks/test_curve_forest_pack.py` 检查[独立端点图的两条新边闭环](curve_forest_pack.md)，含树枝复用限制、独立端点和网格拉回。
+
+运行 `python3 -BS checks/test_curve_prefix_pack.py` 检查[逐步公开端点](curve_prefix_pack.md)的非等分计费、后缀独立性、长短路径权重、取整与边不交拆环，并在三张接线三维网格上检查拉回后的守恒。
