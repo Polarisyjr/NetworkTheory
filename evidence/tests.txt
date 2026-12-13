@@ -249,6 +249,13 @@ compressed ladder length old_new_load_x1000 4 3098 2176
 compressed ladder length old_new_load_x1000 8 5021 2285
 compressed ladder length old_new_load_x1000 16 9339 2363
 
+checks/test_curve_balance_ladder.py
+certified crossing in [4,4.2], slope > 1/1000
+1 83 2 111
+2 593 16 817
+4 4637 128 6429
+8 36917 1024 51253
+
 checks/test_curve_balance_path.py
 11 58 1/1048576 5 inside
 11 58 1/8 14 inside
