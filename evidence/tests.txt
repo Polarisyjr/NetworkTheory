@@ -246,6 +246,15 @@ log_side P K_bits positive_drift 64 395 59 True
 log_side P K_bits positive_drift 128 779 63 True
 log_side P K_bits positive_drift 256 1547 67 True
 
+checks/test_curve_draw_rails.py
+side_length arms copies arcs min_detour 48 4 2 1074 23
+side_length arms copies arcs min_detour 81 4 3 2700 37
+side_length arms copies arcs min_detour 120 4 5 6645 53
+kappa R length min_k 2 32 524289 1179648
+kappa R length min_k 16 256 33554433 68157440
+kappa R length min_k 1024 16384 137438953473 274945015808
+kappa R length min_k 1073741824 17179869184 151115727451828646838273 302231454974026037854208
+
 checks/test_curve_duplex.py
 arcs windows forward reverse 4 8 13146 9450
 arcs windows forward reverse 11 8 15624 10584
