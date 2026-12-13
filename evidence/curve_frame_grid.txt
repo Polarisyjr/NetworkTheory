@@ -1,0 +1,5 @@
+length augmented stages steps flow=cut
+8 36 457 216 1
+32 132 564 267 1
+128 516 675 332 1
+512 2052 787 382 1

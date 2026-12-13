@@ -588,3 +588,5 @@ python3 -BS checks/chain_last.py --triangle
 运行 `python3 -BS checks/test_curve_ladder.py` 检查[轮内尺度反例](curve_ladder.md)的单位网格嵌入、相邻面复制、交叉点和参数不等式。末三行只用整数核对大规模参数。
 
 运行 `python3 -BS checks/test_curve_stream.py` 检查[单向读数校准](curve_stream.md)。输出八次自适应重放的样本总数、截断次数、流量与梯度重读次数。
+
+运行 `python3 -BS checks/test_curve_frame.py` 检查[可行方向下降](curve_frame.md)的单步和六组基。运行 `python3 -BS checks/curve_frame_grid.py` 对照[双支路连续试验](evidence/curve_frame_grid.txt)，后两列为接受的下降步数和验收的流割值。

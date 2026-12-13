@@ -236,6 +236,10 @@ checks/test_curve_duplex.py
 arcs windows forward reverse 4 8 13146 9450
 arcs windows forward reverse 11 8 15624 10584
 
+checks/test_curve_frame.py
+fork arcs 17 63 257 1025
+mixed grid actions rows 521
+
 checks/test_curve_guard.py
 exact inserts, reused signed measurements 523
 one-sided nearest gap, largest unmasked displacement ratio 604462909807314587353088
