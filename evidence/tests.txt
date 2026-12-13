@@ -645,6 +645,15 @@ iid 2048 2048 65587 39239 39239 2 410 10209
 iid 4096 256 97996 50049 50049 2 21 2288
 selected chords, disjoint directed cycles, used edges 512 512 3069
 
+checks/test_curve_ring_batch.py
+connected, gains and tree contractions 9726 976
+disjoint triples and connected triples 10404 5994
+rings length width outputs coverage switch gain 16 512 4 154 4064 47
+rings length width outputs coverage switch gain 48 512 12 357 11042 130
+rings length width outputs coverage switch gain 65 256 15 449 8729 73
+collision cycles, coverage 25 26
+corridor lengths, replacement count, covered vertices [100, 98, 84, 93] 17 177
+
 checks/test_curve_router.py
 grid initial rollback cap 56 0 224
 grid 56 (56, 0, 4, 372) (50, 2, 5, 351) (5, 11, 1, 31)

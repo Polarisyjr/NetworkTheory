@@ -686,3 +686,5 @@ python3 -BS checks/chain_last.py --triangle
 运行 `python3 -BS checks/test_curve_corridor.py` 检查[有向路径打包](curve_corridor.md)的整数参数、共享位置计数、候选枚举、跨批替换、原边还原和网格拉回。小例用手选参数，包含因弦数不足而返回空的网格。
 
 运行 `python3 -BS checks/test_curve_chord_switch.py` 检查[随机弦接续](curve_chord_switch.md)的二元零空间公式、正增量事件、即时重放、分段询问、随机盒子、分组枚举及原图简单环逐边还原。
+
+运行 `python3 -BS checks/test_curve_ring_batch.py` 核对[批量缩短旧环](curve_ring_batch.md)的生成树压缩、跨环计数、间隙还原、零长间隙和路径构造补边。有限图用手选参数，不把一次缩短当作可重复的覆盖保证。
