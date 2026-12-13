@@ -1,6 +1,6 @@
 # 共端点非线性支路的全局筛选
 
-[批量路径](barrier_batch.md) · [消元](barrier_reduce.md) · [顺次选择的下界](../holy_grail_polylog/barrier_chain.md) · [实验](checks/test_barrier_screen.py)
+[批量路径](barrier_batch.md) · [消元](barrier_reduce.md) · [顺次选择的下界](barrier_chain.md) · [实验](checks/test_barrier_screen.py)
 
 [有符号扩展和路径谱下界](barrier_lift.md)给出适用范围与一般化的障碍。
 

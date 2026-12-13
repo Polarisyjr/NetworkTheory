@@ -1,6 +1,6 @@
 # 改变图耦合强度可以加速哪类发现
 
-[串联例](barrier_chain.md) · [逐坐标阻尼下界](barrier_damping.md) · [数值测试](checks/test_barrier_coupling.py)
+[串联例](../icml_A_box_sdd_qp/barrier_chain.md) · [逐坐标阻尼下界](barrier_damping.md) · [数值测试](checks/test_barrier_coupling.py)
 
 **两条结论。** 在固定锚点的一步中，允许试探时把 $R$ 换成 $\alpha R$，保留驱动 $e$ 不变。原串联例至多对数轮即可发现全部负载。可是存在另一族**单位系数、无重边、线性图为等权星图**的递归输入，任意选 $\alpha>0$，再任选统一阻尼，仍需多项式轮。该族使用自由线性项，第 6 节排除了其锚点直接出现在最大流根路径上。另见[根目标的不同构造](barrier_root_chain.md)。
 
@@ -8,7 +8,7 @@
 
 通过把吸收 $t$ 后的 $L$ 换成 $L/\alpha$ 实现，线性项相应重定中心以维持 $e$。最终必须在 $\alpha=1$、无阻尼时通过真实区间认证。中间只能加入本轮物理位移至少 $5rs_i/8$ 的坐标，$r=1/64$。以下正例用原来的 $3rs_i/4$ 检测线，误差至多 $rs_i/8$。改变耦合不是改变[阻尼参数](barrier_damping.md)，这里连线性解都变了。
 
-对[原串联构造](barrier_chain.md)，令 $N=h+1$，目前已有前缀 $1,\ldots,s$，还剩 $z=h-s>0$。设 $\alpha=4/z^2$，无阻尼。用 $I_j=p_j-p_{j+1}$ 计电流，则
+对[原串联构造](../icml_A_box_sdd_qp/barrier_chain.md)，令 $N=h+1$，目前已有前缀 $1,\ldots,s$，还剩 $z=h-s>0$。设 $\alpha=4/z^2$，无阻尼。用 $I_j=p_j-p_{j+1}$ 计电流，则
 $$
  I_{j-1}=I_j+\alpha d_j,\qquad I_0=\alpha b u_{\rm src}v .
 $$

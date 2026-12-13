@@ -507,13 +507,13 @@ tools/run maxflow_single_chain/checks/chain_last.py --triangle
 
 运行 `tools/run holy_grail_polylog/checks/test_pivot.py` 检查[绕行分割](holy_grail_polylog/pivot.md)及[四组实例](holy_grail_polylog/pivot_examples.md)。4,200 张有向图对照枚举割，其中前 1,200 张另用按列分配联合求解。统计包含多点分割、部分修复和超预算转到直接求解的情形。实例输出区分根扫描次数、局部阶段数和按子图大小加权的工作量。
 
-运行 `tools/run holy_grail_polylog/checks/test_random_curve.py` 检查[随机分段二次路径](holy_grail_polylog/random_curve.md)。28 张有理数精确求解的小图与一个单位立方体逐段核对驻点、守恒，最终与枚举割比较。`recross` 为总切换次数扣除各坐标阈值序号的净变化绝对值，离开再返回一次计二。
+运行 `tools/run note_random_flow_path/checks/test_random_curve.py` 检查[随机分段二次路径](note_random_flow_path/random_curve.md)。28 张有理数精确求解的小图与一个单位立方体逐段核对驻点、守恒，最终与枚举割比较。`recross` 为总切换次数扣除各坐标阈值序号的净变化绝对值，离开再返回一次计二。
 
-可选运行 `OPENBLAS_NUM_THREADS=1 PYFLAGS=-Bu tools/run holy_grail_polylog/checks/curve_grid.py`，需要 NumPy。[记录](holy_grail_polylog/evidence/curve_grid.txt)含单点源汇和整面源汇两种三维网格。最后一列是参数值，浮点求解在整数流割证书通过时提前退出，事件计数不作严格回归要求。
+可选运行 `OPENBLAS_NUM_THREADS=1 PYFLAGS=-Bu tools/run note_random_flow_path/checks/curve_grid.py`，需要 NumPy。[记录](note_random_flow_path/evidence/curve_grid.txt)含单点源汇和整面源汇两种三维网格。最后一列是参数值，浮点求解在整数流割证书通过时提前退出，事件计数不作严格回归要求。
 
-运行 `tools/run holy_grail_polylog/checks/test_curve_locality.py` 核对[多步传播界](holy_grail_polylog/curve_locality.md)，覆盖 120 个有理数算例、720 步局部改权和 120 次离开邻域再返回。运行 `tools/run holy_grail_polylog/checks/test_curve_tail.py` 核对[小影响同向累积](holy_grail_polylog/curve_tail.md)，这是浮点诊断。可选运行 `OPENBLAS_NUM_THREADS=1 PYFLAGS=-Bu tools/run holy_grail_polylog/checks/curve_influence.py` 重做重复分层的[网格测试](holy_grail_polylog/evidence/curve_influence.txt)，需要 NumPy。`off` 是退出激活的次数，`pairs_1e-3` 是加权相对影响至少千分之一的配对数，`jump` 是时间加权速度跳变范数之和，`relative` 和 `weighted` 分别为未加权及按接收边加权的相对影响之和。能量只积分到最后一次切换。
+运行 `tools/run note_random_flow_path/checks/test_curve_locality.py` 核对[多步传播界](note_random_flow_path/curve_locality.md)，覆盖 120 个有理数算例、720 步局部改权和 120 次离开邻域再返回。运行 `tools/run note_random_flow_path/checks/test_curve_tail.py` 核对[小影响同向累积](note_random_flow_path/curve_tail.md)，这是浮点诊断。可选运行 `OPENBLAS_NUM_THREADS=1 PYFLAGS=-Bu tools/run note_random_flow_path/checks/curve_influence.py` 重做重复分层的[网格测试](note_random_flow_path/evidence/curve_influence.txt)，需要 NumPy。`off` 是退出激活的次数，`pairs_1e-3` 是加权相对影响至少千分之一的配对数，`jump` 是时间加权速度跳变范数之和，`relative` 和 `weighted` 分别为未加权及按接收边加权的相对影响之和。能量只积分到最后一次切换。
 
-运行 `tools/run icml_A_box_sdd_qp/checks/test_barrier_reduce.py` 检查[静态消元](icml_A_box_sdd_qp/barrier_reduce.md)，以及 `tools/run holy_grail_polylog/checks/test_barrier_chain.py` 检查[顺次选择下界](holy_grail_polylog/barrier_chain.md)。两个程序都是浮点诊断。可选用 NumPy 运行 `OPENBLAS_NUM_THREADS=1 PYFLAGS=-Bu tools/run icml_A_box_sdd_qp/checks/barrier_grid.py` 复算[批量选择网格](icml_A_box_sdd_qp/evidence/barrier_grid.txt)。`steps` 是参数采样点数，`trials` 包括每个采样点的首次试算及重试，`sum_selected` 为各次试算前集合大小之和，`false_positive` 统计已入选但本段终点移动低于检测线的边次。程序用稠密求解并在流割验收成功后提前停止。
+运行 `tools/run icml_A_box_sdd_qp/checks/test_barrier_reduce.py` 检查[静态消元](icml_A_box_sdd_qp/barrier_reduce.md)，以及 `tools/run icml_A_box_sdd_qp/checks/test_barrier_chain.py` 检查[顺次选择下界](icml_A_box_sdd_qp/barrier_chain.md)。两个程序都是浮点诊断。可选用 NumPy 运行 `OPENBLAS_NUM_THREADS=1 PYFLAGS=-Bu tools/run icml_A_box_sdd_qp/checks/barrier_grid.py` 复算[批量选择网格](icml_A_box_sdd_qp/evidence/barrier_grid.txt)。`steps` 是参数采样点数，`trials` 包括每个采样点的首次试算及重试，`sum_selected` 为各次试算前集合大小之和，`false_positive` 统计已入选但本段终点移动低于检测线的边次。程序用稠密求解并在流割验收成功后提前停止。
 
 运行 `tools/run icml_A_box_sdd_qp/checks/test_barrier_screen.py` 检查[共端点筛选](icml_A_box_sdd_qp/barrier_screen.md)。它用回代求解串联例，按同一步长比较原选择规则，另在混合方向图上按预设势逐尺度检查覆盖。运行 `tools/run icml_A_box_sdd_qp/checks/test_barrier_lift.py` 检查[有符号双份图和路径下界](icml_A_box_sdd_qp/barrier_lift.md)，末列为逆矩阵总和除以两倍未正则化逆矩阵迹。两者均为浮点诊断，不执行完整递归。
 
@@ -521,7 +521,7 @@ tools/run maxflow_single_chain/checks/chain_last.py --triangle
 * `OPENBLAS_NUM_THREADS=1 PYFLAGS=-Bu tools/run holy_grail_polylog/checks/barrier_envelope.py` 对照[网格记录](holy_grail_polylog/evidence/barrier_envelope.txt)。从第二个参数点开始，`accepted` 为区间通过步数，`split` 为其中使用异常坐标集的步数，`fallback` 是不通过步数，`actual_far`、`selected`、`extra` 分别为实测远坐标、入选坐标及多选坐标的累计次数。只在已通过步上检查漏选。
 * `OPENBLAS_NUM_THREADS=1 PYFLAGS=-Bu tools/run holy_grail_polylog/checks/barrier_ports.py` 对照[合并响应记录](holy_grail_polylog/evidence/barrier_ports.txt)，含随机系统、两组同向平行边和[定向网格](holy_grail_polylog/barrier_grid_gap.md)。`box`、`split` 和 `fallback` 分别表示原判断的直接通过、分组后通过与未通过。最后四行用稠密线性代数验证定向网格的小规模数据。浮点程序不验证概率、总成本或一般图的统一覆盖。
 
-运行 `tools/run holy_grail_polylog/checks/test_barrier_retries.py` 核对[温和更换](holy_grail_polylog/barrier_retries.md)的三次连续越界和标量不等式。可选用 NumPy 运行 `OPENBLAS_NUM_THREADS=1 PYFLAGS=-Bu tools/run holy_grail_polylog/checks/barrier_retries.py` 重放[串联和网格记录](holy_grail_polylog/evidence/barrier_retries.txt)。`nonzero` 只统计前一轮平方和高于 $10^{-8}$ 的温和更换。`max_mild_ratio` 是这些更换后与更换前平方和之比的最大值。
+运行 `tools/run icml_A_box_sdd_qp/checks/test_barrier_retries.py` 核对[温和更换](icml_A_box_sdd_qp/barrier_retries.md)的三次连续越界和标量不等式。可选用 NumPy 运行 `OPENBLAS_NUM_THREADS=1 PYFLAGS=-Bu tools/run icml_A_box_sdd_qp/checks/barrier_retries.py` 重放[串联和网格记录](icml_A_box_sdd_qp/evidence/barrier_retries.txt)。`nonzero` 只统计前一轮平方和高于 $10^{-8}$ 的温和更换。`max_mild_ratio` 是这些更换后与更换前平方和之比的最大值。
 
 运行 `tools/run holy_grail_polylog/checks/test_barrier_damping.py` 核对[阻尼路径](holy_grail_polylog/barrier_damping.md)与[图表示](holy_grail_polylog/barrier_diagonal.md)。五种参数各 20 个有理数实例，反推右端，精确比较对角项变换、图求逆公式、物理驻点、能量和速度界。测试没有执行完整的递归调度。
 
@@ -535,11 +535,11 @@ tools/run maxflow_single_chain/checks/chain_last.py --triangle
 
 运行 `tools/run holy_grail_polylog/checks/test_barrier_patches.py` 核对[跨块电流](holy_grail_polylog/barrier_patches.md)的投影、收缩、自环和分层。32 个有理数图的 520 种限制均直接计算矩阵，另测三组带权环。`increased diagonals` 计存在至少一条边对角元增大的限制数。
 
-运行 `tools/run holy_grail_polylog/checks/test_barrier_boundary.py` 核对[真实终点的重试界](holy_grail_polylog/barrier_true_tail.md)和[边界净注入](holy_grail_polylog/barrier_boundary.md)。另以整数缩放检查两角向均匀分布的流。可选用 NumPy 运行 `OPENBLAS_NUM_THREADS=1 PYFLAGS=-Bu tools/run holy_grail_polylog/checks/barrier_patch_grid.py` 重放[三维网格记录](holy_grail_polylog/evidence/barrier_patch_grid.txt)。`rank` 是分块投影差的秩，`mixed_squares` 计跨块单位方格，最后一列计贪心取出的边不相交方格。
+运行 `tools/run holy_grail_polylog/checks/test_barrier_boundary.py` 核对[真实终点的重试界](icml_A_box_sdd_qp/barrier_true_tail.md)和[边界净注入](holy_grail_polylog/barrier_boundary.md)。另以整数缩放检查两角向均匀分布的流。可选用 NumPy 运行 `OPENBLAS_NUM_THREADS=1 PYFLAGS=-Bu tools/run holy_grail_polylog/checks/barrier_patch_grid.py` 重放[三维网格记录](holy_grail_polylog/evidence/barrier_patch_grid.txt)。`rank` 是分块投影差的秩，`mixed_squares` 计跨块单位方格，最后一列计贪心取出的边不相交方格。
 
-运行 `tools/run holy_grail_polylog/checks/test_barrier_true_tail.py`，在[串联下界](holy_grail_polylog/barrier_chain.md)上浮点重放每轮选边，独立对照[真实尾部势](holy_grail_polylog/barrier_true_tail.md)。末列计更换后仍有遗漏真实远边的轮数。
+运行 `tools/run icml_A_box_sdd_qp/checks/test_barrier_true_tail.py`，在[串联下界](icml_A_box_sdd_qp/barrier_chain.md)上浮点重放每轮选边，独立对照[真实尾部势](icml_A_box_sdd_qp/barrier_true_tail.md)。末列计更换后仍有遗漏真实远边的轮数。
 
-运行 `tools/run holy_grail_polylog/checks/test_barrier_fast_chain.py` 核对[非线性链](holy_grail_polylog/barrier_fast_chain.md)。前两项统计链长参数和更换批次，后两项为最大单批推进距离和末轮末弧增量电流向下取整。末轮另用 45 位十进制算术检查源端残差异号。
+运行 `tools/run icml_A_box_sdd_qp/checks/test_barrier_fast_chain.py` 核对[非线性链](icml_A_box_sdd_qp/barrier_fast_chain.md)。前两项统计链长参数和更换批次，后两项为最大单批推进距离和末轮末弧增量电流向下取整。末轮另用 45 位十进制算术检查源端残差异号。
 
 运行 `tools/run icml_A_box_sdd_qp/checks/test_barrier_primal.py` 复核[原变量全局筛选](icml_A_box_sdd_qp/barrier_primal.md)。检查有符号双层消元、梯形图方格及聚合叶路径。末列为真实解末端归一化位移向下取整。
 
@@ -571,7 +571,7 @@ tools/run maxflow_single_chain/checks/chain_last.py --triangle
 
 运行 `tools/run holy_grail_polylog/checks/test_curve_ranges.py` 核对[动态平方和归约](holy_grail_polylog/curve_ranges.md)的端点差、刷新与区间搜索。运行 `OPENBLAS_NUM_THREADS=1 PYFLAGS=-Bu tools/run holy_grail_polylog/checks/curve_range_grid.py` 对照[整面供需网格](holy_grail_polylog/evidence/curve_range_grid.txt)。`difference_checks` 计有过状态更新且单独核对端点差的内部节点，`stale` 计退出节点时未刷新的坐标次。
 
-运行 `tools/run holy_grail_polylog/checks/test_curve_online.py` 复核[通用在线接口的限制](holy_grail_polylog/curve_online.md)。检查固定负载、一次性曲率增加、不同输出弧、布尔乘积和两种查询精度的分离。
+运行 `tools/run note_random_flow_path/checks/test_curve_online.py` 复核[通用在线接口的限制](note_random_flow_path/curve_online.md)。检查固定负载、一次性曲率增加、不同输出弧、布尔乘积和两种查询精度的分离。
 
 运行 `tools/run holy_grail_polylog/checks/test_curve_anchor.py` 核对[局部二次近似](holy_grail_polylog/curve_anchor.md)的单点更新、最优值增长和高次幂漂移。运行 `OPENBLAS_NUM_THREADS=1 PYFLAGS=-Bu tools/run holy_grail_polylog/checks/curve_anchor_grid.py` 对照[网格检查](holy_grail_polylog/evidence/curve_anchor_grid.txt)。`nonmax` 为选中非最大偏移的次数，最后一列是刷新前最大归一化偏移与试验半径之比。
 

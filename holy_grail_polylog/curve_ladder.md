@@ -1,6 +1,6 @@
 # 单位容量三维网格迫使轮内尺度跨越多项式倍
 
-[原始增广](random_curve.md) · [同步更新的条件 (5)](curve_pair.md) · [构造和有理数检查](checks/test_curve_ladder.py)
+[原始增广](../note_random_flow_path/random_curve.md) · [同步更新的条件 (5)](curve_pair.md) · [构造和有理数检查](checks/test_curve_ladder.py)
 
 **反例草稿，待独立复核。** [同步更新](curve_pair.md)第 6 节使用的轮内尺度比 $R$ 不能在一般输入上取多对数。存在简单有向单位容量三维网格子图，使任何按原时钟从头走到终点、始终安全且满足线性不变量的执行，至少有一轮的 $R$ 为 $m^{\Omega(1)}$。允许算法自由选弧、使用合格的近似读数，并在轮末做规定的修复。这个指数很小，但固定为正。
 

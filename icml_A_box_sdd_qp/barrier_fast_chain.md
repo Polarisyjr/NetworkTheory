@@ -1,6 +1,6 @@
 # 用非线性链逼近平方根轮数界
 
-[一般上界](barrier_true_tail.md) · [线性链](barrier_chain.md) · [试算规则](../icml_A_box_sdd_qp/barrier_batch.md) · [数值复核](checks/test_barrier_fast_chain.py)
+[一般上界](barrier_true_tail.md) · [线性链](barrier_chain.md) · [试算规则](barrier_batch.md) · [数值复核](checks/test_barrier_fast_chain.py)
 
 **子定理草稿。** 对一般递归输入，空集启动、仅按当前试算位移过线来加边的规则，在一个准确锚点步上可能需要
 $$
@@ -20,7 +20,7 @@ $$
 
 $L$ 是以地为中心的星，主点电导 $\eta=1/(10^4 N^2)$，叶电导一。$k=b+2h+1$。同时把 $A,L$ 分别乘以 $1/u,1/u^2$ 不改变 $Q=A^\top L^\dagger A$，弧系数变为整数，所有权重的分子分母均为 $k$ 的多项式量级。下文在缩放前计算。
 
-把锚点拼成 $a$，取 $c=-Qa-(1+\delta)\nabla\Phi(a)$，其中 $\phi(x)=-\log(4x(1-x))$，$\Phi=\sum\phi$。树的关联列线性无关，故满足[环约束](barrier_root_chain.md)。在参数 $1/(1+\delta)$ 下 $a$ 是准确最小点，试算目标参数为一。这里讨论单个满步的局部输入。
+把锚点拼成 $a$，取 $c=-Qa-(1+\delta)\nabla\Phi(a)$，其中 $\phi(x)=-\log(4x(1-x))$，$\Phi=\sum\phi$。树的关联列线性无关，故满足[环约束](../holy_grail_polylog/barrier_root_chain.md)。在参数 $1/(1+\delta)$ 下 $a$ 是准确最小点，试算目标参数为一。这里讨论单个满步的局部输入。
 
 ## 2　每轮的电流与势
 

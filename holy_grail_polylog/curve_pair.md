@@ -1,6 +1,6 @@
 # 同步维护环流和对偶梯度
 
-[增广](random_curve.md) · [高次幂抽样](curve_anchor.md) · [两端计费](curve_chords.md) · [单列抽样](curve_packets.md) · [网格](checks/curve_pair_grid.py)
+[增广](../note_random_flow_path/random_curve.md) · [高次幂抽样](curve_anchor.md) · [两端计费](curve_chords.md) · [单列抽样](curve_packets.md) · [网格](checks/curve_pair_grid.py)
 
 **条件归约草稿，待独立复核。** 时间前进时只缩放对偶量。固定时间内每次修改只需当时投影的一列，对偶量和流量一起更新。每个时刻至多 $1024N$ 次修改，时间只前进多对数次。这两条计数不依赖图的混合时间、投影绝对行和或曲率在一轮内是否相近。
 
@@ -113,7 +113,7 @@ $$
 $$
 第二式的推导在较小侧距大于 $u_i/4$ 时只用 $|g_i|\le3/u_i$，其余时刻用 $g_i$ 指向较近边界。第一式由 (1) 与 $y-u/2$ 配对。取共同的足够细二进格点即可保证上述舍入误差。位数与随机投影的具体实现仍须分开计费。
 
-在终点也先修复。这时用 (1) 与最优增广环流 $y_*$ 配对，得到 $T c^\top(y-y_*)\le4N$。按[增广恢复](random_curve.md)第 2 节，返回弧与最优流值相差至多 $1/32$，辅助弧总量也至多 $1/32$，用 [M49](../icml_B_predicted_maxflow/deficit.md) 的欧拉舍入并验收整数流割。这里不必精确重解终点二次问题。
+在终点也先修复。这时用 (1) 与最优增广环流 $y_*$ 配对，得到 $T c^\top(y-y_*)\le4N$。按[增广恢复](../note_random_flow_path/random_curve.md)第 2 节，返回弧与最优流值相差至多 $1/32$，辅助弧总量也至多 $1/32$，用 [M49](../icml_B_predicted_maxflow/deficit.md) 的欧拉舍入并验收整数流割。这里不必精确重解终点二次问题。
 
 ## 6　单向抽样的充分条件
 

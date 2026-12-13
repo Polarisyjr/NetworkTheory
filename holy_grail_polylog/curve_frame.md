@@ -6,7 +6,7 @@
 
 ## 1　时钟与动作
 
-沿用[增广](random_curve.md)的 $D,c,u,U,N,P$。初始 $y=u/2,\ g=0,\ t=0$，保持 $Dy=0,\ g+tc\in\operatorname{im}D^\top$。令
+沿用[增广](../note_random_flow_path/random_curve.md)的 $D,c,u,U,N,P$。初始 $y=u/2,\ g=0,\ t=0$，保持 $Dy=0,\ g+tc\in\operatorname{im}D^\top$。令
 $$
  f_i(y)=-\log(y/u_i)-\log(1-y/u_i),\quad
  H_i=f_i''(y_i),\quad r_i=(g_i-f_i'(y_i))/\sqrt{H_i},\quad

@@ -1,14 +1,14 @@
 # 更换障碍后，越界平方和怎样变化
 
-[原试算](../icml_A_box_sdd_qp/barrier_batch.md) · [标量界](barrier_reflect.md) · [阻尼路径](barrier_damping.md) · [串联下界](barrier_chain.md)
+[原试算](barrier_batch.md) · [标量界](../holy_grail_polylog/barrier_reflect.md) · [阻尼路径](../holy_grail_polylog/barrier_damping.md) · [串联下界](barrier_chain.md)
 
 **子定理草稿。** 在同一采样点，只要本轮换回真实障碍的每个坐标满足 $|w_i|\le 1/2$，下一轮未选坐标的越界平方和至多是本轮的 $1/3$。允许已经入选的坐标任意移动。大幅越界不满足这个条件。
 
 ## 1　延伸和误差
 
-沿用[标量表示](barrier_reflect.md)的 $w=u+v,d=v-u$。固定 $r=1/64$，$s_i=\min(a_i,1-a_i)$，物理坐标 $a_i\pm rs_i$ 在 $w_i$ 轴上给出闭区间 $I_i$。区间含 $[-r,r]$ 且包含于 $[-1/16,1/16]$，因为两端有 $r\le |u_i|\le\sqrt2r$，$v_i$ 同号且 $|v_i|\le(17/16)|u_i|$。
+沿用[标量表示](../holy_grail_polylog/barrier_reflect.md)的 $w=u+v,d=v-u$。固定 $r=1/64$，$s_i=\min(a_i,1-a_i)$，物理坐标 $a_i\pm rs_i$ 在 $w_i$ 轴上给出闭区间 $I_i$。区间含 $[-r,r]$ 且包含于 $[-1/16,1/16]$，因为两端有 $r\le |u_i|\le\sqrt2r$，$v_i$ 同号且 $|v_i|\le(17/16)|u_i|$。
 
-二阶 Taylor 延伸对应 $d=\widetilde\rho_i(w)$，在 $I_i$ 内等于真实的 $\rho_i$，两侧是端点切线，因为外侧 $v$ 对 $u$ 仿射且接口导数连续。由[标量导数界](barrier_reflect.md)和 $F(t)=\sqrt{4+t^2}-2$ 的凸性，
+二阶 Taylor 延伸对应 $d=\widetilde\rho_i(w)$，在 $I_i$ 内等于真实的 $\rho_i$，两侧是端点切线，因为外侧 $v$ 对 $u$ 仿射且接口导数连续。由[标量导数界](../holy_grail_polylog/barrier_reflect.md)和 $F(t)=\sqrt{4+t^2}-2$ 的凸性，
 $$
  |\widetilde\rho_i'|\le\kappa=1/32,\qquad
  |\widetilde\rho_i(w)|\le \min(\kappa |w|,F(|w|)).
@@ -37,11 +37,11 @@ $$
 
 ## 3　何时可以停止
 
-用[原选择阈值](../icml_A_box_sdd_qp/barrier_batch.md)的 $3rs_i/4$，检测误差至多 $rs_i/8$。每个新加入的坐标满足 $|w_i|\ge5r/8$，留下的坐标物理位移至多 $7rs_i/8$。可用带误差界的 $|w_i|$ 上界判定温和性，例如绝对误差 $1/128$、估计值不超过 $31/64$。
+用[原选择阈值](barrier_batch.md)的 $3rs_i/4$，检测误差至多 $rs_i/8$。每个新加入的坐标满足 $|w_i|\ge5r/8$，留下的坐标物理位移至多 $7rs_i/8$。可用带误差界的 $|w_i|$ 上界判定温和性，例如绝对误差 $1/128$、估计值不超过 $31/64$。
 
 若 $Z(S)\le(r/8)^2$，所有未选坐标都温和。更换后剩余坐标的 $w$ 各移动至多 $r/(8\sqrt3)$。因 $u(w)$ 为 1-Lipschitz 且 $\sqrt{D_{ii}}s_i\ge1$，其物理位移至多 $(7/8+1/(8\sqrt3))rs_i$。这时新试算已经解出全真实方程。算法可在每次试算后先用误差至多 $rs_i/64$ 的估计，检查剩余位移是否全小于 $31rs_i/32$。此检查足以认证，也必能识别上述情形。无新增同样可停。这里判定的是精确试算解的性质，返回值另满足所需的求解精度。
 
-由[阻尼能量界](barrier_damping.md)，任意一轮 $Z(S)\le4E/(1-\kappa^2)$，$E=O(k\delta^2)$。故连续温和更换最多 $O(\log(2+k))$ 轮。若期间出现大幅越界，不能跨过该轮套用收缩。
+由[阻尼能量界](../holy_grail_polylog/barrier_damping.md)，任意一轮 $Z(S)\le4E/(1-\kappa^2)$，$E=O(k\delta^2)$。故连续温和更换最多 $O(\log(2+k))$ 轮。若期间出现大幅越界，不能跨过该轮套用收缩。
 
 ## 4　复核范围
 

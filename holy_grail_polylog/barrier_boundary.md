@@ -1,6 +1,6 @@
 # 以可路由的边界注入控制重试次数
 
-[真实终点的重试界](barrier_true_tail.md) · [三维网格应用](barrier_patch_grid.md)
+[真实终点的重试界](../icml_A_box_sdd_qp/barrier_true_tail.md) · [三维网格应用](barrier_patch_grid.md)
 
 **条件子定理。** 把顶点分区，允许跨区弧在终点发生任意大变化。若区内无外部扰动时变化小，且每区能以足够余量和多对数能量路由跨区弧的净注入，那么把跨区弧预选后，所有区同时只需多对数轮重试。此处的能量用各区的最大值，不乘区数或跨区独立环数。
 
@@ -58,7 +58,7 @@ $$
 $$
             |Y_i|\le 1+4\sqrt{E_p}+2E_p .
 $$
-把全部跨区弧纳入 $S_0$，令 $M$ 取此上界对各区的最大值，则[重试定理](barrier_true_tail.md)中 $B_M=0$，所需轮数
+把全部跨区弧纳入 $S_0$，令 $M$ 取此上界对各区的最大值，则[重试定理](../icml_A_box_sdd_qp/barrier_true_tail.md)中 $B_M=0$，所需轮数
 $$
       O\big((1+\max_p W_p/\theta_p^4)\log(2+k)\big).
 $$

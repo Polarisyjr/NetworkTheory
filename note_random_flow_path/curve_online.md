@@ -1,8 +1,8 @@
 # 任意在线曲率序列的条件性障碍
 
-[动态区间归约](curve_ranges.md) · [原始增广方式](random_curve.md) · [有理数检查](checks/test_curve_online.py)
+[动态区间归约](../holy_grail_polylog/curve_ranges.md) · [原始增广方式](random_curve.md) · [有理数检查](checks/test_curve_online.py)
 
-**受限结论。** 若要求[动态区间接口](curve_ranges.md)处理外部任意指定的在线序列，并有近线性预处理和多对数摊还时间，就得到 $O(n^2\,\mathrm{polylog}\,n)$ 时间的在线布尔矩阵向量乘法（OMv）算法。这与 Henzinger、Krinninger、Nanongkai、Saranurak 的 OMv 猜想 1.1 冲突（<https://arxiv.org/pdf/1511.06773>）。以下归约只用固定负载 $h=-c$。每条弧的曲率至多增加一次，倍率至多 $1+1/(64P)$。每个被查询的弧也只查一次。高精度单点查询或常数倍单点平方和查询任选其一就足够。
+**受限结论。** 若要求[动态区间接口](../holy_grail_polylog/curve_ranges.md)处理外部任意指定的在线序列，并有近线性预处理和多对数摊还时间，就得到 $O(n^2\,\mathrm{polylog}\,n)$ 时间的在线布尔矩阵向量乘法（OMv）算法。这与 Henzinger、Krinninger、Nanongkai、Saranurak 的 OMv 猜想 1.1 冲突（<https://arxiv.org/pdf/1511.06773>）。以下归约只用固定负载 $h=-c$。每条弧的曲率至多增加一次，倍率至多 $1+1/(64P)$。每个被查询的弧也只查一次。高精度单点查询或常数倍单点平方和查询任选其一就足够。
 
 这是对通用接口的条件性障碍。真实路径中，更新由当前最优解与固定随机阈值共同决定。下面没有把任意输入向量编码成真实路径上的穿越。这个区别决定后续研究范围。
 

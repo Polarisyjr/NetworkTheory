@@ -34,7 +34,7 @@
 
 [批量路径](icml_A_box_sdd_qp/barrier_batch.md)改用光滑对数障碍，直接求相邻采样点。相对步长为 $\delta$、当前有 $k$ 个变量时，每轮试算越过检测线的未选坐标至多 $O(k\delta^2)$ 个。[静态消元](icml_A_box_sdd_qp/barrier_reduce.md)把其余坐标的相互作用合并进图线性方程。选中部分仍是同类问题，常数精度的 Schur 补配合迭代校正就够用。
 
-[串联下界](holy_grail_polylog/barrier_chain.md)说明只按当前试算越界的坐标扩充集合，可能要多项式轮。这针对一般递归输入，未排除预先选择或其他全局筛选。完整多对数时间仍缺总选择成本的上界。
+[串联下界](icml_A_box_sdd_qp/barrier_chain.md)说明只按当前试算越界的坐标扩充集合，可能要多项式轮。这针对一般递归输入，未排除预先选择或其他全局筛选。完整多对数时间仍缺总选择成本的上界。
 
 [共端点筛选](icml_A_box_sdd_qp/barrier_screen.md)在所有非线性支路共享一个端点时，用带有衰减注入的辅助系统预选远端坐标，绕过顺次选择下界。允许任意连通线性网络，递归后仍满足条件。[有符号扩展](icml_A_box_sdd_qp/barrier_lift.md)还处理一类对角占优矩阵。同一文档第 3–4 节证明，一般网格子图的终点 Hessian 若直接替换为共端点模型并保持原弧坐标，双侧谱界之比可能至少与路径长度成正比。
 
@@ -42,7 +42,7 @@
 
 ## 阻尼路径的计数和限制
 
-[温和更换](holy_grail_polylog/barrier_retries.md)证明，当本轮加入者的归一化变量 $|w_i|\le1/2$ 时，剩余越界平方和至多降至原来的三分之一。[阻尼路径](holy_grail_polylog/barrier_damping.md)允许失败后回退，把一次采样中所有不同入选坐标的总数控制在 $O(k\delta^2\log(2+k))$，含误选。[图表示](holy_grail_polylog/barrier_diagonal.md)说明统一阻尼引入的有中心对角项怎样传给子问题。
+[温和更换](icml_A_box_sdd_qp/barrier_retries.md)证明，当本轮加入者的归一化变量 $|w_i|\le1/2$ 时，剩余越界平方和至多降至原来的三分之一。[阻尼路径](holy_grail_polylog/barrier_damping.md)允许失败后回退，把一次采样中所有不同入选坐标的总数控制在 $O(k\delta^2\log(2+k))$，含误选。[图表示](holy_grail_polylog/barrier_diagonal.md)说明统一阻尼引入的有中心对角项怎样传给子问题。
 
 同一份[下界证明](holy_grail_polylog/barrier_damping.md)表明，即使每条边独立选阻尼，只要还靠当前越界来发现下一批边，仍可能要多项式轮。总入选数和重复求解成本需要分开计算。
 
@@ -62,13 +62,13 @@
 
 [按边分块](holy_grail_polylog/barrier_patches.md)用分块投影与全图投影的差度量跨区环流。移走整块时在全图上收缩，保留块上的修正空间维数不增加。[局部判据](holy_grail_polylog/barrier_patch_rules.md)把误差上界转成预选数，解决了上述长环的全选问题。一般图仍可能有很多独立的跨区环路。
 
-[真实终点的重试界](holy_grail_polylog/barrier_true_tail.md)将重试次数限制在 $B_M+O((1+M)\log(2+k))$，其中 $B_M$ 只计预选后遗漏的、真实归一化移动大于 $M$ 的弧。[边界路由](holy_grail_polylog/barrier_boundary.md)在区内响应小且外部负载可留余量摊开时，按各区的最大能量控制这个门槛。
+[真实终点的重试界](icml_A_box_sdd_qp/barrier_true_tail.md)将重试次数限制在 $B_M+O((1+M)\log(2+k))$，其中 $B_M$ 只计预选后遗漏的、真实归一化移动大于 $M$ 的弧。[边界路由](holy_grail_polylog/barrier_boundary.md)在区内响应小且外部负载可留余量摊开时，按各区的最大能量控制这个门槛。
 
 [三维网格](holy_grail_polylog/barrier_patch_grid.md)比较完整网格、强制分块和两条边连接的立方体。正面结果要求相应的权重或几何条件，尚未覆盖一般缺边网格上的全部采样步。
 
-同一[真实尾部不等式](holy_grail_polylog/barrier_true_tail.md)还给出无条件的 $O(1+\delta\sqrt k)$ 次试算上界，允许任意大幅越界。此界仍不足以证明多对数时间。
+同一[真实尾部不等式](icml_A_box_sdd_qp/barrier_true_tail.md)还给出无条件的 $O(1+\delta\sqrt k)$ 次试算上界，允许任意大幅越界。此界仍不足以证明多对数时间。
 
-[非线性链](holy_grail_polylog/barrier_fast_chain.md)在满足环约束的一般递归输入上给出 $\Omega(\delta\sqrt k/\log(2+\delta\sqrt k))$ 轮的例子。空集启动且只靠当前位移过线选边时，最坏轮数的上下界只差对数因子。一般图上的预选仍有空间。
+[非线性链](icml_A_box_sdd_qp/barrier_fast_chain.md)在满足环约束的一般递归输入上给出 $\Omega(\delta\sqrt k/\log(2+\delta\sqrt k))$ 轮的例子。空集启动且只靠当前位移过线选边时，最坏轮数的上下界只差对数因子。一般图上的预选仍有空间。
 
 ## 一般图上的响应区间
 
@@ -78,11 +78,11 @@
 
 ## 随机分段二次障碍的全局路径
 
-[随机流路径](holy_grail_polylog/random_curve.md)从已知环流出发，沿一个线性参数变化到可以恢复整数最大流的位置。对总容量 $U$、$P=\lceil\log_2(128(m+1)(U+1))\rceil$，在覆盖事件下，连续抽样的切换次数条件期望为 $O(mP^{3/2})$，包括同一阈值的重复穿越。关键是移除一项不改变它的接触时刻，可以把命中次数改写成同一条路径的能量积分。
+[随机流路径](note_random_flow_path/random_curve.md)从已知环流出发，沿一个线性参数变化到可以恢复整数最大流的位置。对总容量 $U$、$P=\lceil\log_2(128(m+1)(U+1))\rceil$，在覆盖事件下，连续抽样的切换次数条件期望为 $O(mP^{3/2})$，包括同一阈值的重复穿越。关键是移除一项不改变它的接触时刻，可以把命中次数改写成同一条路径的能量积分。
 
-[有限精度与动态接口](holy_grail_polylog/curve_events.md)把随机位置和查询参数限制在 $O(P)$ 位，并给出按次定位的误差界。每次改变一条边的二次系数后，仍然需要快速找出全图最先违反的约束。[逐段精确检查](holy_grail_polylog/checks/test_random_curve.py)与[三维网格实验](holy_grail_polylog/evidence/curve_grid.txt)采用慢速实现。总时间目标仍开放。
+[有限精度与动态接口](note_random_flow_path/curve_events.md)把随机位置和查询参数限制在 $O(P)$ 位，并给出按次定位的误差界。每次改变一条边的二次系数后，仍然需要快速找出全图最先违反的约束。[逐段精确检查](note_random_flow_path/checks/test_random_curve.py)与[三维网格实验](note_random_flow_path/evidence/curve_grid.txt)采用慢速实现。总时间目标仍开放。
 
-[切换影响与多步传播](holy_grail_polylog/curve_locality.md)把每层分成独立小项后，用电流投影的局部化界控制所有切换的相对影响。按接收边流速加权后，总和的条件期望仍为 $O(mP\log n)$。[三点反例](holy_grail_polylog/curve_tail.md)排除了直接忽略小项的方案。待解决的问题是如何合并许多小影响，并低成本更新下一次切换的位置。
+[切换影响与多步传播](note_random_flow_path/curve_locality.md)把每层分成独立小项后，用电流投影的局部化界控制所有切换的相对影响。按接收边流速加权后，总和的条件期望仍为 $O(mP\log n)$。[三点反例](note_random_flow_path/curve_tail.md)排除了直接忽略小项的方案。待解决的问题是如何合并许多小影响，并低成本更新下一次切换的位置。
 
 [整段切换筛选](holy_grail_polylog/curve_batches.md)从左端点同时预测所有坐标的可能范围，对已激活项删项时补偿梯度，使当前解不变。连续抽样下，自适应二分树的候选项和节点总数以常数以上概率为 $O(mP^4)$。接受后可在固定投影上联合计算端点，保留小项的累积。第 6 节给出单节点草图。[网格重放](holy_grail_polylog/evidence/curve_batches.txt)逐次核对区间覆盖。下一步要避免每个节点单独支付全图求解，并处理精度。
 
@@ -94,7 +94,7 @@
 
 [动态投影的区间平方和](holy_grail_polylog/curve_ranges.md)给出另一条条件归约。同步维护少量加权投影，只需单坐标和编号区间上的加权平方和。用两个端点之间的稀疏系数变化恢复位移，按时间树合并后稀疏刷新各边的间隙。更新、查询次数及接口之外的工作总量为 $m\,\mathrm{poly}(P)$。当前重点是实现这个动态接口。[网格重放](holy_grail_polylog/evidence/curve_range_grid.txt)只核对数值行为。
 
-[任意在线更新的限制](holy_grail_polylog/curve_online.md)表明，即使固定负载，每条弧只允许小幅增加一次曲率，通用接口也足以解在线布尔矩阵向量乘法。该障碍依赖 OMv 猜想。研究重点收窄到由真实参数路径触发的更新，或允许利用未来信息的联合求解。
+[任意在线更新的限制](note_random_flow_path/curve_online.md)表明，即使固定负载，每条弧只允许小幅增加一次曲率，通用接口也足以解在线布尔矩阵向量乘法。该障碍依赖 OMv 猜想。研究重点收窄到由真实参数路径触发的更新，或允许利用未来信息的联合求解。
 
 ## 低精度的单弧刷新
 
