@@ -224,6 +224,10 @@ dyadic snapshots, endpoint sign changes 72 28
 checks/test_curve_batches.py
 exact gradient transfers, projection envelopes and perturbations 120
 
+checks/test_curve_guard.py
+exact inserts, reused signed measurements 523
+one-sided nearest gap, largest unmasked displacement ratio 604462909807314587353088
+
 checks/test_curve_locality.py
 rational propagation cases, local steps, excursions 120 720 120
 

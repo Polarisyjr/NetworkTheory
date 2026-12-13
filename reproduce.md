@@ -566,3 +566,5 @@ python3 -BS checks/chain_last.py --triangle
 运行 `python3 -BS checks/test_curve_batch_bits.py` 核对[端点重置](curve_batch_bits.md)。在保留左端符号的干扰下，72 个二进端点逐个与枚举激活集比较。
 
 运行 `python3 -BS checks/test_curve_time.py` 核对[时间聚合](curve_time.md)中的局部逆、投影交换和前缀计费。另用 NumPy 运行 `OPENBLAS_NUM_THREADS=1 python3 -Bu checks/curve_time.py` 重放[漏项实验](evidence/curve_time.txt)，运行 `OPENBLAS_NUM_THREADS=1 python3 -Bu checks/curve_promote.py` 重放[空集扩充与倍增实验](evidence/curve_promote.txt)。三者分别是有理数公式检查、给定真实切换支撑的诊断和自主决定加入哪些坐标的稠密实现。
+
+运行 `python3 -BS checks/test_curve_guard.py` 核对[首次越界查询](curve_guard.md)的局部列扩充与读数复用，运行 `OPENBLAS_NUM_THREADS=1 python3 -Bu checks/curve_guard.py` 重放[网格诊断](evidence/curve_guard.txt)。`support` 计所有监测加入，`decoded` 是分桶后需要精确核对的编号数。
