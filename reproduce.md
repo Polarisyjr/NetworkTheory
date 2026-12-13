@@ -602,3 +602,5 @@ python3 -BS checks/chain_last.py --triangle
 运行 `python3 -BS checks/test_curve_split.py` 核对[成对换基](curve_split.md)的有理恒等式、分流与代价。运行 `OPENBLAS_NUM_THREADS=1 python3 -Bu checks/curve_split_grid.py` 对照[整面网格记录](evidence/curve_split_grid.txt)。
 
 运行 `python3 -BS checks/test_curve_split_rails.py` 检查[双通道下界](curve_split_rails.md)的几何、净流差和常数。
+
+运行 `python3 -BS checks/test_curve_boxes.py` 核对[随机网格路由](curve_boxes.md)的正反查询、两种端面连接、守恒与交叉项。
