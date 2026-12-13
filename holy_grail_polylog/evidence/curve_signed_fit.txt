@@ -1,0 +1,6 @@
+asymmetric feedback: 180 halvings, max exact drift 8.12e-16, max error/(2 rho) 0.49989
+grid n=27 m=54: column/B^2 0.14675, max signed ratio 0.00562, bias drift 2e-16, integration error 1.23e-05
+grid n=64 m=106: column/B^2 0.17202, max signed ratio 0.00193, bias drift 9.55e-15, integration error 1.13e-05
+grid n=118 m=163: column/B^2 0.17837, max signed ratio 0.00179, bias drift 1.64e-14, integration error 1.13e-05
+dense empirical mean response errors at 1,10,100,500: 0.49639 0.076539 0.0075808 0.0015458
+signed outer products: relative error 0.01029, error/bound 0.06638

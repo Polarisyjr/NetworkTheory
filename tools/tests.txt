@@ -249,6 +249,21 @@ compressed ladder length old_new_load_x1000 4 3098 2176
 compressed ladder length old_new_load_x1000 8 5021 2285
 compressed ladder length old_new_load_x1000 16 9339 2363
 
+checks/test_curve_balance_fold.py
+grid side, vertices, augmented arcs, dimensions, flow 2 6 18 [4] 4
+grid side, vertices, augmented arcs, dimensions, flow 3 20 88 [5] 9
+grid side, vertices, augmented arcs, dimensions, flow 4 50 234 [5] 16
+varied capacities, refinements, max dimension 50 0 12
+strict refinement [11, 21]
+parallel, dimension 4 10
+parallel, dimension 8 18
+parallel, dimension 16 34
+
+checks/test_curve_balance_group_error.py
+grid, distinct axial rates, groups, peak residual, Gram error 3 9 6 0.00017785230526260853 6.305237192321572e-12
+grid, distinct axial rates, groups, peak residual, Gram error 4 16 6 0.00017704744810501439 2.5997507813608184e-11
+grid, distinct axial rates, groups, peak residual, Gram error 5 25 6 0.00017215922236158882 9.852966668308107e-13
+
 checks/test_curve_balance_ladder.py
 certified crossing in [4,4.2], slope > 1/1000
 1 83 2 111
@@ -263,6 +278,19 @@ checks/test_curve_balance_path.py
 4 10 1/1048576 6 inside
 4 10 1/8 14 inside
 4 10 4 14 outside
+
+checks/test_curve_balance_ray.py
+ladder k, raw edges excluding terminal, mass, budget 1 82 272 328
+ladder k, raw edges excluding terminal, mass, budget 2 592 2048 2368
+ladder k, raw edges excluding terminal, mass, budget 4 4636 16184 18544
+enumerated instances, unique 72 38
+weight perturbation, peak bounds, sampled defect 0 [1.07499707e-10 2.13926628e-08] 2.439678342509143e-13
+weight perturbation, peak bounds, sampled defect 1/100000 [1.07194200e-05 2.14390622e-05] 1.071931314261416e-05
+weight perturbation, peak bounds, sampled defect 1/3 [0.33023794 0.65972254] 0.330237936214029
+
+checks/test_curve_balance_stability.py
+affine primal-dual pairs 330
+two fixed weight centers 120
 
 checks/test_curve_batch_bits.py
 dyadic snapshots, endpoint sign changes 72 28
@@ -878,6 +906,15 @@ n d and (bits, extra parts, errors) 768 4 [(4, 13524, 1654), (6, 3205, 590), (14
 n d and (bits, extra parts, errors) 2048 5 [(5, 33694, 5986), (7, 5689, 1640), (15, 2, 2)]
 queries, trails, covered 19 20 160
 
+checks/test_curve_slot_span.py
+terminal arrays, local views, toggled error coefficients 65536 120 48
+joint nonlinear slot masks 256
+n,d,private pairs,roots sampled 20 times 32 2 116 112
+n,d,private pairs,roots sampled 20 times 256 3 3800 848
+n,d,private pairs,roots sampled 20 times 1024 4 56988 2847
+n,d,private pairs,roots sampled 20 times 4096 5 892652 11798
+queries, accepted, covered 19 10 80
+
 checks/test_curve_split.py
 L symmetric swaps common cycles cuts 3 0 30 29 19 10
 L symmetric swaps common cycles cuts 3 1 33 27 0 0
@@ -1025,6 +1062,138 @@ two layers, cuts, representative changes, refreshes with old roots 1426 1 5
 upper and lower builds, releases, cancelled, ghost hits 5 5 988 2 41
 retained exact buffer, then deletion and endpoint replacement 247 172
 simple bipartite graph, input, output, checks, releases 4096 2048 1024 30
+
+checks/test_flow_box_angle.py
+capacitated graphs certified out of 80 80
+cells m value projections 1 9 1 1
+cells m value projections 4 33 1 1
+cells m value projections 12 97 1 2
+cells m value projections 24 193 1 3
+reverse L m angle modes projections 32 65 0.242536 1 2
+reverse L m angle modes projections 64 129 0.174078 1 2
+reverse L m angle modes projections 128 257 0.124035 1 2
+unequal lengths m modes projections [32, 40, 48] 243 1 2
+unequal lengths m modes projections [33, 55, 67, 91] 496 1 2
+faces L seed m value plain_K2_calls_or_stop learned_K2_calls max_modes dual_iterations_K2 plain_K8_calls
+0 3 42 47 1 2 2 0 3 2
+0 3 43 45 1 2 2 0 3 2
+0 3 44 44 1 4 4 0 5 4
+0 4 42 127 1 4 4 0 5 4
+0 4 43 126 1 6 6 0 9 6
+0 4 44 125 2 8 8 0 12 8
+0 6 42 479 1 7 7 0 10 7
+0 6 43 466 1 5 5 0 10 5
+0 6 44 456 1 stop 15 1 67 10
+0 8 42 1185 1 stop 12 1 55 8
+0 8 43 1182 1 stop 13 1 55 8
+0 8 44 1156 2 stop 21 1 103 19
+1 3 42 25 4 8 8 0 10 9
+1 3 43 26 6 5 5 0 8 5
+1 3 44 22 5 5 5 0 7 5
+1 4 42 83 6 12 12 0 20 12
+1 4 43 81 7 16 16 0 25 16
+1 4 44 80 4 10 10 0 13 10
+1 6 42 368 21 stop 49 2 306 37
+1 6 43 366 20 stop 51 1 171 45
+1 6 44 347 18 stop 29 1 125 27
+1 8 42 988 37 stop 65 2 427 69
+1 8 43 990 37 stop 66 1 338 57
+1 8 44 963 31 stop 88 1 398 99
+
+checks/test_flow_cut_groups.py
+enumerated graph/partition pairs 4060
+hidden bundles m, probes, ranks, cut 27 [6, 6, 6, 6, 6, 6, 6] (2, 4, 4) 91
+wired grid L, m, probes, omitted 2 8 [1, 1] 0
+wired grid L, m, probes, omitted 3 43 [1, 1] 16
+wired grid L, m, probes, omitted 4 116 [1, 1] 52
+unit cube L, m, first split 3 47 46
+unit cube L, m, first split 4 127 127
+unit cube L, m, first split 5 261 257
+ladder rungs, m, first split 4 10 6
+ladder rungs, m, first split 8 22 14
+ladder rungs, m, first split 16 46 30
+
+checks/test_flow_cut_lift.py
+rank, projection, section and orthogonality checks 100
+ladder rungs, m, groups, projections, all corners feasible 4 10 2 1 True
+ladder rungs, m, groups, projections, all corners feasible 8 22 2 1 True
+ladder rungs, m, groups, projections, all corners feasible 16 46 2 1 True
+ladder rungs, m, groups, projections, all corners feasible 32 94 2 1 True
+three-rung cells, m, negative arcs, value each 1 9 1 -1/5
+three-rung cells, m, negative arcs, value each 4 33 4 -1/5
+three-rung cells, m, negative arcs, value each 12 97 12 -1/5
+cube L seed m k d upper optimum negative overfull certified 3 42 47 3 3 1 1 16 0 False
+cube L seed m k d upper optimum negative overfull certified 3 43 45 2 2 1 1 12 0 False
+cube L seed m k d upper optimum negative overfull certified 3 44 44 3 3 2 1 14 0 False
+cube L seed m k d upper optimum negative overfull certified 4 42 127 3 3 1 1 51 0 False
+cube L seed m k d upper optimum negative overfull certified 4 43 126 2 2 1 1 58 0 False
+cube L seed m k d upper optimum negative overfull certified 4 44 125 3 3 2 2 47 0 False
+
+checks/test_flow_order.py
+rational tests, prefix refutations, largest cost/dual 600 33 2.11958
+prescribed closest flows and dual order checks 150
+strip length m sweep_flow 8 45 2
+strip length m sweep_flow 32 165 2
+strip length m sweep_flow 128 645 2
+strip length m sweep_flow 512 2565 2
+strip length m sweep_flow 2048 10245 2
+BFS faces L m target rounds recovered last_defect 0 3 47 1 7 True 0.99131
+BFS faces L m target rounds recovered last_defect 0 4 127 1 12 False 1.47674
+BFS faces L m target rounds recovered last_defect 0 6 479 1 12 False 2.22716
+BFS faces L m target rounds recovered last_defect 0 8 1185 1 12 False 2.5899
+BFS faces L m target rounds recovered last_defect 1 3 25 4 10 True 0.71911
+BFS faces L m target rounds recovered last_defect 1 4 83 6 12 False 3.75739
+BFS faces L m target rounds recovered last_defect 1 6 368 21 12 False 19.58481
+BFS faces L m target rounds recovered last_defect 1 8 988 37 12 False 45.73394
+
+checks/test_flow_order_comparison.py
+strip length angle_status projections modes BFS_rounds 8 flow 5 0 1
+strip length angle_status projections modes BFS_rounds 16 flow 8 1 1
+strip length angle_status projections modes BFS_rounds 32 flow 22 3 1
+strip length angle_status projections modes BFS_rounds 64 angle 28 4 1
+strip length angle_status projections modes BFS_rounds 128 angle 33 4 1
+faces L m target rounds success within 32 rounds
+0 3 47 1 4 True
+0 4 127 1 9 True
+0 6 479 1 29 True
+0 8 1185 1 26 True
+1 3 25 4 5 True
+1 4 83 6 12 True
+1 6 368 21 32 False
+1 8 988 37 32 False
+
+checks/test_flow_order_cost.py
+interval systems feasible refuted 1377 23
+mixed-cost graph sweeps checked refuted 459 41
+
+checks/test_flow_order_mincost.py
+mincost exhaustively ordered and certified out of 50, max rounds 50 3
+
+checks/test_flow_order_predict.py
+faces L seed m F direct rounds status wins(BFS reverse plain weighted ray) final_deficit
+0 3 42 47 1 1 2 flow 1 0 1 0 0 0
+0 4 42 127 1 1 3 flow 1 0 0 1 1 0
+0 6 42 479 1 1 5 flow 2 0 2 1 0 0
+0 8 42 1185 1 1 5 flow 1 0 0 2 2 0
+1 3 42 25 4 1 2 flow 0 0 1 1 0 0
+1 4 42 83 6 1 3 flow 0 0 2 0 1 0
+1 6 42 368 21 1 7 flow 0 0 2 4 1 0
+1 6 42 368 21 0 8 flow 1 0 2 5 0 0
+1 8 42 988 37 1 11 flow 0 0 1 9 1 0
+1 8 42 988 37 0 11 flow 0 0 2 9 0 0
+1 6 43 366 20 1 6 flow 0 0 1 4 1 0
+1 8 43 990 37 1 8 flow 0 0 2 4 2 0
+1 8 44 963 31 1 9 flow 0 0 1 5 3 0
+
+checks/test_flow_order_search.py
+wired L m value target/type/rounds 4 83 6 [(4, 'flow', 3), (6, 'flow', 4), (7, 'cut', 2)]
+wired L m value target/type/rounds 6 368 21 [(12, 'flow', 5), (18, 'flow', 5), (21, 'flow', 8), (23, 'cut', 2), (22, 'cut', 3)]
+wired L m value target/type/rounds 8 988 37 [(23, 'flow', 5), (34, 'flow', 7), (40, 'cut', 2), (37, 'flow', 11), (38, 'cut', 5)]
+
+checks/test_flow_order_share.py
+explicit interval comparisons total refuted 650 88
+mixed graphs exact-optimum random-ray skip 400 400 400
+crossing cut families total strict cancellation 180 168
 
 checks/test_frozen.py
 ordered prefixes 322560

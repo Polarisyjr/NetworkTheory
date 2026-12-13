@@ -1,0 +1,14 @@
+weighted grid vertices 64 edges 117
+steps 512
+forests 24 roots range 30 32 two-root regions 43
+max avg load 9, mean absolute B norm 4.7135, lift second moment 2.5781
+divergence 8.05e-14, kills cycles 5.3e-14, walk drift 0.417
+steps 65536
+forests 24 roots range 30 32 two-root regions 43
+max avg load 9, mean absolute B norm 4.7135, lift second moment 2.5781
+divergence 8.05e-14, kills cycles 5.3e-14, walk drift 9.29e-12
+q 1, projection error 0.008369
+q 3, projection error 5.862e-07
+q 6, projection error 3.429e-13
+q 9, projection error 1.052e-14
+mixed-weight forest trials 144 two-root regions 91

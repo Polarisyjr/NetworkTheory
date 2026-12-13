@@ -1,0 +1,8 @@
+rational shifts=37x55 max_cardinal=8.892e+14 spectral_error=8.327e-17
+axis n=511 edge=0 max_analysis=81 max_row=72 discarded=5.40e-16
+axis n=511 edge=1 max_analysis=78 max_row=67 discarded=1.34e-16
+weak T=4 schur_error=1.82e-11 flow_rel=4.98e-09 raw/masked=2.30e+04 hits=8
+split T=5 schur_error=3.70e-11 flow_rel=2.39e-13 raw/masked=1.08e+00 hits=5
+rejoin T=10 schur_error=1.47e-10 flow_rel=3.89e-10 raw/masked=1.58e+02 hits=5
+zero T=8 schur_error=6.02e-11 flow_abs=1.03e-10 raw=1.04e+02 hits=0
+combined columns=2188 removed=8 inverse_error=9.88e-08 flow_abs=1.59e-06 hits=2

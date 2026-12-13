@@ -1,0 +1,4 @@
+algebra n=27 m=54 gain_ratio=[0.99674,2.9506] mass_1over64=0.94233 componentwise_leak=0.57937
+side=3 neck=0 arcs=110 y_steps=7122 g_steps=1545 peak_div=2.0922 peak_r=2.1218 q_error=4.8e-10 k8=0.053506 k15=0.00038119
+algebra n=32 m=61 gain_ratio=[1.1535,3.3287] mass_1over64=0.9591 componentwise_leak=0.57259
+side=4 neck=1 arcs=124 y_steps=9558 g_steps=1830 peak_div=2.3634 peak_r=2.114 q_error=5.3e-10 k8=0.06279 k15=0.00031359

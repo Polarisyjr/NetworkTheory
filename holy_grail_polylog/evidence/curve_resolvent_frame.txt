@@ -1,0 +1,9 @@
+nested_masks=625 telescope_error=1.4e-15 min_Jensen_gap=0.004113
+bucket_trials=21 accepted_pairs=211
+bucket_path n=12 m=11 t=6 reps=8 cols/rep=37.6 max_vertex/rep=10.00 max_col_sq=0.7633 spectrum=[0.44073,2.0163] slow=0.46101
+cube n=27 m=54 t=5 reps=20 cols/rep=70.2 max_vertex/rep=7.60 max_col_sq=1.111 spectrum=[0.38923,2.6139] slow=0.47548
+holes n=27 m=43 t=10 reps=20 cols/rep=148.6 max_vertex/rep=18.75 max_col_sq=1.215 spectrum=[0.60598,2.7433] slow=0.62507
+cube n=64 m=144 t=5 reps=20 cols/rep=151.2 max_vertex/rep=8.80 max_col_sq=1.22 spectrum=[0.23096,2.489] slow=0.26672
+holes n=64 m=116 t=13 reps=20 cols/rep=433.8 max_vertex/rep=23.45 max_col_sq=1.374 spectrum=[0.58201,2.9094] slow=0.98633
+path n=90 m=89 t=12 reps=20 cols/rep=334.6 max_vertex/rep=25.15 max_col_sq=1.093 spectrum=[0.58483,2.2786] slow=0.67912
+bridge n=48 m=93 t=20 reps=20 cols/rep=207.2 max_vertex/rep=29.15 max_col_sq=1.093 spectrum=[1.0484,2.0965] slow=1.5293

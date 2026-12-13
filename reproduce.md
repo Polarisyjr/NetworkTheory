@@ -462,7 +462,7 @@ tools/run maxflow_single_chain/checks/test_record_chain.py
 
 ## 重新执行并比对
 
-[重放脚本](tools/recheck.py) 依次执行现行测试，并与 [Python 输出](tools/tests.txt) 逐行比较。可用多个进程。加 full 选项还执行[第 20 节](maxflow_single_chain/integration.md)完整倍率回放，耗时明显更长。程序只读记录。只执行 validate.py 会核对清单、文档引用、声明名及保存的流割证书，不会重新运行这些求解器。参考环境为 Python 3.8，随机序列和集合遍历顺序随版本而变。
+[重放脚本](tools/recheck.py) 对六项数值测试启用 NumPy 并设 `OPENBLAS_NUM_THREADS=1`，其余仍用 `-BS`。脚本依次执行现行测试，并与 [Python 输出](tools/tests.txt) 逐行比较。可用多个进程。加 full 选项还执行[第 20 节](maxflow_single_chain/integration.md)完整倍率回放，耗时明显更长。程序只读记录。只执行 validate.py 会核对清单、文档引用、声明名及保存的流割证书，不会重新运行这些求解器。参考环境为 Python 3.8，随机序列和集合遍历顺序随版本而变。
 
 ~~~bash
 python3 -B tools/recheck.py --jobs 6
@@ -640,6 +640,75 @@ tools/run maxflow_single_chain/checks/chain_last.py --triangle
 运行 `tools/run holy_grail_polylog/checks/test_curve_balance_path.py` 核对[固定权重试算](holy_grail_polylog/curve_balance_path.md)的投影残差、区间延伸、环流修复和接受拒绝两种情形。另用 `OPENBLAS_NUM_THREADS=1 tools/run holy_grail_polylog/checks/curve_balance_grid.py` 重放[浮点试验](holy_grail_polylog/evidence/curve_balance_grid.txt)，需要 NumPy，末端验收整数流割。
 
 运行 `tools/run holy_grail_polylog/checks/test_curve_balance_ladder.py` 检查[网格急转附例](holy_grail_polylog/curve_balance_ladder.md)的单元响应、嵌入和权重。
+
+运行 `tools/run holy_grail_polylog/checks/test_flow_cut_groups.py` 和 `tools/run holy_grail_polylog/checks/test_flow_cut_lift.py` 可依次重放[原图分组](holy_grail_polylog/flow_cut_groups.md)与[修正维数](holy_grail_polylog/flow_cut_lift.md)的[检查记录](holy_grail_polylog/evidence/flow_cut_groups.txt)。小图用有理数消元，对照穷举分组、独立守恒投影和残量搜索。随机网格最后一列表示指定源割总量的最小能量还原能否通过盒约束。程序未实现有限精度椭球法。
+
+运行 `OPENBLAS_NUM_THREADS=1 tools/run holy_grail_polylog/checks/test_flow_box_angle.py` 重放[有向盒投影](holy_grail_polylog/flow_box_angle.md)的[数值记录](holy_grail_polylog/evidence/flow_box_angle.txt)。需要 NumPy。小图穷举最小割，网格另用独立残量搜索对照。只用浮点数诊断中间角度和小维优化，结果用原图整数流割验收。记录中的 stop 指当前参数下不再继续试探。
+
+依次运行 `tools/run holy_grail_polylog/checks/test_flow_order.py` 和 `OPENBLAS_NUM_THREADS=1 tools/run holy_grail_polylog/checks/test_flow_order_comparison.py` 重放[整串有向割](holy_grail_polylog/flow_order.md)和[双轨例](holy_grail_polylog/flow_order_strip.md)的[记录](holy_grail_polylog/evidence/flow_order.txt)。前者用有理数核对前缀不等式、对偶界、内积下降、格距误差和按已知最优势构造的最近流。后者用 NumPy 提议电流次序和运行原选势差算法。比较中的目标值由独立程序或构造给出，只验可行性，未假设获得一般图的选序保证。
+
+[带费用的前缀扫描](holy_grail_polylog/flow_order_cost.md)的[检查记录](holy_grail_polylog/evidence/flow_order_cost.txt)依次运行以下三项。第一项核对区间覆盖与有初始费用的盒修正。第二项对已知可行目标验收整数流，使用 NumPy 生成次序与备选步。第三项只在至多四个点的图上穷举排序，另穷举整数流复核费用。
+
+```sh
+tools/run holy_grail_polylog/checks/test_flow_order_cost.py
+OPENBLAS_NUM_THREADS=1 tools/run holy_grail_polylog/checks/test_flow_order_predict.py
+tools/run holy_grail_polylog/checks/test_flow_order_mincost.py
+```
+
+运行 `OPENBLAS_NUM_THREADS=1 tools/run holy_grail_polylog/checks/test_flow_order_search.py` 重放[未知目标值的二分](holy_grail_polylog/evidence/flow_order_search.txt)。只保留点势次序，按实际发现的割收紧上界。不使用对照算法输入最优值，若迭代未决则停止并记录。
+
+依次运行 `tools/run holy_grail_polylog/checks/test_flow_order_share.py` 和 `tools/run holy_grail_polylog/checks/flow_order_bridge.py` 重放[割间费用分摊](holy_grail_polylog/flow_order_share.md)的[检查记录](holy_grail_polylog/evidence/flow_order_share.txt)。逐行展开对照 650 组区间，在 400 张混合费用图上核对最优点势、随机方向和免费跳层弧，另对 180 组交叉割检查分摊、忽略入割流和真实增益之间的不等式。五张三维网格逐点验算电势、共同的前缀可行向量、试送后强制通流的层以及实际点势收益。
+
+运行 `OPENBLAS_NUM_THREADS=1 tools/run holy_grail_polylog/checks/curve_far_run.py` 重放[批量重建](holy_grail_polylog/curve_far_batch.md)的[记录](holy_grail_polylog/evidence/curve_far.txt)。稠密对照检查剪枝后投影、旧加项下传、历史版本和位移，另测按颜色探测和电导插值。运行 `OPENBLAS_NUM_THREADS=1 tools/run holy_grail_polylog/checks/curve_far_ground.py` 复核[统一接地与移除](holy_grail_polylog/curve_far_ground.md)，含不连通图。两项均需 NumPy，均未实现全部快速数据结构。
+
+运行 `OPENBLAS_NUM_THREADS=1 tools/run holy_grail_polylog/checks/curve_demand_sample.py` 复核[点需求抽样](holy_grail_polylog/curve_demand_sample.md)的[二阶矩记录](holy_grail_polylog/evidence/curve_demand_sample.txt)。使用 NumPy，枚举小图抽样律，电势表以扰动能量代替，最后一步用稠密投影。
+
+运行 `OPENBLAS_NUM_THREADS=1 tools/run holy_grail_polylog/checks/curve_oblique.py` 复核[森林分布](holy_grail_polylog/curve_portal_balance.md)和[递归斜投影](holy_grail_polylog/curve_oblique.md)的[分项记录](holy_grail_polylog/evidence/curve_oblique.txt)。需要 NumPy。小图以连通分量代替扩张分解，用稠密矩阵检查散度和误差传递。
+
+运行 `OPENBLAS_NUM_THREADS=1 tools/run holy_grail_polylog/checks/curve_signed_mass.py` 检查[稀疏列归一化](holy_grail_polylog/curve_signed_mass.md)和[改边投影](holy_grail_polylog/curve_signed_block.md)，见[记录](holy_grail_polylog/evidence/curve_signed_mass.txt)。需要 NumPy。用已知边际的测试耦合和直接求逆的投影做分项检查，未实现完整建表。
+
+运行 `OPENBLAS_NUM_THREADS=1 tools/run holy_grail_polylog/checks/curve_signed_fit.py` 复核[有向消元](holy_grail_polylog/curve_feedback.md)和[带符号拟合](holy_grail_polylog/curve_signed_fit.md)的[小图结果](holy_grail_polylog/evidence/curve_signed_fit.txt)。使用 NumPy。程序直接计算稠密逆核和矩阵指数，测试局部圆周抽样，未实现全局二分图稀疏化。
+
+运行 `OPENBLAS_NUM_THREADS=1 tools/run holy_grail_polylog/checks/curve_forest_cycle.py` 重放[森林环流能量](holy_grail_polylog/curve_forest_cycle.md)的[小图检查](holy_grail_polylog/evidence/curve_forest_cycle.txt)。需要 NumPy。坐标检查用缩短的折线，电流比较保留实际总电阻。另测组间为星和超立方体的两种情形。
+
+运行 `OPENBLAS_NUM_THREADS=1 tools/run holy_grail_polylog/checks/curve_transport.py` 核对[跨版本传递](holy_grail_polylog/curve_transport.md)与[历史记录](holy_grail_polylog/evidence/curve_transport.txt)，运行 `OPENBLAS_NUM_THREADS=1 tools/run holy_grail_polylog/checks/curve_expander_cancel.py` 核对[稀疏点势](holy_grail_polylog/curve_expander_cancel.md)与[梯度抵消记录](holy_grail_polylog/evidence/curve_expander_cancel.txt)。均需 NumPy，分项测试不代表整套历史数据结构。
+
+运行 `OPENBLAS_NUM_THREADS=1 tools/run holy_grail_polylog/checks/curve_read_grid.py` 重放[三维测量图](holy_grail_polylog/curve_read_grid.md)与[树上能量抽样](holy_grail_polylog/curve_tree_energy.md)的[分项检查](holy_grail_polylog/evidence/curve_read_grid.txt)。需要 NumPy。坐标测试缩短竖线，电流测试保留其真实总电阻。
+
+运行 `OPENBLAS_NUM_THREADS=1 tools/run holy_grail_polylog/checks/curve_greedy_read.py` 重放[贪心修正](holy_grail_polylog/curve_greedy_read.md)的[区间、抽样和方向选择检查](holy_grail_polylog/evidence/curve_greedy_read.txt)。需要 NumPy。自适应部分以有界扰动代替抽样，三层转移另验。
+
+运行 `OPENBLAS_NUM_THREADS=1 tools/run holy_grail_polylog/checks/curve_product_inverse.py` 重放[乘积图有理展开与正交基](holy_grail_polylog/curve_product_inverse.md)和[批量失效](holy_grail_polylog/curve_product_failures.md)的[分项检查](holy_grail_polylog/evidence/curve_product_inverse.txt)。需要 NumPy。第 7 节说明各项测试采用的独立输入和稠密参照。
+
+运行 `OPENBLAS_NUM_THREADS=1 tools/run holy_grail_polylog/checks/curve_hidden_graph.py` 重放[点对打包与终端图](holy_grail_polylog/evidence/curve_hidden_graph.txt)，运行 `OPENBLAS_NUM_THREADS=1 tools/run holy_grail_polylog/checks/curve_hidden_blocks.py` 重放[完全二分图细分与抽样](holy_grail_polylog/evidence/curve_hidden_blocks.txt)。见[核验范围](holy_grail_polylog/curve_hidden_graph.md)。运行 `OPENBLAS_NUM_THREADS=1 tools/run holy_grail_polylog/checks/curve_hidden_matvec.py` 重放[矩形因子移位](holy_grail_polylog/evidence/curve_hidden_matvec.txt)。以上三项需要 NumPy。
+
+运行 `tools/run holy_grail_polylog/checks/curve_soft_scale.py` 重放[容量参考两点图](holy_grail_polylog/evidence/curve_soft_scale.txt)。使用标准库，核验范围见[原抽样规则的限制](holy_grail_polylog/curve_soft_scale.md)。
+
+运行 `tools/run holy_grail_polylog/checks/curve_soft_turns.py` 重放[错开急转的标量检查](holy_grail_polylog/evidence/curve_soft_turns.txt)。使用标准库，核验范围见[错开急转第 5 节](holy_grail_polylog/curve_soft_turns.md)。
+
+运行 `OPENBLAS_NUM_THREADS=1 tools/run holy_grail_polylog/checks/curve_soft_balance.py` 重放[混合残差与树修正](holy_grail_polylog/evidence/curve_soft_balance.txt)。运行 `OPENBLAS_NUM_THREADS=1 tools/run holy_grail_polylog/checks/curve_soft_ports.py` 重放[分离例外条件](holy_grail_polylog/evidence/curve_soft_ports.txt)。两者需要 NumPy，核验范围见[混合残差第 8 节](holy_grail_polylog/curve_soft_balance.md)和[分离例外约束第 7 节](holy_grail_polylog/curve_soft_ports.md)。
+
+运行 `OPENBLAS_NUM_THREADS=1 tools/run holy_grail_polylog/checks/curve_frame_bands.py` 重放[跨档校正](holy_grail_polylog/evidence/curve_frame_bands.txt)。需要 NumPy，核验范围见[跨档一次校正第 6 节](holy_grail_polylog/curve_frame_bands.md)。
+
+运行 `OPENBLAS_NUM_THREADS=1 tools/run holy_grail_polylog/checks/curve_frame_lifts.py` 重放[两批改权的网格检查](holy_grail_polylog/evidence/curve_frame_lifts.txt)。需要 NumPy，核验范围见[局部环流和点势第 5 节](holy_grail_polylog/curve_frame_lifts.md)。
+
+运行 `OPENBLAS_NUM_THREADS=1 tools/run holy_grail_polylog/checks/curve_product_frame.py` 重放[乘积图环流和成对选列](holy_grail_polylog/evidence/curve_product_frame.txt)。运行 `OPENBLAS_NUM_THREADS=1 tools/run holy_grail_polylog/checks/curve_frame_mix.py` 重放[两坐标反例与动态组合](holy_grail_polylog/evidence/curve_frame_mix.txt)。两项均需 NumPy。核验范围见[乘积图第 7 节](holy_grail_polylog/curve_product_frame.md)及[动态组合第 6 节](holy_grail_polylog/curve_frame_mix.md)。
+
+运行 `OPENBLAS_NUM_THREADS=1 tools/run holy_grail_polylog/checks/curve_harmonic_records.py` 重放[随机调和基](holy_grail_polylog/evidence/curve_harmonic_records.txt)。运行 `OPENBLAS_NUM_THREADS=1 tools/run holy_grail_polylog/checks/curve_resolvent_frame.py` 重放[稀疏逆因子](holy_grail_polylog/evidence/curve_resolvent_frame.txt)。前者核对排序矩、归一化、队列更新及三维网格最低频率方向。后者枚举保留历史，核对分桶、局部边界误差与梯度空间全谱。详见[核验范围](holy_grail_polylog/curve_resolvent_frame.md)。两项均需 NumPy。
+
+运行 `OPENBLAS_NUM_THREADS=1 tools/run holy_grail_polylog/checks/curve_far_ports.py` 重放[测量边编码与动态抽样的检查](holy_grail_polylog/evidence/curve_far_ports.txt)。需要 NumPy。串联竖线先精确合并电阻，再用接地拉普拉斯解核对编码。另用 QR 对照三条公共边的消元，枚举小电路的路径分布。未实现快速数据结构和有限位抽样。
+
+运行 `tools/run holy_grail_polylog/checks/curve_tree_repair.py` 重放[单批修树的检查记录](holy_grail_polylog/evidence/curve_tree_repair.txt)。在缺边立方网格上显式构建商图与树段，用整数逐项核对基本割负载上界、断点代价和最终伸展。程序使用分量对抽样和静态 M113。另运行 `tools/run holy_grail_polylog/checks/curve_tree_sketch.py` 重放最后一行。分别核对原始边编号恢复和逐割投影。两项均未实现在线选弧和完整快速数据结构。
+
+运行 `tools/run holy_grail_polylog/checks/flow_march_run.py` 重放[入弧预算](holy_grail_polylog/flow_march.md)的[数值与整数证书](holy_grail_polylog/evidence/flow_march.txt)。检查线性费用、整数二次折点、反向误差、给定预算比例时的最大流验收和逐点乘权轨迹的维数下界。最后一项先用浮点数寻找右逆，再用整数验收，选到的子集可能因浮点环境而异。另运行 `tools/run holy_grail_polylog/checks/flow_march_orders.py` 复查线性传播提议次序的实验。
+
+[投影分组](holy_grail_polylog/curve_balance_fold.md)、[线性势](holy_grail_polylog/curve_balance_ray.md)和[路径稳定性](holy_grail_polylog/curve_balance_stability.md)的[复核记录](holy_grail_polylog/evidence/curve_balance_round4.txt)可按以下顺序重放。后三项需要 NumPy。第一项是有理数小图算法，后续使用浮点比较的部分没有做严格向外舍入。
+
+```bash
+tools/run holy_grail_polylog/checks/test_curve_balance_fold.py
+OPENBLAS_NUM_THREADS=1 tools/run holy_grail_polylog/checks/test_curve_balance_group_error.py
+OPENBLAS_NUM_THREADS=1 tools/run holy_grail_polylog/checks/test_curve_balance_ray.py
+OPENBLAS_NUM_THREADS=1 tools/run holy_grail_polylog/checks/test_curve_balance_stability.py
+```
 
 运行 `tools/run holy_grail_polylog/checks/test_curve_forest_pack.py` 检查[独立端点图的两条新边闭环](holy_grail_polylog/curve_forest_pack.md)，含树枝复用限制、独立端点和网格拉回。
 

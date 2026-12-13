@@ -1,0 +1,2 @@
+weighted=0 levels=11 factor_error=4.66e-15 null_error=3.31e-14 final_min=0.78049
+weighted=1 levels=17 factor_error=7.66e-15 null_error=2.22e-12 final_min=0.76621

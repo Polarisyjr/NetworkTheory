@@ -1,0 +1,8 @@
+explicit interval comparisons total refuted 650 88
+mixed graphs exact-optimum random-ray skip 400 400 400
+crossing cut families total strict cancellation 180 168
+depth m twice_G ratios(fwd rev electric probe probe_skip probe_share) 8 64 56 0.231027 0.231027 0.46596 0.591518 0.776786 0.77662
+depth m twice_G ratios(fwd rev electric probe probe_skip probe_share) 32 112 104 0.124399 0.124399 0.250901 0.664663 0.879808 0.879719
+depth m twice_G ratios(fwd rev electric probe probe_skip probe_share) 128 304 296 0.043708 0.043708 0.088155 0.720017 0.95777 0.957739
+depth m twice_G ratios(fwd rev electric probe probe_skip probe_share) 512 1072 1064 0.012159 0.012159 0.024524 0.741659 0.988252 0.988243
+depth m twice_G ratios(fwd rev electric probe probe_skip probe_share) 2048 4144 4136 0.003128 0.003128 0.006309 0.747854 0.996978 0.996976

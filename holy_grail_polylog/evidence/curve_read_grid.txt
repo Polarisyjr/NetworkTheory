@@ -1,0 +1,8 @@
+a=2 forest_edges=662 wires=12 degree=3 H=37748736 code_l1/N=1.33e-06
+  Gram_bound=4.29e-06 min_gap=0.3814 max_series_error=7.1e-16 cost/energy<=1.0022
+a=4 forest_edges=17860 wires=96 degree=3 H=419430400 code_l1/N=7.22e-07
+  Gram_bound=2.37e-06 min_gap=0.4834 max_series_error=1.2e-15 cost/energy<=1.0002
+chain changes=200 mean_and_second_moment=ok
+common scale=1e+00 raw/energy=1.08 budget/energy=1.0034 error=9.5e-16
+common scale=1e+03 raw/energy=1.51e+05 budget/energy=1.0113 error=6e-13
+common scale=1e+06 raw/energy=3.32e+11 budget/energy=0.9987 error=1.6e-09

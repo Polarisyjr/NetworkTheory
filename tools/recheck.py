@@ -12,9 +12,22 @@ from lean import ROOT, GROUPS, group_files, locate
 ENV = dict(os.environ, PYTHONPATH=os.pathsep.join(str(ROOT / g / 'checks') for g in GROUPS))
 
 
+NUMPY_TESTS = {
+    'checks/test_curve_balance_group_error.py',
+    'checks/test_curve_balance_stability.py',
+    'checks/test_flow_box_angle.py',
+    'checks/test_flow_order_comparison.py',
+    'checks/test_flow_order_predict.py',
+    'checks/test_flow_order_search.py',
+}
+
+
 def check(args):
     name, expected = args
-    result = subprocess.run([sys.executable, '-BS', *name], cwd=locate('checks', name[0][7:]).parents[1], env=ENV,
+    numerical = name[0] in NUMPY_TESTS
+    env = dict(ENV, OPENBLAS_NUM_THREADS='1') if numerical else ENV
+    flags = '-B' if numerical else '-BS'
+    result = subprocess.run([sys.executable, flags, *name], cwd=locate('checks', name[0][7:]).parents[1], env=env,
                             text=True, stdout=subprocess.PIPE, check=True)
     compare(name, expected, result.stdout)
 

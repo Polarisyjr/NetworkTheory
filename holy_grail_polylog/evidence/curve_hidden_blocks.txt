@@ -1,0 +1,2 @@
+n=2048 initial_pairs=1048576 max_live_endpoints=2048 pairs=[1048576, 1048576, 524028, 262127, 262127, 16333] sampled=147456 worst_probe=0.028216
+n=8192 initial_pairs=16777216 max_live_endpoints=8192 pairs=[8388176, 8388176, 8388176, 8388176, 2097731, 2097731] sampled=589824 worst_probe=0.01343

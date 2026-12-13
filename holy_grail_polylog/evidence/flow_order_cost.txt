@@ -1,0 +1,17 @@
+interval systems feasible refuted 1377 23
+mixed-cost graph sweeps checked refuted 459 41
+faces L seed m F direct rounds status wins(BFS reverse plain weighted ray) final_deficit
+0 3 42 47 1 1 2 flow 1 0 1 0 0 0
+0 4 42 127 1 1 3 flow 1 0 0 1 1 0
+0 6 42 479 1 1 5 flow 2 0 2 1 0 0
+0 8 42 1185 1 1 5 flow 1 0 0 2 2 0
+1 3 42 25 4 1 2 flow 0 0 1 1 0 0
+1 4 42 83 6 1 3 flow 0 0 2 0 1 0
+1 6 42 368 21 1 7 flow 0 0 2 4 1 0
+1 6 42 368 21 0 8 flow 1 0 2 5 0 0
+1 8 42 988 37 1 11 flow 0 0 1 9 1 0
+1 8 42 988 37 0 11 flow 0 0 2 9 0 0
+1 6 43 366 20 1 6 flow 0 0 1 4 1 0
+1 8 43 990 37 1 8 flow 0 0 2 4 2 0
+1 8 44 963 31 1 9 flow 0 0 1 5 3 0
+mincost exhaustively ordered and certified out of 50, max rounds 50 3

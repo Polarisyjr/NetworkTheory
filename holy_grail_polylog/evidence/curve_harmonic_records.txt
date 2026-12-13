@@ -1,0 +1,21 @@
+orders=120 max_mean_exp2=5.37747 bound=6
+weighted=0 L=3 max_records=2.570 abs_op=1.835 mean_sq=0.00484 op_err=0.2752
+weighted=0 L=4 max_records=3.150 abs_op=2.108 mean_sq=0.00718 op_err=0.4272
+weighted=0 L=5 max_records=3.872 abs_op=2.326 mean_sq=0.00876 op_err=0.5430
+weighted=0 L=6 max_records=4.156 abs_op=2.507 mean_sq=0.00986 op_err=0.6335
+weighted=1 L=3 max_records=2.964 abs_op=1.701 mean_sq=0.00688 op_err=0.3026
+weighted=1 L=4 max_records=3.996 abs_op=2.043 mean_sq=0.01186 op_err=0.5601
+weighted=1 L=5 max_records=4.743 abs_op=2.166 mean_sq=0.01078 op_err=0.5398
+weighted=1 L=6 max_records=4.897 abs_op=2.379 mean_sq=0.01516 op_err=0.7240
+L=4 denom=8 entries=208 edge_visits=1248 mean_col_energy=0.98733 first_mode=0.35904
+L=4 denom=32 entries=322 edge_visits=2022 mean_col_energy=0.99206 first_mode=0.48951
+L=8 denom=8 entries=1856 edge_visits=11136 mean_col_energy=0.98510 first_mode=0.12315
+L=8 denom=32 entries=3260 edge_visits=21630 mean_col_energy=0.98975 first_mode=0.19081
+L=12 denom=8 entries=6480 edge_visits=38880 mean_col_energy=0.98434 first_mode=0.06048
+L=12 denom=32 entries=11838 edge_visits=80088 mean_col_energy=0.98895 first_mode=0.09491
+L=16 denom=8 entries=15616 edge_visits=93696 mean_col_energy=0.98396 first_mode=0.03571
+L=16 denom=32 entries=29248 edge_visits=200358 mean_col_energy=0.98852 first_mode=0.05748
+L=24 denom=8 entries=53568 edge_visits=321408 mean_col_energy=0.98357 first_mode=0.01663
+L=24 denom=32 entries=102537 edge_visits=710376 mean_col_energy=0.98814 first_mode=0.02692
+L=32 denom=8 entries=128000 edge_visits=768000 mean_col_energy=0.98338 first_mode=0.00957
+L=32 denom=32 entries=247548 edge_visits=1723284 mean_col_energy=0.98792 first_mode=0.01551

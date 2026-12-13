@@ -1,0 +1,2 @@
+n=27 m=71 exceptional=20 rank=4 updates=96 min_gain=1.3652 soft_err=1.9e-14 hard_err=2.6e-11 premature_abs=16.259
+n=32 m=78 exceptional=20 rank=4 updates=96 min_gain=1.469 soft_err=3.5e-14 hard_err=2.5e-11 premature_abs=26.541

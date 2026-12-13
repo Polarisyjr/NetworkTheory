@@ -1,0 +1,8 @@
+terminals=6 outer=48 empty=113 pruned=54365 block_checks=8 range=[0.12924,0.13985]
+grid3 weighted=0 columns=1247 scaled=0 schur_cond=1.5953 plus_cond=1.3944
+terminals=6 outer=48 empty=528 pruned=141390 block_checks=8 range=[35.431,37.154]
+grid3 weighted=0 columns=1247 scaled=1 schur_cond=1.53 plus_cond=1.3724
+terminals=6 outer=48 empty=144 pruned=58850 block_checks=14 range=[0.013536,0.15272]
+grid3 weighted=1 columns=2666 scaled=0 schur_cond=28.819 plus_cond=24.703
+terminals=6 outer=48 empty=309 pruned=113722 block_checks=14 range=[12.506,41.083]
+grid3 weighted=1 columns=2666 scaled=1 schur_cond=9.0977 plus_cond=6.8752

@@ -1,0 +1,3 @@
+wired L m value target/type/rounds 4 83 6 [(4, 'flow', 3), (6, 'flow', 4), (7, 'cut', 2)]
+wired L m value target/type/rounds 6 368 21 [(12, 'flow', 5), (18, 'flow', 5), (21, 'flow', 8), (23, 'cut', 2), (22, 'cut', 3)]
+wired L m value target/type/rounds 8 988 37 [(23, 'flow', 5), (34, 'flow', 7), (40, 'cut', 2), (37, 'flow', 11), (38, 'cut', 5)]

@@ -5,7 +5,8 @@ checks/, proofs/ and evidence/), run from the repository root:
 
     python3 -B tools/relink.py [folder]
 
-Stray files move into `folder` (default holy_grail_polylog). Every relative link in an
+Stray files move into `folder` (default holy_grail_polylog); a stray file whose name
+already exists in a topic folder replaces that file in place. Every relative link in an
 active note that no longer resolves is pointed at the file of the same name, which is
 unique across the topic folders. Commands in the root documents are rewritten to use
 tools/run. Finish with tools/validate.py.
@@ -29,6 +30,7 @@ def tracked():
 
 def place(folder):
     moved = []
+    existing = {k: v for k, v in names().items() if not v.startswith('tools/')}
     for f in tracked():
         top = f.split('/')[0]
         stray = ('/' not in f and f.endswith('.md') and f not in KEEP) or top in ('checks', 'proofs', 'evidence')
@@ -36,9 +38,10 @@ def place(folder):
             continue
         if f in TOOLS:
             raise SystemExit(f'{f} conflicts with tools/{os.path.basename(f)}; merge it by hand')
-        target = ROOT / folder / f
+        # A file of this name already placed in some folder is replaced where it lives.
+        target = ROOT / existing.get(f, folder + '/' + f)
         target.parent.mkdir(parents=True, exist_ok=True)
-        subprocess.run(['git', 'mv', f, str(target.relative_to(ROOT))], cwd=ROOT, check=True)
+        subprocess.run(['git', 'mv', '-f', f, str(target.relative_to(ROOT))], cwd=ROOT, check=True)
         moved.append(f)
     for d in ('checks', 'proofs', 'evidence'):
         if (ROOT / d).is_dir() and not any((ROOT / d).iterdir()):
@@ -106,5 +109,6 @@ if __name__ == '__main__':
         raise SystemExit('folder must be one of ' + ', '.join(GROUPS))
     moved = place(folder)
     print('moved', len(moved), 'files into', folder)
-    fresh = {ROOT / folder / f for f in moved if f.endswith('.md')}
-    print('repaired', repair(names(), fresh), 'links')
+    table = names()
+    fresh = {ROOT / table[f] for f in moved if f.endswith('.md')}
+    print('repaired', repair(table, fresh), 'links')
