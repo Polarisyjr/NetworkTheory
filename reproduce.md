@@ -696,3 +696,5 @@ python3 -BS checks/chain_last.py --triangle
 运行 `python3 -BS checks/test_curve_seam.py` 核对[跨记录提取短环](curve_seam.md)的原路抵消、窗口支撑、森林分隔与两段重接、有限条件概率，以及从独立端点输入到真实原边的还原。
 
 运行 `python3 -BS checks/test_curve_suffix.py` 检查[端点未公开部分](curve_suffix.md)的加权森林分隔、第二端相遇概率、组内替换、整组抽稀、偏移消息、两次配对和指定点对连树。手选参数包括一次求路失败，成功结果在原边编号上验收。
+
+运行 `python3 -BS checks/test_curve_monochrome.py` 复核[同色连树](curve_monochrome.md)的整数配额、末层相遇、四端计费、真实路径、各虚拟位置的负载和独立端点图上的原边还原。小样本包含一次零步游走导致的配额失败。

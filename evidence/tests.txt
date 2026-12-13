@@ -556,6 +556,16 @@ residue windows and terminal boundary OK
 conditional hit 3/4
 conditional cutoff comparisons 7488 excluded shared chains 14
 
+checks/test_curve_monochrome.py
+schedules and step budgets 5050
+conditional suffixes, midpoint pairs and subsets 256 24 6
+four-endpoint position estimates 240
+raw, selected leaf IDs, pieces 319488 8192 34
+loads by position [10, 11, 10, 10, 10, 11, 11, 10, 9]
+physical projected steps, pieces, kept 3391 10 1
+end to end 0 {} 0 0
+end to end 18 (36864, 512, 19, 1, 1) 1 10
+
 checks/test_curve_online.py
 all order two matrices and streams 256 512 1024
 larger streams, changes, distinct output queries 24 371 750
