@@ -2,8 +2,8 @@
 
     python3 -B tools/move.py <destination folder> <path> [<path> ...]
 
-Paths are given from the repository root, e.g. holy_grail_polylog/random_curve.md or
-holy_grail_polylog/checks/random_curve.py. Each keeps its place below the folder
+Paths are given from the repository root, e.g. research_polylog_maxflow/random_curve.md or
+research_polylog_maxflow/checks/random_curve.py. Each keeps its place below the folder
 (checks/, evidence/, proofs/). Links in all active notes, and paths quoted in the root
 documents, are rewritten for both the moved files and the files that point at them.
 """

@@ -5,7 +5,7 @@ checks/, proofs/ and evidence/), run from the repository root:
 
     python3 -B tools/relink.py [folder]
 
-Stray files move into `folder` (default holy_grail_polylog); a stray file whose name
+Stray files move into `folder` (default research_polylog_maxflow); a stray file whose name
 already exists in a topic folder replaces that file in place. Every relative link in an
 active note that no longer resolves is pointed at the file of the same name, which is
 unique across the topic folders. Commands in the root documents are rewritten to use
@@ -104,7 +104,7 @@ def repair(table, fresh=()):
 
 
 if __name__ == '__main__':
-    folder = sys.argv[1] if len(sys.argv) > 1 else 'holy_grail_polylog'
+    folder = sys.argv[1] if len(sys.argv) > 1 else 'research_polylog_maxflow'
     if folder not in GROUPS:
         raise SystemExit('folder must be one of ' + ', '.join(GROUPS))
     moved = place(folder)

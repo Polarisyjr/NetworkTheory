@@ -275,7 +275,7 @@ def modules():
 
 
 def render():
-    parts = ['# 现行证明索引', '', '[路线图](ROADMAP.md) · [子定理](route1_archive/lemmas.md) · [受限反例](route1_archive/barriers.md) · [公理记录](tools/axioms.tsv)', '',
+    parts = ['# 现行证明索引', '', '[路线图](ROADMAP.md) · [子定理](archive_route1/lemmas.md) · [受限反例](archive_route1/barriers.md) · [公理记录](tools/axioms.tsv)', '',
              'M 编号沿用来源。每一项只覆盖链接中的声明，图构造、轨迹可达性和时间界需要各自的证明。', '']
     for p in modules():
         key = p.stem.split('_')[0]

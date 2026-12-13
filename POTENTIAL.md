@@ -16,21 +16,21 @@
 
 ## 总表
 
-编号只是标识，后文和其他目录的说明按编号引用。按潜力怎么排见下一节，先做哪个见最后一节。
+编号只是标识，后文和其他目录的说明按编号引用。每个候选都有自己的目录，"位置"一列指向该目录的说明。按潜力怎么排见下一节，先做哪个见最后一节。
 
 | 编号 | 候选 | 位置 | 上限 | 把握 | 还差什么 |
 |:---:|---|---|---|:---:|---|
-| 1 | 单链对偶割最大流，$m\exp(O(\sqrt{\log m\log\log m}))$ | [maxflow_single_chain](maxflow_single_chain/README.md) | FOCS / STOC / SODA | 中 | 专家审自适应稀疏表一步；写成算法论文 |
-| 2 | 单套电导的电流路由有对数拥塞竞争比 | [curve_balance.md](holy_grail_polylog/curve_balance.md) | ITCS / ICALP / SOSA 短文 | 高（正确性），中（没人做过） | 彻底查重 |
-| 3 | 带预测的精确最大流，M49–M55 | [icml_B_predicted_maxflow](icml_B_predicted_maxflow/README.md) | ICML | 中偏高 | 实验 |
-| 4 | 盒约束有符号对角占优二次规划 | [icml_A_box_sdd_qp](icml_A_box_sdd_qp/README.md) | ICML / COLT | 中 | 递归收缩一步逐行核对；完整递归的实验；按已有工作的推广来写 |
-| 5 | 拉普拉斯逆的逐行稀疏因子及其推论 | [curve_resolvent_frame.md](holy_grail_polylog/curve_resolvent_frame.md) 等 | SODA / ICALP，全部成立时可更高 | 第一条定理中，后两条中偏低 | 独立逐行核对恢复图的一篇；补查重；压低近似倍数 |
-| 6 | 改写一批边后只换少量树边 | [curve_tree_repair.md](holy_grail_polylog/curve_tree_repair.md) | ICALP / ESA | 中偏低 | 逐行核对；查重 |
-| 7 | 一般图短环分解与随机图短环打包的互推 | [curve_bridge.md](holy_grail_polylog/curve_bridge.md)、[curve_bridge_reverse.md](holy_grail_polylog/curve_bridge_reverse.md) | 短文，SOSA / RANDOM | 中 | 逐行核对 |
-| 8 | 固定权重的短中心路径（存在性） | [curve_balance_path.md](holy_grail_polylog/curve_balance_path.md) | 并入第 2 条，或短文 | 中偏高 | 一般线性规划的表述；说明与已有权重方法的关系 |
+| 1 | 单链对偶割最大流，$m\exp(O(\sqrt{\log m\log\log m}))$ | [paper_maxflow_single_chain](paper_maxflow_single_chain/README.md) | FOCS / STOC / SODA | 中 | 专家审自适应稀疏表一步；写成算法论文 |
+| 2 | 单套电导的电流路由有对数拥塞竞争比 | [note_single_conductance](note_single_conductance/README.md) | ITCS / ICALP / SOSA 短文 | 高（正确性），中（没人做过） | 彻底查重 |
+| 3 | 带预测的精确最大流，M49–M55 | [paper_predicted_maxflow](paper_predicted_maxflow/README.md) | ICML | 中偏高 | 实验 |
+| 4 | 盒约束有符号对角占优二次规划 | [paper_box_sdd_qp](paper_box_sdd_qp/README.md) | ICML / COLT | 中 | 递归收缩一步逐行核对；完整递归的实验；按已有工作的推广来写 |
+| 5 | 拉普拉斯逆的逐行稀疏因子及其推论 | [paper_inverse_frame](paper_inverse_frame/README.md) | SODA / ICALP，全部成立时可更高 | 第一条定理中，后两条中偏低 | 独立逐行核对恢复图的一篇；补查重；压低近似倍数 |
+| 6 | 改写一批边后只换少量树边 | [paper_tree_repair](paper_tree_repair/README.md) | ICALP / ESA | 中偏低 | 逐行核对；查重 |
+| 7 | 一般图短环分解与随机图短环打包的互推 | [note_cycle_reduction](note_cycle_reduction/README.md) | 短文，SOSA / RANDOM | 中 | 逐行核对 |
+| 8 | 固定权重的短中心路径（存在性） | [note_single_conductance](note_single_conductance/README.md) | 并入第 2 条，或短文 | 中偏高 | 一般线性规划的表述；说明与已有权重方法的关系 |
 | 9 | 随机分段二次流路径 | [note_random_flow_path](note_random_flow_path/README.md) | 短文 | 高 | 无，写不写都可以 |
-| 10 | 分层低秩表示在电阻网络上的下界 | [curve_far_ports.md](holy_grail_polylog/curve_far_ports.md)、[curve_far_sample.md](holy_grail_polylog/curve_far_sample.md) | 短文或期刊短注 | 中 | 与高对比度系数的已有分析对照 |
-| 11 | 按点序一次扫描的对偶步（Block-OrderShare） | [flow_order.md](holy_grail_polylog/flow_order.md)、[flow_order_cost.md](holy_grail_polylog/flow_order_cost.md)、[flow_order_share.md](holy_grail_polylog/flow_order_share.md) | ICML / NeurIPS 优化方向，或 Math. Prog. Comp. | 定理中偏高，实验效果未知 | 一组决定性的对照实验 |
+| 10 | 分层低秩表示在电阻网络上的下界 | [note_far_field_lower_bound](note_far_field_lower_bound/README.md) | 短文或期刊短注 | 中 | 与高对比度系数的已有分析对照 |
+| 11 | 按点序一次扫描的对偶步（Block-OrderShare） | [paper_order_scan](paper_order_scan/README.md) | ICML / NeurIPS 优化方向，或 Math. Prog. Comp. | 定理中偏高，实验效果未知 | 一组决定性的对照实验 |
 
 ## 按上限分档
 
@@ -49,7 +49,7 @@
 
 这是仓库里上限最高的一条。现有最好结果是 van den Brand 等人（FOCS 2024，arXiv 2407.10830）的随机 $m\exp(O((\log m)^{3/4}\log\log m))$，这里声称把指数里的 $3/4$ 降到 $1/2$。
 
-- **核对力度**：逐行。2026-12-13 分七个包重推了约 230 步，没有发现错误，报告见[独立核对](maxflow_single_chain/audits/independent_check_2026-12-13/REPORT.md)。此前另有两轮其他模型的核对。
+- **核对力度**：逐行。2026-12-13 分七个包重推了约 230 步，没有发现错误，报告见[独立核对](paper_maxflow_single_chain/audits/independent_check_2026-12-13/REPORT.md)。此前另有两轮其他模型的核对。
 - **主要风险**：
   - 证明里的自适应稀疏表给出的保证，比我找到的已发表结果都强。它要么本身是一个独立定理，要么藏着错，需要这个方向的专家看。
   - Lean 证明只覆盖计数和概率引理，主定理把数据结构的正确性当作假设。不能写成"端到端机器验证"。
@@ -88,11 +88,11 @@ Goranci、Henzinger、Räcke、Sachdeva、Sricharan（ITCS 2024，arXiv 2303.024
 
 三条相连的结论，分开评估。
 
-- **第一条**（[curve_resolvent_frame.md](holy_grail_polylog/curve_resolvent_frame.md)）：近线性时间构造矩阵 $B$，每行多对数个非零元，使 $\|B^\top b\|^2$ 对全部零和需求同时多对数倍近似 $b^\top L^\dagger b$。
-  - 核对力度：读过主线。期望下界、重叠上界、矩阵 Chernoff 放大三步都成立。另一个代理的[审计](misc/p3_resolvent_audit/AUDIT_REPORT.md)指出分桶定位一步漏了一个并合界（两个重项落进同一桶），一句话可补；这一点我读的时候没有发现，它的说法是对的。
+- **第一条**（[curve_resolvent_frame.md](paper_inverse_frame/curve_resolvent_frame.md)）：近线性时间构造矩阵 $B$，每行多对数个非零元，使 $\|B^\top b\|^2$ 对全部零和需求同时多对数倍近似 $b^\top L^\dagger b$。
+  - 核对力度：读过主线。期望下界、重叠上界、矩阵 Chernoff 放大三步都成立。另一个代理的[审计](paper_inverse_frame/audits/p3_resolvent_audit/AUDIT_REPORT.md)指出分桶定位一步漏了一个并合界（两个重项落进同一桶），一句话可补；这一点我读的时候没有发现，它的说法是对的。
   - 查重：没有找到同类结果。已有的稀疏近似逆是多个稀疏矩阵的乘积，展开后每行不稀疏。
-- **第二条**（[curve_terminal_graph.md](holy_grail_polylog/curve_terminal_graph.md)）：预处理后任选 $k$ 个终端，用 $k\cdot\mathrm{polylog}$ 时间输出近似 Schur 补的显式图。能量的近似只需要读 $B$ 的 $k$ 行，这部分直接成立；输出显式图依赖第三条用到的恢复算法。
-- **第三条**（[curve_hidden_graph.md](holy_grail_polylog/curve_hidden_graph.md)、[curve_hidden_matvec.md](holy_grail_polylog/curve_hidden_matvec.md)）：从逆的近似因子或黑盒乘法恢复显式图。
+- **第二条**（[curve_terminal_graph.md](paper_inverse_frame/curve_terminal_graph.md)）：预处理后任选 $k$ 个终端，用 $k\cdot\mathrm{polylog}$ 时间输出近似 Schur 补的显式图。能量的近似只需要读 $B$ 的 $k$ 行，这部分直接成立；输出显式图依赖第三条用到的恢复算法。
+- **第三条**（[curve_hidden_graph.md](paper_inverse_frame/curve_hidden_graph.md)、[curve_hidden_matvec.md](paper_inverse_frame/curve_hidden_matvec.md)）：从逆的近似因子或黑盒乘法恢复显式图。
   - 核对力度：读过主线，没有重推。这是三条里最复杂的一篇，近似倍数是 $\log$ 的几十次方（外层轮数 $128\kappa p^{61}$）。
   - 查重：多对数次乘法恢复图已有先例（Jambulapati、Shiragur、Sidford，arXiv 1812.06295，约 $n^2$ 时间）。新的只是额外工作量降到近线性，代价是多对数倍而非常数倍近似。上面那份审计的对比表没有列这篇。
 - **那份审计列的八条推论（F1–F8）不值得单拆。** 每条在主定理之后都只有一段话，而且多数在通常比较的指标上不如已有结果，放进一节应用即可：
@@ -106,8 +106,8 @@ Goranci、Henzinger、Räcke、Sachdeva、Sricharan（ITCS 2024，arXiv 2303.024
 - **如果要拆，按"引擎"拆，不按推论拆。** 有三块各自独立：
   1. 逐行稀疏因子本身，连同有符号情形、平面对偶、任选终端的能量近似（这一条不需要恢复图）。把握最高，可以先成文。
   2. 从因子或黑盒乘法恢复显式图。输入模型独立于第 1 块，对照的是矩阵字典恢复那条线。把握最低。合在一篇里故事更完整，但会让整篇的正确性押在这一块上；建议等它独立核对完再决定合还是分。
-  3. [curve_signed_fit.md](holy_grail_polylog/curve_signed_fit.md)：近线性时间构造显式稀疏矩阵 $Z$，使 $\|J-Z\|\le\epsilon$。这是另一条定理：对象是投影 $J$ 而不是 $L^\dagger$，误差是加性而不是多对数倍，证明用的是另一套办法（带符号矩阵的拟合引理）。稿子自己写明存在性可由已有的局部化界得到，新的是近线性构造。核对力度：读过主线；它依赖的 `curve_feedback` 第 4–5 节没读。这是延伸稿里我认为唯一可能单独成文的一篇。
-- **不拆的延伸稿**：[curve_harmonic_records.md](holy_grail_polylog/curve_harmonic_records.md) 的"因子内部绝对值界"和 $\Omega(n^{4/3})$ 截断下界适合作主稿的动机一节（前者顺带给出 $O(\log^2 n)$ 局部化界的一个半页证明，但 2605.24130 已有更紧的界）。乘积图三篇（`curve_product_*`）只对外平面图的乘积成立。`curve_frame_lifts`、`curve_frame_bands`、`curve_frame_execute`、`curve_frame_mix` 是为最大流的改权维护服务的条件结论，离开那个目标没有独立读者。
+  3. [curve_signed_fit.md](paper_inverse_frame/curve_signed_fit.md)：近线性时间构造显式稀疏矩阵 $Z$，使 $\|J-Z\|\le\epsilon$。这是另一条定理：对象是投影 $J$ 而不是 $L^\dagger$，误差是加性而不是多对数倍，证明用的是另一套办法（带符号矩阵的拟合引理）。稿子自己写明存在性可由已有的局部化界得到，新的是近线性构造。核对力度：读过主线；它依赖的 `curve_feedback` 第 4–5 节没读。这是延伸稿里我认为唯一可能单独成文的一篇。
+- **不拆的延伸稿**：[curve_harmonic_records.md](paper_inverse_frame/curve_harmonic_records.md) 的"因子内部绝对值界"和 $\Omega(n^{4/3})$ 截断下界适合作主稿的动机一节（前者顺带给出 $O(\log^2 n)$ 局部化界的一个半页证明，但 2605.24130 已有更紧的界）。乘积图三篇（`curve_product_*`）只对外平面图的乘积成立。`curve_frame_lifts`、`curve_frame_bands`、`curve_frame_execute`、`curve_frame_mix` 是为最大流的改权维护服务的条件结论，离开那个目标没有独立读者。
 - **需要降调的说法**：
   - 对事先固定的查询，JL 草图已经能给 $1\pm\epsilon$。这里的卖点只有"对全部需求同时成立、允许自适应"。
   - 每行支撑约 $\log^8 n$，谈不上实用的预条件器。
@@ -155,15 +155,15 @@ Goranci、Henzinger、Räcke、Sachdeva、Sricharan（ITCS 2024，arXiv 2303.024
 问题是带盒约束的可分二次网络流 $\min\{\tfrac12\|f-a\|^2: Df=b,\ 0\le f\le u\}$ 的对偶上升。
 
 - **理论部分有四件东西**，核对力度都是读过主线：
-  1. 给定任意点序，一次 $O((m+n)\log)$ 扫描同时处理该点序的全部前缀割，跨多层的弧不展开，得到的修正在平方代价上是该点序最优值的常数倍，并附对偶证书（[flow_order.md](holy_grail_polylog/flow_order.md) 第 2–3 节，[flow_order_cost.md](holy_grail_polylog/flow_order_cost.md) 第 1–4 节）。
+  1. 给定任意点序，一次 $O((m+n)\log)$ 扫描同时处理该点序的全部前缀割，跨多层的弧不展开，得到的修正在平方代价上是该点序最优值的常数倍，并附对偶证书（[flow_order.md](paper_order_scan/flow_order.md) 第 2–3 节，[flow_order_cost.md](paper_order_scan/flow_order_cost.md) 第 1–4 节）。
   2. 所有点序里最好的那个恰好取到真实最优（把最优点势排序即得），所以精确最大流和整数最小费用流归约到"每轮给出一个质量在 $\rho$ 倍内的点序"，轮数 $O(\rho\log M)$。
-  3. 给定一个预测方向，同时重选所有层间距，对偶增益不低于沿该方向的精确线搜索（[flow_order_share.md](holy_grail_polylog/flow_order_share.md) 第 1–2 节）。
+  3. 给定一个预测方向，同时重选所有层间距，对偶增益不低于沿该方向的精确线搜索（[flow_order_share.md](paper_order_scan/flow_order_share.md) 第 1–2 节）。
   4. 反面：广搜序和电流势序在一族三维网格上第一步只保留 $O(1/m)$ 的比例；先试送一条最短路再排序可以救回这一族。
 - **理论的边界**要在论文里写明白：
   - 第 3 条是逐步的支配关系，不是更好的收敛率。
   - 收敛率（第 2 条）以"有好点序"为条件，而第 4 条说明自然的点序可以很差。一般图上怎样找好点序没有保证。
   - 因此它撑不起一篇纯理论会议论文，但正是优化方法类论文需要的那种理论：一个可证明不劣于线搜索、每步近线性的步长规则。
-- **实验现在说明了什么**（[记录](misc/flow_order_bench/mvp_results.txt)，7 个实例，至多 1.6 万点，目标相对误差 $10^{-3}$）：
+- **实验现在说明了什么**（[记录](paper_order_scan/bench/mvp_results.txt)，7 个实例，至多 1.6 万点，目标相对误差 $10^{-3}$）：
 
 | 对比 | 结果 |
 |---|---|
@@ -183,7 +183,7 @@ Goranci、Henzinger、Räcke、Sachdeva、Sricharan（ITCS 2024，arXiv 2303.024
 
 ## 不建议单独投的
 
-- [curve_separator.md](holy_grail_polylog/curve_separator.md)：与有界树宽流的已有工作重合。
+- [curve_separator.md](research_polylog_maxflow/curve_separator.md)：与有界树宽流的已有工作重合。
 - `misc/classical_revival` 里的两份手稿：指数 4/5 的那份不如 arXiv 2407.10830；强多项式那份只覆盖特例。详见 [misc 说明](misc/README.md)。
 
 ## 与另一份清单的差异

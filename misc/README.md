@@ -11,7 +11,7 @@
 | `clean_sota/` | "更干净的几乎线性算法"探索，含 `track_A_clean_ipm`、`track_B_dag_no_ipm`、`routeA_claude` | Track A 的出发点是对 CKLPGS22 的误读：单棵树在自适应内点法下的存活定理原文已有。这条线后来被原作者组的后续工作取代（arXiv 2311.18295、2407.10830、2609.23852）。`routeA_claude/theory/` 是逐条对照原文写的核对笔记，相对可靠，其中 06 号是窄邻域 $\ell_\infty$ 中心路径跟踪的 $\Omega(m^{1/3-\epsilon})$ 下界证明 |
 | `m34_asym_experiment/` | 单侧 AsymBoxQuad 的有向内层实验 | 目录自己的说明写明 M34 整体仍开放，没有做文献首创性判断 |
 | `portfolio/` | 另一个代理在 2026-12-13 写的论文清单（P1–P8）原文 | 多处说法偏强："零证明风险""首个端到端机器验证""已跑赢主流求解器""旗舰"。逐条的不同判断见[潜力评估](../POTENTIAL.md)最后一节 |
-| `p3_resolvent_audit/` | 另一个代理对逆的稀疏因子一组稿子的审计、蓝图和测试脚本 | 结论是没有致命错误、三处小修。其中分桶定位漏并合界一条属实。文献对比表漏了 arXiv 1812.06295（多对数次乘法恢复图已有先例）。所列"附赠推论"和"100% 严密"之类的说法没有核对。脚本里写的是原机器上的绝对路径 |
-| `flow_order_bench/` | 割费用分摊（Block-OrderShare）的 C++ 和 Python 基准程序及三份结果 | 结果不支持"跑赢主流求解器"：对 L-BFGS-B 的耗时比为 0.6 到 2.7 倍，与 Clarabel 的对比精度不同，实例至多 1.6 万点。脚本里写的是原机器上的绝对路径，编译产物没有收入 |
+
+原先放在这里的 P3 审计和割分摊基准程序已挪到各自的专题目录：`paper_inverse_frame/audits/p3_resolvent_audit` 和 `paper_order_scan/bench`。
 
 没有收入：`clean_sota/routeA_claude/results`（实验日志）、`route1/` 下的截图、一个编译出的 `.so` 文件。

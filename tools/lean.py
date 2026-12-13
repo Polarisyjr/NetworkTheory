@@ -9,8 +9,12 @@ from tempfile import TemporaryDirectory
 ROOT = Path(__file__).resolve().parents[1]
 ALLOWED = {'propext', 'Classical.choice', 'Quot.sound'}
 # Topic folders. Each may hold checks/, proofs/ and evidence/; file names are unique across them.
-GROUPS = ('icml_A_box_sdd_qp', 'icml_B_predicted_maxflow', 'note_random_flow_path',
-          'maxflow_single_chain', 'holy_grail_polylog', 'route1_archive')
+# paper_*: candidates for a full paper; note_*: candidates for a short note;
+# research_*: open research notes; archive_*: historical material.
+GROUPS = ('paper_maxflow_single_chain', 'paper_inverse_frame', 'paper_predicted_maxflow',
+          'paper_box_sdd_qp', 'paper_order_scan', 'paper_tree_repair',
+          'note_single_conductance', 'note_cycle_reduction', 'note_random_flow_path',
+          'note_far_field_lower_bound', 'research_polylog_maxflow', 'archive_route1')
 
 
 def locate(kind, name):

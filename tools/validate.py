@@ -95,7 +95,7 @@ def main():
         raise RuntimeError("Assertions required")
     count = 0
     # Active notes: the root documents and the top level of each topic folder.
-    # misc/, audit folders and route1_archive/deprecated/ are not part of the checked library.
+    # misc/, audit folders and archive_route1/deprecated/ are not part of the checked library.
     docs = sorted(ROOT.glob('*.md')) + sorted(p for g in GROUPS for p in (ROOT / g).glob('*.md'))
     for doc in docs:
         src = doc.read_text()
