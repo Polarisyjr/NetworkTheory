@@ -618,3 +618,5 @@ python3 -BS checks/chain_last.py --triangle
 运行 `python3 -BS checks/test_curve_catalog.py` 检查[通用抽样表](curve_catalog.md)的两次压缩。用上下两个有理矩阵作保守消元，`negative pivot` 是预期的欠采样失败见证。
 
 运行 `python3 -BS checks/test_curve_verify.py` 检查[抽样表验收](curve_verify.md)。末五项为完整表的结果，以及分别破坏线性空间、费用阈值、对称性和覆盖后的拒绝阶段。
+
+运行 `python3 -BS checks/test_curve_bridge.py` 用整数递推核对[条件方差](curve_bridge.md)。运行 `python3 -BS checks/test_curve_bridge_grid.py` 检查端口打包、闭合游走和全环流空间上的矩阵下界。
