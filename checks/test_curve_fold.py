@@ -3,7 +3,7 @@ from collections import Counter
 from itertools import permutations,product
 from math import isqrt
 from random import Random
-from curve_fold import make,circle,sample_cycles,plan
+from curve_fold import make,circle,sample_cycles,plan,Table,partition
 
 
 def pairings(items):
@@ -106,6 +106,72 @@ def all_pairs():
     print('all pairs, absolute and signed',len(paths),sum(actual.values()),sum(map(abs,signed.values())))
 
 
+def fragment_bound(t,label,mate,paths,warm):
+    # Last record of the left half of every route. Re-expand to every cut
+    # and charge the first actual movement of each nonempty fragment.
+    h = len(t.levels)
+    cut = [p[h-1] for _,_,p in paths]
+
+    def moves(records):
+        return [k if s>0 else mate[k] for k,s in t.expand(records)]
+
+    original = moves(cut)
+    visits = Counter()
+    for k in original:
+        visits[label[k]] += 1
+        visits[label[mate[k]]] += 1
+    peak = max(visits.values())
+    counts = []
+    for i in reversed(range(h)):
+        rows = t.levels[i]
+        assert len(cut)==t.n<<(h-i-1)
+        assert moves(cut)==original
+        charged = Counter()
+        for a,s in cut:
+            first = t.start[a] if s==1 else t.end[a]
+            assert first in rows
+            steps = moves([(a,s)])
+            assert len(steps)<=1<<(warm+i)
+            if steps:
+                assert label[steps[0]]==first
+                charged[first] += 1
+        counts.append(sum(charged.values()))
+        assert all(charged[x]<=visits[x] for x in charged)
+        assert len(original)<=counts[-1]<<(warm+i)
+        assert counts[-1]<=len(rows)*peak
+        if i:
+            finer = []
+            for a,s in cut:
+                x,y = t.parts[a]
+                if s<0:
+                    x,y = y,x
+                finer.extend(((x,1),(y,-1)))
+            cut = finer
+    print('final movements, peak incidence, nonempty fragments',len(original),peak,counts)
+
+
+def variable_schedule():
+    rng = Random(17)
+    n = 128
+    t = Table(n)
+    current = {x:[t.arc(x,y,None if x==y else x*n+y)
+                  for y in range(n)] for x in range(n)}
+    score = [int(key is not None) for key in t.keys]
+    groups = [list(current)]
+    sizes = []
+    for i,(fraction,r,copies) in enumerate([(4,2,3),(1,2,1),(2,2,5)]):
+        bins,groups = partition(groups,r*fraction,True,rng)
+        bins = {x:j for x,j in bins.items() if j<r}
+        groups = [g for g in groups if g[0] in bins]
+        expected = sum(score[b] for x in bins for b in current[x])
+        current = t.square(current,bins,copies,rng)
+        score.extend(score[x]+score[y] for x,y in t.parts[len(score):])
+        assert sum(score[b] for row in current.values() for b in row)==2*copies*expected
+        sizes.append((len(current),len(next(iter(current.values())))))
+    print('variable retention and copies',sizes)
+
+
+
 def ring():
     n,D = 8192,16
     rng = Random(n)
@@ -140,6 +206,7 @@ def ring():
     assert volume==dict(vol) and signed==dict(net)
     print('adaptive permutation, entries, steps, peak',len(paths),len(t.parts),
           sum(vol.values()),max(vol.values()))
+    fragment_bound(t,label,mate,paths,2)
     for size in (len(reserved),len(reserved)//16):
         chosen,pool,bound,actual = sample_cycles(mate,t,label,reserved,rng,size)
         for boxes,c in pool:
@@ -164,4 +231,5 @@ if __name__=='__main__':
     swap_means()
     permutations_exact()
     all_pairs()
+    variable_schedule()
     ring()

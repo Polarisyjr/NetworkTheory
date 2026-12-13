@@ -459,8 +459,10 @@ bucket sizes, permutations (2, 2, 1) 120
 bucket sizes, permutations (3, 1, 2) 720
 bucket sizes, permutations (7,) 5040
 all pairs, absolute and signed 256 6648 1468
+variable retention and copies [(32, 384), (32, 384), (16, 1920)]
 layers and choices [(512, 256, 2, 3), (256, 512, 2, 10), (128, 1024, 4, 20), (64, 2048, 4, 160)]
 adaptive permutation, entries, steps, peak 512 786432 11605 13
+final movements, peak incidence, nonempty fragments 2776 53 [456, 815, 1364, 2283]
 sample, volume cap, simple load, disjoint, coverage 249 82 23 15 1060
 sample, volume cap, simple load, disjoint, coverage 15 102 4 4 495
 
