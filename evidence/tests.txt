@@ -739,6 +739,24 @@ checks/test_unit_prune.py
 small graph deletions, pruned vertices, unit pushes 144 492 3747677
 dense test, deleted, removed degree, saturated long exits 160 256 110
 
+checks/test_walk_labels.py
+immutable histories 3000 max depth 7
+layer snapshots 400
+fraction and integer vs exhaustive cuts 15
+lagged prefix 24002 24000 2 1
+bundle width,phases,slow 4 9 0
+bundle width,phases,slow 16 13 0
+bundle width,phases,slow 128 19 0
+grid side,seed,flow,batches,phases,slow 3 0 9 4 56 0
+grid side,seed,flow,batches,phases,slow 3 3 6 2 35 2
+grid side,seed,flow,batches,phases,slow 4 0 16 5 80 0
+grid side,seed,flow,batches,phases,slow 4 3 10 3 89 3
+grid side,seed,flow,batches,phases,slow 6 0 36 4 80 0
+grid side,seed,flow,batches,phases,slow 6 3 16 3 130 36
+cascade k,h,arcs,phases,slow 4 2 58 157 78
+cascade k,h,arcs,phases,slow 8 2 130 340 254
+cascade k,h,arcs,phases,slow 16 2 274 737 644
+
 checks/test_walk_pack.py
 parallel choices 4096 gates 52 calls 88858 ratio per mille 764
 repeated edge, sibling repricings 23 calls 3483

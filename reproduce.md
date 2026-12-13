@@ -546,3 +546,5 @@ python3 -BS checks/chain_last.py --triangle
 运行 `python3 -BS checks/test_walk_pack.py` 复核[共享游走电路](walk_pack.md)。用整数价格与份数检查库存、重复用边、前缀开销以及残量图上的舍入。小图的真实缺口逐批用枚举割独立计算。
 
 运行 `python3 -BS checks/test_walk_trees.py` 检查[按价补充游走](walk_trees.md)的两种门槛、三段串联重建和整面供需网格。`face grid` 各列为边长、删边种子（零为完整图）、整数流值、整数增广批次、总建电路次数。
+
+运行 `python3 -BS checks/test_walk_labels.py` 复核[在线增广](walk_labels.md)。依次检查持久路径、分层可达性、逐次通知、枚举割、平行通道、三维网格和稀疏无环下界。网格给出整个整数求解的阶段数，其他两组只计第一批分数增广。
