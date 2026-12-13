@@ -586,3 +586,5 @@ python3 -BS checks/chain_last.py --triangle
 运行 `python3 -BS checks/test_curve_pair_restore.py` 复核[两侧修复](curve_pair.md)的整数分子和边界，运行 `OPENBLAS_NUM_THREADS=1 python3 -Bu checks/curve_pair_restore.py` 重放[连续多轮验收](evidence/curve_pair_restore.txt)。末三列为 M64 割更新次数、包含重试的求解次数、树上处理非零残差的轮数。
 
 运行 `python3 -BS checks/test_curve_ladder.py` 检查[轮内尺度反例](curve_ladder.md)的单位网格嵌入、相邻面复制、交叉点和参数不等式。末三行只用整数核对大规模参数。
+
+运行 `python3 -BS checks/test_curve_stream.py` 检查[单向读数校准](curve_stream.md)。输出八次自适应重放的样本总数、截断次数、流量与梯度重读次数。

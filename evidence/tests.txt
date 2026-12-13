@@ -272,6 +272,9 @@ checks/test_curve_ranges.py
 windows splits switches changed loads queries new refreshes writes stale
 7714 3849 20 340 36288 7155 15464 30789
 
+checks/test_curve_stream.py
+trials samples clips flow_reads dual_reads 8 416336 5 128 128
+
 checks/test_curve_tail.py
 k, events, max single speed change, total change 256 13833 0.00024346 0.301647
 k, events, max single speed change, total change 512 27416 0.00011523 0.301315
