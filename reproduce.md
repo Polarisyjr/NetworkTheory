@@ -662,3 +662,5 @@ python3 -BS checks/chain_last.py --triangle
 运行 `python3 -BS checks/test_curve_block_stream.py` 检查[分组找环](curve_block_stream.md)的开放区间和闭迹计数、分岔增量、贪心平方和、与完整表的逐编号对照、超限退出和网格拉回。
 
 运行 `python3 -BS checks/test_curve_chrono.py` 检查[前缀森林](curve_chrono.md)的时间戳分裂、前缀快照和逐环收费。测试另构造两种强制十层分裂，并保留第一端排序和冗余边。
+
+运行 `python3 -BS checks/test_curve_predict.py` 检查[自适应选择起点](curve_predict.md)的逐时刻预测与持续保留条件。包括所有可能下一终点的广搜比较、两次主动接续、恢复旧边的越界例子及网格验收。

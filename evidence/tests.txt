@@ -502,6 +502,20 @@ rail length floor_rung_load 16 3
 rail length floor_rung_load 32 7
 rail length floor_rung_load 64 15
 
+checks/test_curve_predict.py
+run 56 7 0 54 16 98 68 0 1 29 3
+run 164 7 0 170 37 284 112 6 44 122 3
+run 744 7 0 705 40 1076 149 147 434 346 3
+forced two adaptive steps ['chain', 'chain'] 1
+restoration permits one unmarked two-cycle
+all-head prefix checks 24576
+run 128 7 0 120 31 224 109 0 32 83 3
+run 128 7 3 120 31 236 160 0 0 76 3
+run 512 7 0 476 31 778 141 75 287 275 3
+run 512 7 3 476 31 873 342 37 134 360 3
+run 2048 7 0 1987 38 2526 167 485 1381 493 3
+run 2048 7 3 1987 38 2785 438 485 1057 805 3
+
 checks/test_curve_prefix_pack.py
 unequal cells, independent suffixes, integer plans, weighted tuples OK
 labels q stages candidates kept cycles covered longest
