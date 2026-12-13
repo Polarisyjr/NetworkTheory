@@ -31,6 +31,9 @@ class Aspect(Boxes):
         w = min(self.grid.L,b)
         return (max(1,b//self.A),w,w)
 
+    def layers(self):
+        return (b for b,_,_ in levels(self.grid.L,self.A))
+
     def origin(self,p,b):
         dims = self.size(b)
         return tuple(0 if i and d==self.grid.L else x-(x-s)%d
@@ -56,7 +59,7 @@ class Aspect(Boxes):
 
     def pieces(self,e):
         p,q = self.grid.edges[e]
-        for b,w,a in levels(self.grid.L,self.A):
+        for b in self.layers():
             i,j = self.origin(p,b),self.origin(q,b)
             if i==j:
                 break
@@ -90,9 +93,7 @@ class Aspect(Boxes):
         axis = next(i for i in range(3) if p[i]!=q[i])
         sign = 1 if p<q else -1
         p = min(p,q)
-        for b,w,a in levels(self.grid.L,self.A):
-            if not axis and b<self.A:
-                continue
+        for b in self.layers():
             for o in self.candidates(p,b):
                 u,v = self.segment(o,b)
                 if not (min(u[axis],v[axis])<=p[axis]<max(u[axis],v[axis])):
@@ -101,5 +102,6 @@ class Aspect(Boxes):
                     continue
                 if not axis:
                     for i in (1,2):
+                        w = self.size(b)[i]
                         assert sum(o[i]<=y<o[i]+w for y in preimages(p[i],self.grid.L))
                 yield o,b,sign*(1 if u[axis]<v[axis] else -1)
