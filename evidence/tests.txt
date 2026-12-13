@@ -317,6 +317,15 @@ L symmetric swaps common cycles cuts 4 1 59 81 0 0
 L symmetric swaps common cycles cuts 5 0 99 192 119 75
 L symmetric swaps common cycles cuts 5 1 106 178 0 0
 
+checks/test_curve_split_rails.py
+side_length arms copies arcs min_detour 49 4 2 1390 25
+side_length arms copies arcs min_detour 81 4 3 3429 37
+side_length arms copies arcs min_detour 121 4 5 8515 55
+kappa R length min_k 2 128 16777217 34078721
+kappa R length min_k 16 1024 1073741825 2151677953
+kappa R length min_k 1024 65536 4398046511105 8796361457665
+kappa R length min_k 1073741824 68719476736 4835703278458516698824705 9671406557198508374360065
+
 checks/test_curve_stream.py
 trials samples clips flow_reads dual_reads 8 416336 5 128 128
 

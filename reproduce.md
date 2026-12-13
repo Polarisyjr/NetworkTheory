@@ -600,3 +600,5 @@ python3 -BS checks/chain_last.py --triangle
 运行 `python3 -BS checks/test_curve_draw_rails.py` 核对[双轨道下界](curve_draw_rails.md)。前三行按缩小长度逐边构造两面网格并删除指定横档测最短绕路，末四行用精确分数检查证明参数。
 
 运行 `python3 -BS checks/test_curve_split.py` 核对[成对换基](curve_split.md)的有理恒等式、分流与代价。运行 `OPENBLAS_NUM_THREADS=1 python3 -Bu checks/curve_split_grid.py` 对照[整面网格记录](evidence/curve_split_grid.txt)。
+
+运行 `python3 -BS checks/test_curve_split_rails.py` 检查[双通道下界](curve_split_rails.md)的几何、净流差和常数。
