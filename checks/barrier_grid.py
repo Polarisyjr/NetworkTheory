@@ -5,7 +5,7 @@ from curve_grid import cube
 from random_curve import decode
 
 
-def simulate(n,g,delta,r=1/64,observer=None,visit_trial=None):
+def simulate(n,g,delta,r=1/64,observer=None,visit_trial=None,visit_potential=None):
     import numpy as np
     U = sum(u for a,b,u in g)
     h = g+[(1,0,U)]
@@ -83,6 +83,8 @@ def simulate(n,g,delta,r=1/64,observer=None,visit_trial=None):
         extra += int(np.count_nonzero(free&(np.abs(x-v)<.75*width)))
         if observer is not None and count>1:
             observer(A,theta,delta,v,x,2**14*n)
+        if visit_potential is not None and count>1:
+            visit_potential(A,theta,2**14*n,v,p,x,y)
         p,v = y,x
         if theta>=1:
             cert = decode(n,g,0,1,v*u)
