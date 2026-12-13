@@ -608,3 +608,5 @@ python3 -BS checks/chain_last.py --triangle
 运行 `python3 -BS checks/test_curve_aspect.py` 核对[按方向分层](curve_aspect.md)的代表原像、稀有事件、转置行和净流守恒。
 
 运行 `python3 -BS checks/test_curve_axes.py` 核对[三轴独立尺度](curve_axes.md)的层概率、原像个数、两种补偿因子、守恒及转置行。
+
+运行 `python3 -BS checks/test_curve_axes_cut.py` 核对[同轴分离](curve_axes.md)的完整网格、源割、内部参考环流和计数。
