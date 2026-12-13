@@ -700,3 +700,5 @@ python3 -BS checks/chain_last.py --triangle
 运行 `python3 -BS checks/test_curve_monochrome.py` 复核[同色连树](curve_monochrome.md)的整数配额、末层相遇、四端计费、真实路径、各虚拟位置的负载和独立端点图上的原边还原。小样本包含一次零步游走导致的配额失败。
 
 运行 `python3 -BS checks/test_curve_reuse.py` 检查[同色路径共用中间图](curve_reuse.md)的重叠计数、按组与逐路搜索、私有坐标独立性、超限和两遍重放。手工输入分别验收全色供货和部分供货下的原边简单环。
+
+运行 `python3 -BS checks/test_curve_midpoint_bits.py` 检查[末层的隐藏位](curve_midpoint_bits.md)的右半程重叠、末编号互异、清单编码和按隐藏字查询的索引。运行 `python3 -BS checks/test_curve_color_routes.py` 比较[平衡请求](curve_color_routes.md)的两种路径表，检查在线改路、长序列中的批次替换、截断失败以及原始有向边上的简单环。

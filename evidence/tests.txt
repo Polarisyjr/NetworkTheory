@@ -368,6 +368,13 @@ nested pops, reversal, parallel pair checked
 independent n, cycles, max length, covered 16384 7 91 430
 asymptotic integer plans 79
 
+checks/test_curve_color_routes.py
+points, possible, indexed, paths 32 128 128 2954
+batch and online actual peak 7 4
+updates, reroutes, max scheduled, peak 760 2047 6 7
+points, possible, indexed, paths 512 2048 1057 3336
+singleton targets, peak, cycles, covered 22 7 15 75
+
 checks/test_curve_correlated.py
 wedge joins, outer suffix law and large integer layouts OK
 labels size mode wedges candidates paths buckets kept covered
@@ -555,6 +562,16 @@ checks/test_curve_lookahead.py
 residue windows and terminal boundary OK
 conditional hit 3/4
 conditional cutoff comparisons 7488 excluded shared chains 14
+
+checks/test_curve_midpoint_bits.py
+right-half rank identities and bounds 15384
+distinct private slots 30 256
+successful short codes 240
+hidden, list, hits, index, encoded, recovered 0 434 239 694 144 60
+hidden, list, hits, index, encoded, recovered 1 712 239 1370 144 69
+hidden, list, hits, index, encoded, recovered 2 1087 239 2620 144 52
+hidden, list, hits, index, encoded, recovered 3 1427 239 5306 144 40
+hidden, list, hits, index, encoded, recovered 4 1627 239 10564 144 45
 
 checks/test_curve_monochrome.py
 schedules and step budgets 5050
