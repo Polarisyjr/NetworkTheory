@@ -240,6 +240,16 @@ checks/test_curve_guard.py
 exact inserts, reused signed measurements 523
 one-sided nearest gap, largest unmasked displacement ratio 604462909807314587353088
 
+checks/test_curve_ladder.py
+grid k h vertices arcs 21 4 1986 2308
+grid k h vertices arcs 42 6 5906 6870
+grid k h vertices arcs 84 9 17642 20529
+face copies vertices arcs flow 4 7946 9240 4
+root times 10^9 bracket 2945915865 2945915866
+d P guaranteed slack exponent 768 3107 256
+d P guaranteed slack exponent 960 3875 320
+d P guaranteed slack exponent 1152 4643 384
+
 checks/test_curve_locality.py
 rational propagation cases, local steps, excursions 120 720 120
 
