@@ -281,6 +281,11 @@ grid 3 intervals 31 dense 1798 visited pruned emitted 605 238 80
 grid 4 intervals 31 dense 5146 visited pruned emitted 1779 689 216
 grid 5 intervals 31 dense 12090 visited pruned emitted 3353 1286 406
 
+checks/test_curve_skew.py
+grid power N ceil(D/Z) visits cycles cuts 3 544 58 8 12 0 3
+grid power N ceil(D/Z) visits cycles cuts 3 24 58 1 20 1 0
+grid power N ceil(D/Z) visits cycles cuts 4 24 166 1 21 4 1
+
 checks/test_curve_stream.py
 trials samples clips flow_reads dual_reads 8 416336 5 128 128
 

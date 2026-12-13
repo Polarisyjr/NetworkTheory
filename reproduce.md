@@ -592,3 +592,5 @@ python3 -BS checks/chain_last.py --triangle
 运行 `python3 -BS checks/test_curve_frame.py` 检查[可行方向下降](curve_frame.md)的单步和六组基。运行 `python3 -BS checks/curve_frame_grid.py` 对照[双支路连续试验](evidence/curve_frame_grid.txt)，后两列为接受的下降步数和验收的流割值。
 
 运行 `python3 -BS checks/test_curve_separator.py` 核对[边界能量](curve_separator.md)的持久化表和全部二进区间。末三列为访问的结点数、剪枝次数和返回的叶子数。
+
+运行 `python3 -BS checks/test_curve_skew.py` 核对[基本环和基本割](curve_skew.md)的静态选树、质量平衡及下降量。运行 `OPENBLAS_NUM_THREADS=1 python3 -Bu checks/curve_skew_grid.py` 对照[整面供需连续试验](evidence/curve_skew_grid.txt)。使用浮点回溯和启发式重建，最后一列为已验收的流割值。

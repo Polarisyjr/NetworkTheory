@@ -1,0 +1,4 @@
+L N stages cycles cuts visits rebuilds before_K used_K flow=cut
+3 58 160 2478 402 3226 0 7.32 7.32 3
+4 166 187 8400 1459 12488 1 35.21 30.71 8
+5 390 210 20718 3880 32438 1 33.33 31.83 12
