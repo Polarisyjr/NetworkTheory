@@ -742,6 +742,32 @@ dense test, deleted, removed degree, saturated long exits 160 256 110
 checks/test_walk_gap.py
 single threshold vs all cuts 84 oracle calls 1022
 
+checks/test_walk_height.py
+all cuts, both update rules and integer flow 500
+two-cycles, guess, stale before/after, rebuilds 64 256 252 252 0
+two-cycles, guess, stale before/after, rebuilds 128 256 1529 1026 2
+two-cycles, guess, stale before/after, rebuilds 256 256 6644 3075 3
+two-cycles, guess, stale before/after, rebuilds 512 512 13300 6147 3
+priced snapshot, branches, arcs, stale, rebuilds 2 300 600 2
+uniform price, branches, pushes, stale, rebuilds 2 336 6600 22
+priced snapshot, branches, arcs, stale, rebuilds 4 648 2592 4
+uniform price, branches, pushes, stale, rebuilds 4 780 29160 45
+priced snapshot, branches, arcs, stale, rebuilds 8 1392 11136 8
+priced snapshot, branches, arcs, stale, rebuilds 16 2976 47616 16
+chains 8 8 1 0
+chains 16 16 1 0
+chains 32 32 1 0
+face grid 3 0 9 1 0 0 0
+face grid 3 3 6 1 42 3 0
+face grid 4 0 16 1 0 0 0
+face grid 4 3 10 1 80 3 0
+face grid 6 0 36 1 360 1 0
+face grid 6 3 16 3 3586 16 6
+face grid 8 0 64 1 896 1 0
+face grid 8 3 31 4 17960 38 14
+face grid 10 0 100 4 17848 15 5
+face grid 10 3 41 4 32126 43 13
+
 checks/test_walk_labels.py
 immutable histories 3000 max depth 7
 layer snapshots 400

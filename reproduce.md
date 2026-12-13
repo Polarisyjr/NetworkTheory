@@ -552,3 +552,5 @@ python3 -BS checks/chain_last.py --triangle
 运行 `python3 -BS checks/test_walk_gap.py` 对照[单阈值归约](walk_gap.md)。逐次核对延迟和真实价格，枚举全部割检查分数流近似比，测试使用全图最短路提供路径。
 
 运行 `python3 -BS checks/test_walk_slots.py` 复核[跨层容量共享](walk_slots.md)。350 个含重边和自环的小图样本用枚举割验收。整面供需网格给出边长、删边种子、整数最大流值和各批接受的预算。最后三行比较连接弧优先和出口优先时首次接受的预算。
+
+运行 `python3 -BS checks/test_walk_height.py` 复核[单标号更新](walk_height.md)。500 张小图枚举割，另核对单点更新、启用全图重算、缩小的高价快照和统一初价重放。`face grid` 给出边长、删边种子、流值、整数批数、全程过期刷新次数、单次试验中一条弧的最大刷新次数和全程额外重算次数。
