@@ -222,15 +222,205 @@ checks/test_curve_anchor.py
 power states rows signed_resets 8 12 96 192
 power states rows signed_resets 16 12 107 214
 
+checks/test_curve_aspect.py
+L ratio trials hits mixed_columns 4 1 6 419 348
+L ratio trials hits mixed_columns 4 2 6 508 168
+L ratio trials hits mixed_columns 4 4 6 564 0
+L ratio trials hits mixed_columns 4 1073741824 6 564 0
+L ratio trials hits mixed_columns 8 4 1 964 92
+
+checks/test_curve_axes.py
+L axis_cost levels hits 4 (1, 2, 4) 2 56
+L axis_cost levels hits 4 (16, 1, 2) 6 99
+L axis_cost levels hits 4 (2, 16, 1) 3 64
+L axis_cost levels hits 4 (1, 1073741824, 2) 2 56
+L axis_cost levels hits 4 (1024, 2, 1) 12 135
+L axis_cost levels hits 8 (4, 1, 2) 5 937
+
+checks/test_curve_axes_cut.py
+L arcs flow=cut interior_half_axial 4 136 8 8
+L arcs flow=cut interior_half_axial 8 1296 32 96
+L arcs flow=cut interior_half_axial 16 11296 128 896
+
+checks/test_curve_balance.py
+vertices edges iterations load_x1000_before_after 11 28 1 2352 2197
+vertices edges iterations load_x1000_before_after 4 6 0 1204 1204
+compressed ladder length old_new_load_x1000 4 3098 2176
+compressed ladder length old_new_load_x1000 8 5021 2285
+compressed ladder length old_new_load_x1000 16 9339 2363
+
+checks/test_curve_balance_ladder.py
+certified crossing in [4,4.2], slope > 1/1000
+1 83 2 111
+2 593 16 817
+4 4637 128 6429
+8 36917 1024 51253
+
+checks/test_curve_balance_path.py
+11 58 1/1048576 5 inside
+11 58 1/8 14 inside
+11 58 4 15 outside
+4 10 1/1048576 6 inside
+4 10 1/8 14 inside
+4 10 4 14 outside
+
 checks/test_curve_batch_bits.py
 dyadic snapshots, endpoint sign changes 72 28
 
 checks/test_curve_batches.py
 exact gradient transfers, projection envelopes and perturbations 120
 
+checks/test_curve_block_stream.py
+grid 388 328 10 80 11
+grid 744 723 45 272 27
+grid 1244 1301 112 736 64
+open and circular shared-layer masks OK
+junction masks 3522
+18 exact lists, largest group/full tables 1259 4461
+group/full 11 4 2357 8619
+group/full 13 5 9169 33759
+group/full 13 3 9137 67207
+iid 256 2 16 367 16743 23 7 112
+iid 1024 2 16 1238 68070 65 36 576
+iid 4096 2 16 4418 295481 251 157 2512
+iid 16384 3 24 17450 2389323 539 356 8544
+
+checks/test_curve_boxes.py
+L missing ordinary trials peak_row 2 0 12 6 4
+L missing ordinary trials peak_row 4 6 130 8 26
+L missing ordinary trials peak_row 8 33 1263 2 106
+
+checks/test_curve_bridge.py
+vertices edges rank mix length endpoint_pairs 3 4 2 2 6 9
+vertices edges rank mix length endpoint_pairs 11 28 18 7 21 121
+
+checks/test_curve_bridge_grid.py
+side edges walks packed cycles empty peak_load 3 28 840 662 172 1 79
+side edges walks packed cycles empty peak_load 4 82 2460 1915 397 0 169
+
+checks/test_curve_bridge_reverse.py
+side edges packed_at_3_8_32_256 3 28 0 16 17 17
+side edges packed_at_3_8_32_256 4 82 0 15 25 33
+fractional reroute and sharp length threshold ok
+
+checks/test_curve_catalog.py
+edges exponent columns sampled support contacts 28 0 336 112 597 448
+edges exponent columns sampled support contacts 28 1 336 110 644 409
+negative pivot at rate drift index 16 0 21
+edges exponent columns sampled support contacts 28 2 336 88 521 473
+
+checks/test_curve_chord_switch.py
+principal nullity versus tours 8505
+immediate replay sizes 4
+single-switch comparisons and positive gains 52920 19596
+box endpoint outcomes and multiplicity 16 24
+width peak guaranteed total shortest 0 0 47 48 1
+width peak guaranteed total shortest 1 1 43 44 1
+width peak guaranteed total shortest 16 7 45 46 4
+width peak guaranteed total shortest 256 74 84 98 7
+width peak guaranteed total shortest 4096 1054 190 199 3
+stream box cycles, lifted and total 16 6 7
+simple cycles, limit, coverage 24 128 879
+simple cycles, limit, coverage 49 4096 2304
+host n, chords, closed trails, used edge IDs 4096 512 25 2304
+
 checks/test_curve_chords.py
 L seed P edits chords logit_reports 3 126 17 58 1711 0
 L seed P edits chords logit_reports 3 451 17 52 1378 0
+
+checks/test_curve_chrono.py
+forest 56 0 False 132 28 11 1 27
+forest 164 0 False 384 56 22 2 54
+forest 744 0 False 1702 128 54 0 128
+timestamp/sign cases, deepest level 201448 3
+forced descent False 1024 10
+forced descent True 144 10
+hits with adaptive second partition 48 256
+forest 32 0 False 106 27 10 6 21
+forest 32 2 False 106 27 10 15 12
+forest 32 11 False 109 28 9 13 15
+forest 32 0 True 112 32 7 5 27
+forest 32 2 True 112 32 7 14 18
+forest 32 11 True 112 32 7 8 24
+forest 128 0 False 431 61 20 1 60
+forest 128 2 False 431 61 20 19 42
+forest 128 11 False 431 61 20 34 27
+forest 128 0 True 437 76 14 10 66
+forest 128 2 True 437 76 14 31 45
+forest 128 11 True 437 76 14 33 43
+forest 256 0 False 852 75 33 4 71
+forest 256 2 False 852 75 33 25 50
+forest 256 11 False 852 75 33 51 24
+forest 256 0 True 876 110 25 11 99
+forest 256 2 True 876 110 25 48 62
+forest 256 11 True 876 110 25 66 44
+
+checks/test_curve_circle_walk.py
+gap charges 6370
+exhaustive instances, matching candidates 48 299
+circle height, cycles, covered 2 12 602 {'overflow': 0, 'rounds': 4, 'rows': 40338, 'candidates': 14, 'conflicts': 2, 'pruned': 0}
+circle height, cycles, covered 3 16 2043 {'overflow': 0, 'rounds': 4, 'rows': 87773, 'candidates': 23, 'conflicts': 7, 'pruned': 17}
+circle height, cycles, covered 4 8 1656 {'overflow': 0, 'rounds': 2, 'rows': 115699, 'candidates': 50, 'conflicts': 42, 'pruned': 879}
+truncated groups 16
+unequal boxes 9 259
+old, new, max length, covered 3 22 301 4603
+nested pops, reversal, parallel pair checked
+independent n, cycles, max length, covered 16384 7 91 430
+asymptotic integer plans 79
+
+checks/test_curve_color_routes.py
+points, possible, indexed, paths 32 128 128 2954
+batch and online actual peak 7 4
+updates, reroutes, max scheduled, peak 760 2047 6 7
+points, possible, indexed, paths 512 2048 1057 3336
+singleton targets, peak, cycles, covered 22 7 15 75
+
+checks/test_curve_correlated.py
+wedge joins, outer suffix law and large integer layouts OK
+labels size mode wedges candidates paths buckets kept covered
+56 1 blind 332 61 42 3 2 16
+grid nonempty 3
+56 1 joint 1148 823 103 17 3 24
+grid nonempty 7
+164 1 blind 1898 2704 647 24 5 40
+grid nonempty 7
+164 1 joint 10504 83541 807 49 7 56
+grid nonempty 10
+744 1 blind 13814 2239 1644 166 35 280
+grid nonempty 46
+744 1 joint 102674 126186 5324 957 44 352
+grid nonempty 60
+2048 1 blind 10035 377 360 0 0 0
+2048 1 joint 32559 4124 1843 32 25 200
+8192 1 blind 94874 2161 2061 7 7 56
+8192 1 joint 524849 65506 21836 827 243 1944
+8192 4 blind 26311 2542 2125 206 41 698
+8192 4 joint 261671 260204 10595 1882 71 1171
+blocks 512 blind [(1, 12150, 2248, 1622), (0, 0, 0, 0)] 0 0 0
+blocks 512 joint [(1, 200584, 613096, 5309), (32, 4125, 4330, 395)] 13 6 192
+blocks 2048 blind [(1, 41147, 811, 778)] 6 4 32
+blocks 2048 joint [(1, 589167, 165729, 14470)] 256 98 784
+
+checks/test_curve_corridor.py
+integer plans 3976 shared masks 65802
+full lists 240 candidates 35
+ports cycles coverage 4096 2 98 {'short': 0, 'wide': 0, 'conflict': 0, 'success': 2, 'built': 128}
+ports cycles coverage 8300 4 375 {'short': 0, 'wide': 0, 'conflict': 8, 'success': 2, 'built': 128}
+ports cycles coverage 8300 8 1464 {'short': 0, 'wide': 0, 'conflict': 0, 'success': 8, 'built': 64}
+ports cycles coverage 24576 4 549 {'short': 0, 'wide': 0, 'conflict': 0, 'success': 4, 'built': 512}
+grid insufficient chords 125 530 2
+ports cycles coverage 942 1 46 {'short': 0, 'wide': 0, 'conflict': 0, 'success': 1, 'built': 32}
+grid 216 471 nonzero columns 1
+
+checks/test_curve_detours.py
+L virtual physical moves changes due peak 4 136 135 720 199 71 5
+L virtual physical moves changes due peak 4 136 132 660 177 63 5
+L virtual physical moves changes due peak 8 1296 1263 108 26 1 4
+
+checks/test_curve_dialogue.py
+null and planted masses 1 3/4
+rectangles and planted observations 1031 256
+adaptive weighted partitions OK
 
 checks/test_curve_draw.py
 side power swaps active uphill rates 3 544 32 24 20 4
@@ -246,17 +436,104 @@ log_side P K_bits positive_drift 64 395 59 True
 log_side P K_bits positive_drift 128 779 63 True
 log_side P K_bits positive_drift 256 1547 67 True
 
+checks/test_curve_draw_rails.py
+side_length arms copies arcs min_detour 48 4 2 1074 23
+side_length arms copies arcs min_detour 81 4 3 2700 37
+side_length arms copies arcs min_detour 120 4 5 6645 53
+kappa R length min_k 2 32 524289 1179648
+kappa R length min_k 16 256 33554433 68157440
+kappa R length min_k 1024 16384 137438953473 274945015808
+kappa R length min_k 1073741824 17179869184 151115727451828646838273 302231454974026037854208
+
 checks/test_curve_duplex.py
 arcs windows forward reverse 4 8 13146 9450
 arcs windows forward reverse 11 8 15624 10584
+
+checks/test_curve_edge_load.py
+n, edits, initial/final, before/after new bits, touched by level 32 8 38 29 125 62 [16, 25, 40, 25]
+n, edits, initial/final, before/after new bits, touched by level 256 16 136 107 553 133 [78, 100, 50, 29]
+n, edits, initial/final, before/after new bits, touched by level 256 16 141 100 1168 235 [87, 93, 138, 45]
+n, edits, initial/final, before/after new bits, touched by level 512 32 493 349 2148 502 [137, 157, 185, 133, 170]
+
+checks/test_curve_endpoint_rank.py
+bucket assignments per matrix 729 matrices 3
+endpoint path expansions 48
+ridge deletions 2 balanced rows 8 remaining columns 24
+
+checks/test_curve_feature.py
+disjoint families and closed paths [(736, 36), (629, 33), (384, 32)]
+closed-only and full energy 4 16
+
+checks/test_curve_fold.py
+integer plans 4096
+pair swap means, last size and trials 9 945
+bucket sizes, permutations (1, 2) 6
+bucket sizes, permutations (2, 2, 1) 120
+bucket sizes, permutations (3, 1, 2) 720
+bucket sizes, permutations (7,) 5040
+all pairs, absolute and signed 256 6648 1468
+variable retention and copies [(32, 384), (32, 384), (16, 1920)]
+layers and choices [(512, 256, 2, 3), (256, 512, 2, 10), (128, 1024, 4, 20), (64, 2048, 4, 160)]
+adaptive permutation, entries, steps, peak 512 786432 11605 13
+final movements, peak incidence, nonempty fragments 2776 53 [456, 815, 1364, 2283]
+sample, volume cap, simple load, disjoint, coverage 249 82 23 15 1060
+sample, volume cap, simple load, disjoint, coverage 15 102 4 4 495
+
+checks/test_curve_forest_pack.py
+grid 3 56 1 6 1
+grid 4 164 7 42 7
+grid 6 744 12 72 12
+iid 512 64 None 9 54 6
+iid 2048 64 (4, 4) 45 452 13
+iid 8192 64 (4, 7) 120 1426 14
+iid 16384 64 None 75 609 10
 
 checks/test_curve_frame.py
 fork arcs 17 63 257 1025
 mixed grid actions rows 521
 
+checks/test_curve_frontier.py
+exact one-step first and high moments 24
+points, queries, full paths, peak endpoint multiplicity, max output 32 512 110 3 5
+points, queries, full paths, peak endpoint multiplicity, max output 128 512 347 13 32
+points, queries, full paths, peak endpoint multiplicity, max output 768 12288 6238 8 21
+
 checks/test_curve_guard.py
 exact inserts, reused signed measurements 523
 one-sided nearest gap, largest unmasked displacement ratio 604462909807314587353088
+
+checks/test_curve_hessian.py
+grid 56 8 (859, 4295, 76, 56, 4) (879, 4395, 181, 130, 3) (1053, 5265, 975, 568, 2)
+grid 164 16 (2984, 14920, 153, 121, 5) (3042, 15210, 422, 351, 4) (3651, 18255, 4683, 3246, 1)
+grid 388 33 (6281, 31405, 148, 148, 30) (6395, 31975, 426, 423, 29) (10581, 52905, 11656, 11153, 15)
+iid 1024 139 (41307, 206535, 1129, 1046, 92) (41803, 209015, 3156, 2912, 89) (47480, 237400, 64341, 25752, 0)
+scalar and all Hessian rows, signed fields 12
+negacyclic determinant projection and second derivatives 64
+dyadic repeated variables and cancellation 256
+normalized determinant mean square 81/64 graphs 256
+
+checks/test_curve_interval.py
+moment 2 1 4 18432 (64, 64, 56, 33)
+moment 2 2 3 696320 (512, 256, 249, 228)
+moment 2 3 2 153600 (256, 64, 60, 54)
+moment 3 1 4 1683504 (196, 156, 142, 101)
+matched interval energies 120 open paths 4268
+adversarial pairs of marks 5880 product equality 3788
+lookahead trials 65 [('background', 2021), ('charged', 2), ('filtered', 865), ('good', 112), ('raw', 1378)]
+grid 54 4 2 18 2 4 4 (2, 8, 29)
+grid 170 5 2 40 5 15 10 (5, 25, 108)
+grid 390 6 2 81 11 33 22 (11, 66, 246)
+iid 1024 7 2 128 25 100 50 (25, 175, 804)
+iid 4096 9 3 517 29 87 58 (29, 261, 602)
+
+checks/test_curve_joint.py
+side arcs local_inequalities prefix_tests peak_input 3 58 16 65 1/4
+side arcs local_inequalities prefix_tests peak_input 4 166 16 65 5/16
+uncompensated derivative score -251/32
+
+checks/test_curve_joint_slow.py
+interfaces edges length squared_error_below 1 17 256 2^-30
+interfaces edges length squared_error_below 2 22 256 2^-30
 
 checks/test_curve_ladder.py
 grid k h vertices arcs 21 4 1986 2308
@@ -268,12 +545,97 @@ d P guaranteed slack exponent 768 3107 256
 d P guaranteed slack exponent 960 3875 320
 d P guaranteed slack exponent 1152 4643 384
 
+checks/test_curve_layered.py
+enumerated graphs, cycles, mean conflicts per cycle 65536 65536 15/8
+mass and squared-norm transfers OK
+query 0 hit 1/8
+query 1 hit 15/64
+query 2 hit 169/512
+query 3 hit 169/512
+query 4 hit 1/8
+small graph exhaustive witness comparison OK
+type labels layer_degrees mean_count visits unique selected covered
+grid 56 [3, 2, 2, 3] 36 989 29 24 96
+nonempty 25
+grid 164 [4, 3, 3, 4] 144 5174 119 77 308
+nonempty 81
+grid 744 [5, 5, 5, 5] 625 44229 665 494 1976
+nonempty 495
+iid 64 [3, 2, 2, 3] 36 1149 26 21 84
+iid 256 [4, 4, 4, 4] 256 10190 239 167 668
+iid 1024 [6, 5, 5, 6] 900 73240 802 623 2492
+iid 4096 [8, 8, 8, 8] 4096 588733 3839 3101 12404
+iid 8192 [10, 9, 9, 10] 8100 1638337 7877 6551 26204
+
 checks/test_curve_locality.py
 rational propagation cases, local steps, excursions 120 720 120
+
+checks/test_curve_lookahead.py
+residue windows and terminal boundary OK
+conditional hit 3/4
+conditional cutoff comparisons 7488 excluded shared chains 14
+
+checks/test_curve_many_switches.py
+large parameter choices 42
+circular runs, including rounding across root 6510 341
+b,v,k 8 3 21 levels [17180, 7914, 1983, 1718] accepted [20, 15, 16, 18, 21, 20, 18, 20]
+b,v,k 9 3 21 levels [34681, 16499, 8248, 3988] accepted [53, 46, 47, 45, 51, 49, 54, 45]
+versions candidates trails cycles 69 18446 1875 3286
+
+checks/test_curve_midpoint_bits.py
+right-half rank identities and bounds 15384
+distinct private slots 30 256
+successful short codes 240
+hidden, list, hits, index, encoded, recovered 0 434 239 694 144 60
+hidden, list, hits, index, encoded, recovered 1 712 239 1370 144 69
+hidden, list, hits, index, encoded, recovered 2 1087 239 2620 144 52
+hidden, list, hits, index, encoded, recovered 3 1427 239 5306 144 40
+hidden, list, hits, index, encoded, recovered 4 1627 239 10564 144 45
+
+checks/test_curve_monochrome.py
+schedules and step budgets 5050
+conditional suffixes, midpoint pairs and subsets 256 24 6
+four-endpoint position estimates 240
+raw, selected leaf IDs, pieces 319488 8192 34
+loads by position [10, 11, 10, 10, 10, 11, 11, 10, 9]
+physical projected steps, pieces, kept 3391 10 1
+end to end 0 {} 0 0
+end to end 18 (36864, 512, 19, 1, 1) 1 10
+
+checks/test_curve_one_bit.py
+exact graphs, score, energy, overlap, erased expectation 4096 11/16 810757675/2147483648 1 276311/1048576
+checked circular overlap sets 8 127
+checked circular overlap sets 16 32767
+n, oracle calls, candidates, visible, packed, simple cycles, covered 16 1336 0 0 0 0 0
+n, oracle calls, candidates, visible, packed, simple cycles, covered 16 2456 0 0 0 0 0
+n, oracle calls, candidates, visible, packed, simple cycles, covered 16 340 7 0 0 0 0
+n, oracle calls, candidates, visible, packed, simple cycles, covered 16 3576 7 1 1 2 8
+n, oracle calls, candidates, visible, packed, simple cycles, covered 128 1876 118 3 2 3 32
 
 checks/test_curve_online.py
 all order two matrices and streams 256 512 1024
 larger streams, changes, distinct output queries 24 371 750
+
+checks/test_curve_open_spectrum.py
+fixed-total first and second factorial moment checks 54
+transcripts and conditional likelihood checks 6 24
+classes, changed raw signed sums with identical factors 5 2
+n, blocks, cuts, candidates, first-cut reads 16 24 4 21 [32, 32, 32]
+normalized residual fourth moments 0=45999/32768 1=84865/32768 2=1499289/16384
+classes, changed raw signed sums with identical factors 15 36
+n, blocks, cuts, candidates, first-cut reads 128 88 4 118 [518, 422, 222]
+normalized residual fourth moments 1=14351985681/8589934592 2=297073/1048576
+classes, changed raw signed sums with identical factors 20 102
+n, blocks, cuts, candidates, first-cut reads 512 368 8 559 [2041, 1615, 886]
+normalized residual fourth moments 2=3060980964921/137438953472 3=14781689/4194304
+
+checks/test_curve_overlay.py
+grid 56 3 31 8 (126, 117, 113, 0) (17, 6, 6, 4)
+grid 164 2 21 12 (338, 98, 192, 0) (62, 18, 19, 12)
+grid 388 4 64 15 (796, 232, 342, 0) (80, 33, 20, 108)
+iid 12 192 167 22 (514, 123, 406, 0) (33, 9, 9, 361)
+disjoint cycles, original coverage 6 25
+tight cap 18 292 overflow checked
 
 checks/test_curve_packets.py
 seed arcs moment_checks samples 126 28 224 12096
@@ -283,25 +645,293 @@ checks/test_curve_pair.py
 states signed_trials 16 352
 replay blocks max_count max_level sum_sq 102 16 403 749
 
+checks/test_curve_pair_index.py
+overlapping noisy tables, failed without mean in cubic check 150 96
+versions, matching words, branch pairs 40 19903 9171
+h k entries links lookups matches 0 5 8192 8704 145603 8107
+h k entries links lookups matches 1 5 16384 4608 72480 8107
+h k entries links lookups matches 2 5 32768 2560 35508 8107
+h k entries links lookups matches 3 5 65536 1536 17186 8107
+h k entries links lookups matches 4 5 131072 1024 8275 8107
+h k entries links lookups matches 2 3 8192 3072 68688 8107
+h k entries links lookups matches 3 4 32768 1536 17186 8107
+h k entries links lookups matches 4 4 65536 1024 8275 8107
+h k entries links lookups matches 5 5 262144 1024 8275 8107
+n d and (candidates, covered), sorted 128 3 [(22, 84), (22, 84), (22, 84), (22, 84)] 78
+n d and (candidates, covered), sorted 1024 4 [(58, 400), (58, 400), (58, 400), (58, 400)] 392
+n d and (candidates, covered), sorted 4096 5 [(267, 1960), (267, 1940)] 1940
+
 checks/test_curve_pair_restore.py
 cases moves passes trees 150 288 160 150
+
+checks/test_curve_palette.py
+masks 56 9 9 165
+grid 56 2 44 9 23 448 234 1 41
+masks 164 8 8 308
+grid 164 2 157 8 36 2624 656 2 80
+masks 388 27 27 1104
+grid 388 2 237 27 34 6208 797 5 295
+joint color assignments 768
+disjoint two-row events 15432 65536
+integer schedules and optimal cut depth OK
+alternating cycles and ancestors 4096 parallel checked
+masks 4096 249 249 10792
+iid 4096 2 4025 249 374 262144 16915 5 2050
+iid 4096 3 4025 249 724 262144 33138 3 1230
+iid 4096 4 4025 249 1212 262144 65777 2 820
+iid 4096 5 4025 249 2149 262144 131278 1 410
+
+checks/test_curve_pivot.py
+arcs power residual_actions reset_actions certified 58 544 32 3 True
+side arcs prefixes resets differences 3 58 25 18 939
+side arcs prefixes resets differences 4 166 25 19 2251
+
+checks/test_curve_pivot_blocks.py
+side blocks promoted nodes pruned visits gram pruned 3 1 1 16 0 16 936 20
+side blocks promoted nodes pruned visits gram pruned 3 3 3 76 8 38 1040 108
+side blocks promoted nodes pruned visits gram pruned 4 4 4 104 10 50 2592 449
+
+checks/test_curve_pivot_sweep.py
+single edits local moves energy telescopes 15 60 True
+direct augmented comparison 4 148
+rail length floor_rung_load 8 1
+rail length floor_rung_load 16 3
+rail length floor_rung_load 32 7
+rail length floor_rung_load 64 15
+
+checks/test_curve_predict.py
+run 56 7 0 54 16 98 68 0 1 29 3
+run 164 7 0 170 37 284 112 6 44 122 3
+run 744 7 0 705 40 1076 149 147 434 346 3
+forced two adaptive steps ['chain', 'chain'] 1
+restoration permits one unmarked two-cycle
+all-head prefix checks 24576
+run 128 7 0 120 31 224 109 0 32 83 3
+run 128 7 3 120 31 236 160 0 0 76 3
+run 512 7 0 476 31 778 141 75 287 275 3
+run 512 7 3 476 31 873 342 37 134 360 3
+run 2048 7 0 1987 38 2526 167 485 1381 493 3
+run 2048 7 3 1987 38 2785 438 485 1057 805 3
+
+checks/test_curve_prefix_pack.py
+unequal cells, independent suffixes, integer plans, weighted tuples OK
+labels q stages candidates kept cycles covered longest
+56 4 [89, 41] 12 2 4 14 7
+grid 3 nonempty 4 peak 3
+164 8 [484, 228, 102] 18 2 3 34 16
+grid 4 nonempty 3 peak 3
+744 16 [4385, 2124, 993, 440] 49 4 12 110 32
+grid 6 nonempty 8 peak 5
+1024 4 [4660, 2269] 252 21 21 200 12
+8192 8 [41736, 20461, 9824] 244 37 37 736 24
+8192 16 [41736, 20461, 9824, 4501] 95 11 12 454 44
+32768 32 [164413, 81595, 40177, 19468, 9107] 392 8 10 948 125
+
+checks/test_curve_probes.py
+closed graph and word pairs, preimages 16384 32768
+power sum bounds 36
+private sums, coordinates 12 703
+central binomial ratios 8621
+shared public vectors, joint exchange outcomes 896 4096
+two-dimensional central mass checks 3
 
 checks/test_curve_ranges.py
 windows splits switches changed loads queries new refreshes writes stale
 7714 3849 20 340 36288 7155 15464 30789
+
+checks/test_curve_replay.py
+load limit, min/max recovered paths 0 31 46
+load limit, min/max recovered paths 1 37 58
+load limit, min/max recovered paths 4 52 86
+load limit, min/max recovered paths 16 67 96
+hidden tuples, successful adaptive choices 15625 6970
+
+checks/test_curve_requests.py
+grid 56 3 1466 762 762 10 0 12
+grid 164 10 6389 1810 1810 5 5 78
+grid 744 46 27867 10449 10449 5 14 389
+slot joins, trims and raised mass schedules OK
+distinct unfinished logs, sparse-clash erasures 108 12
+failure 256 16 1 None
+failure 256 128 5 1024
+iid 2048 2048 65587 39239 39239 2 410 10209
+iid 4096 256 97996 50049 50049 2 21 2288
+selected chords, disjoint directed cycles, used edges 512 512 3069
+
+checks/test_curve_reuse.py
+seam rank cases, ordinary and pinned twice 191 63
+full enumeration 4724
+private assignments 16
+rounds, output, distinct IDs, max reuse 8 1024 4152 32
+colors after six rounds 6
+hand-built input (71680, 8, 89, 2, 2) 1 11
+hand-built input (18432, 6, 31, 2, 2) 1 13
+
+checks/test_curve_ring_batch.py
+connected, gains and tree contractions 9726 976
+disjoint triples and connected triples 10404 5994
+rings length width outputs coverage switch gain 16 512 4 154 4064 47
+rings length width outputs coverage switch gain 48 512 12 357 11042 130
+rings length width outputs coverage switch gain 65 256 15 449 8729 73
+collision cycles, coverage 25 26
+corridor lengths, replacement count, covered vertices [100, 98, 84, 93] 17 177
+
+checks/test_curve_router.py
+grid initial rollback cap 56 0 224
+grid 56 (56, 0, 4, 372) (50, 2, 5, 351) (5, 11, 1, 31)
+fresh chords, disjoint cycles, covered abstract edges 27 3 23
+grid 164 (164, 0, 10, 2350) (136, 6, 8, 1940) (5, 24, 1, 79)
+fresh chords, disjoint cycles, covered abstract edges 84 7 80
+grid initial rollback cap 388 0 1552
+grid 388 (388, 0, 12, 8184) (339, 8, 8, 6818) (6, 39, 1, 139)
+fresh chords, disjoint cycles, covered abstract edges 203 6 161
+prefix sums versus all middle words 5332
+rotating refresh, maximum missed credit in units of 1/N 7 2048
+iid initial minimum 256 2 1
+iid 256 (256, 0, 7, 4639) (209, 7, 7, 4057) (4, 24, 1, 84)
+fresh chords, disjoint cycles, covered abstract edges 126 5 104
+
+checks/test_curve_row_weight.py
+complete products, depths 4096 1007
+clean fingerprints, decoded, frontier visits 300 300 3367
+n,d,corrupt,boolean 512 3 0 0 active recovered accepted edges 25 13 12 72
+n,d,corrupt,boolean 2048 4 0 0 active recovered accepted edges 102 19 18 144
+n,d,corrupt,boolean 4096 4 1 0 active recovered accepted edges 297 34 31 248
+n,d,corrupt,boolean 8192 5 0 0 active recovered accepted edges 469 68 62 620
+n,d,corrupt,boolean 2048 4 0 1 active recovered accepted edges 140 20 19 152
+
+checks/test_curve_seam.py
+literal trials, gates, selected in both modes 40 7280 456
+hidden triangle, expanded, reduced, nodes 27670116110564327427 3 169
+unpaired intervals and parallel edges 2
+covered literal windows, selected in both modes 8180 168
+deterministic support, gates, length, cycles 153 9444732965739290427395 1
+conditional endpoint checks 126
+forest directed witnesses, cross only, selected 1478 628 452
+long tree, two chords, length 8192 6
+fold queries, actual, freely reduced 59 989 781
+fold gates, distinct arms, box cycles, covered circle points 196608 28675 25 401
+original input 4096 [('arm_cycles', 28), ('bag_cycles', 32), ('bags', 12194), ('boxes', 128), ('gates', 196608), ('queries', 61)]
+simple cycles, actual coverage, max length 28 676 38
+
+checks/test_curve_separated.py
+eighth roots 64
+routes, fourth mean, disjoint switches, variance 8 64 8 2376
+centered moments checked for word sizes 2 3 4
+V, public, true, input rows, updates, norm 2 803 402 2403 111 (739, -16, 0, 16)
+V, public, true, input rows, updates, norm 4 1713 402 2403 211 (1627, 9, 0, -9)
+V, public, true, input rows, updates, norm 8 3392 402 2403 173 (3296, 96, 0, -96)
+V, public, true, input rows, updates, norm 16 6739 402 2403 157 (6687, 151, 0, -151)
 
 checks/test_curve_separator.py
 grid 3 intervals 31 dense 1798 visited pruned emitted 605 238 80
 grid 4 intervals 31 dense 5146 visited pruned emitted 1779 689 216
 grid 5 intervals 31 dense 12090 visited pruned emitted 3353 1286 406
 
+checks/test_curve_sieve.py
+grid 56 [512, 285, 193] 24 32 nonempty 6
+grid 164 [2048, 1080, 564] 22 96 nonempty 15
+grid 744 [8192, 4262, 2281] 25 152 nonempty 20
+integer schedules and minimal maximum widths OK
+masks 4 4 14 conflict mean 3.270477
+masks 5 8 254 conflict mean 12.917882
+masks 7 8 254 conflict mean 8.286686
+masks 9 16 65534 conflict mean 20.7174
+all witnesses agree on 60 small graphs
+iid 64 width bits [1, 2, 2] cuts [0, 0, 2] [1024, 1036, 576] 93 160
+iid 512 width bits [1, 2, 2, 3] cuts [0, 0, 2, 3] [16384, 16517, 8119, 8002] 549 1200
+iid 4096 width bits [2, 2, 3, 3] cuts [0, 2, 3, 6] [262144, 130802, 130692, 65256] 4207 15280
+iid 32768 width bits [2, 3, 4, 4] cuts [0, 1, 3, 7] [2097152, 2098764, 2095634, 1042202] 32374 152496
+
+checks/test_curve_signal.py
+grid 56 3 3 8 [5, 4, 3, 1, 2, 3, 2]
+grid 164 4 4 17 [7, 9, 2, 1, 5, 4, 3]
+grid 388 5 4 28 [11, 10, 4, 1, 2, 3, 4]
+iid 4096 7 7 133 [67, 52, 23, 0, 5, 10, 10]
+signed probes exact first and second moments 24
+channel tail checks 60
+
 checks/test_curve_skew.py
 grid power N ceil(D/Z) visits cycles cuts 3 544 58 8 12 0 3
 grid power N ceil(D/Z) visits cycles cuts 3 24 58 1 20 1 0
 grid power N ceil(D/Z) visits cycles cuts 4 24 166 1 21 4 1
 
+checks/test_curve_slices.py
+edges wired laws atoms 3 0 45 261
+edges wired laws atoms 3 1 54 208
+edges wired laws atoms 5 0 75 675
+edges wired laws atoms 5 1 90 594
+edges wired laws atoms 9 0 135 2079
+edges wired laws atoms 9 1 162 1938
+
+checks/test_curve_slices_grid.py
+L ordinary tensors boxes columns 2 12 112 372 26
+L ordinary tensors boxes columns 4 136 1216 45120 274
+
+checks/test_curve_slot_probes.py
+two-label masks, linked pairs, lost pairs 4096 1046 29674
+invisible swaps, flipped root 16 0
+nonempty parity graphs 1023
+global affine readout sizes 21
+n d and (bits, extra parts, errors) 96 3 [(3, 1497, 321), (5, 311, 130), (13, 0, 0)]
+n d and (bits, extra parts, errors) 768 4 [(4, 13524, 1654), (6, 3205, 590), (14, 3, 0)]
+n d and (bits, extra parts, errors) 2048 5 [(5, 33694, 5986), (7, 5689, 1640), (15, 2, 2)]
+queries, trails, covered 19 20 160
+
+checks/test_curve_split.py
+L symmetric swaps common cycles cuts 3 0 30 29 19 10
+L symmetric swaps common cycles cuts 3 1 33 27 0 0
+L symmetric swaps common cycles cuts 4 0 50 82 49 33
+L symmetric swaps common cycles cuts 4 1 59 81 0 0
+L symmetric swaps common cycles cuts 5 0 99 192 119 75
+L symmetric swaps common cycles cuts 5 1 106 178 0 0
+
+checks/test_curve_split_rails.py
+side_length arms copies arcs min_detour 49 4 2 1390 25
+side_length arms copies arcs min_detour 81 4 3 3429 37
+side_length arms copies arcs min_detour 121 4 5 8515 55
+kappa R length min_k 2 128 16777217 34078721
+kappa R length min_k 16 1024 1073741825 2151677953
+kappa R length min_k 1024 65536 4398046511105 8796361457665
+kappa R length min_k 1073741824 68719476736 4835703278458516698824705 9671406557198508374360065
+
+checks/test_curve_stagger.py
+full words 45 1200 short input and cap
+open and cyclic overlap masks 6025
+integral budgets 18
+grid 54 6 1 3 0 0 [(1, 290, 56, 6, 30), (2, 652, 71, 15, 66), (8, 2442, 71, 66, 162)]
+grid 170 9 1 3 1 0 [(1, 1393, 196, 18, 90), (2, 2870, 207, 37, 180), (8, 11052, 217, 155, 486)]
+grid 390 12 2 3 0 0 [(1, 5213, 447, 83, 264), (2, 10757, 495, 171, 540), (8, 41100, 495, 520, 1608)]
+iid 4096 12 1 6 0 0 [(1, 24156, 4096, 60, 384), (8, 194703, 4433, 516, 3228), (64, 1560573, 6388, 4093, 14952)]
+iid 5000 16 1 5 3 0 [(1, 47269, 5058, 232, 1712), (4, 189857, 5355, 1004, 6096), (32, 1507563, 5704, 8154, 24336)]
+iid 4096 16 2 3 1 0 [(1, 68904, 4104, 126, 1312), (2, 138471, 4238, 240, 2480), (8, 557796, 4485, 947, 8064)]
+iid 16384 17 2 2 1 0 [(1, 292922, 16610, 37, 612), (2, 590857, 17398, 75, 1241), (4, 1180564, 17398, 146, 2363)]
+
 checks/test_curve_stream.py
 trials samples clips flow_reads dual_reads 8 416336 5 128 128
+
+checks/test_curve_suffix.py
+weighted cuts, removed 900 25041
+two unknown endpoints, exact cases 1964
+public rows, pairs, groups 32 16 8
+thin survivors [[100, 101, 103], [104, 105, 107]]
+offset advice, cycles, coverage, max length (29, 112, 5)
+pair 4096 [('colors', 1), ('records', 254), ('rows', 510)] (4, 60, 17)
+group 1024 [] (0, 0, 0)
+group 1024 [('colors', 2), ('records', 4), ('rows', 128)] (1, 12, 12)
+
+checks/test_curve_switch.py
+all selector settings 84 84
+tree cuts 110950 separated gaps 1266
+weighted sample moments 36
+joint heavy positions 450 selected rows 171
+single-layer incoming test [0, 104976, 426465, 0]
+grid 54 5 3 (432, 1728, 239, 151, 77, 33, 19) used 95
+grid 164 5 3 (1312, 5248, 255, 209, 93, 43, 20) used 100
+grid 400 5 3 (3200, 12800, 241, 218, 112, 56, 30) used 150
+iid 1024 10 0 (32768, 32768, 1028, 356, 356, 356, 356) used 3560
+iid 1024 10 2 (65536, 65536, 4049, 1378, 689, 704, 356) used 3560
+iid 1024 10 4 (131072, 131072, 16411, 5622, 1393, 1438, 356) used 3560
 
 checks/test_curve_tail.py
 k, events, max single speed change, total change 256 13833 0.00024346 0.301647
@@ -310,6 +940,10 @@ k, events, max single speed change, total change 512 27416 0.00011523 0.301315
 checks/test_curve_time.py
 nine updates, mixed signs, three aggregate solves 80 80
 prefix brackets, failed endpoints 2000 1770
+
+checks/test_curve_verify.py
+seed edges L checks 126 28 78 pass linear mass skew coverage
+seed edges L checks 130 28 90 pass linear mass skew coverage
 
 checks/test_cut_batches.py
 load scale, calls, fractional steps [(4, 2, 0), (16, 5, 4), (16, 2, 0), (2, 2, 0), (8, 5, 4), (8, 2, 0)]

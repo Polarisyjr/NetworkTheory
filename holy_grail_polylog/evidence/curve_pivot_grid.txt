@@ -1,0 +1,4 @@
+L N ticks moves pivots max_distinct peak ratio error flow=cut
+3 58 160 21588 255 8 1.623 4.576 1.6e-07 3
+4 166 187 73631 871 22 1.898 4.513 2e-07 8
+5 390 210 194496 2093 45 1.834 4.74 2.2e-07 12

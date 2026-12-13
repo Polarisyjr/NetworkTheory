@@ -1,0 +1,7 @@
+L arcs iteration clocks static_steps mass_ratio peak peak_energy complete flow=cut
+3 58 0 348 3480 1.0 0.0486 0.49876 True 3
+3 58 1 348 3573 1.5 0.04407 0.4597 True 3
+3 58 2 348 3577 1.5 0.04349 0.45569 True 3
+4 166 0 402 4030 1.0 0.05093 0.58102 True 8
+4 166 1 402 4137 1.5 0.04573 0.54006 True 8
+4 166 2 402 4145 1.5 0.04559 0.53478 True 8

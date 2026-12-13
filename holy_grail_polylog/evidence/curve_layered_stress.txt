@@ -1,0 +1,2 @@
+labels degrees mean_count visits unique selected covered simple
+100000 [7, 7, 6, 6, 7, 7] 86436 69986378 85568 60591 363546 60601

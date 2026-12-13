@@ -596,3 +596,125 @@ tools/run maxflow_single_chain/checks/chain_last.py --triangle
 运行 `tools/run holy_grail_polylog/checks/test_curve_skew.py` 核对[基本环和基本割](holy_grail_polylog/curve_skew.md)的静态选树、质量平衡及下降量。运行 `OPENBLAS_NUM_THREADS=1 PYFLAGS=-Bu tools/run holy_grail_polylog/checks/curve_skew_grid.py` 对照[整面供需连续试验](holy_grail_polylog/evidence/curve_skew_grid.txt)。使用浮点回溯和启发式重建，最后一列为已验收的流割值。
 
 运行 `tools/run holy_grail_polylog/checks/test_curve_draw.py` 逐项检查[直接抽样](holy_grail_polylog/curve_draw.md)的条件期望和单边换树。运行 `tools/run holy_grail_polylog/checks/test_curve_draw_barrier.py` 核对[分档反例](holy_grail_polylog/curve_draw_barrier.md)的两侧根、路径及大参数不等式。运行 `OPENBLAS_NUM_THREADS=1 PYFLAGS=-Bu tools/run holy_grail_polylog/checks/curve_draw_grid.py` 对照[无回溯连续试验](holy_grail_polylog/evidence/curve_draw_grid.txt)。最后三列为最大残差、定期抽查的权重比最大值及整数流割值。
+
+运行 `tools/run holy_grail_polylog/checks/test_curve_draw_rails.py` 核对[双轨道下界](holy_grail_polylog/curve_draw_rails.md)。前三行按缩小长度逐边构造两面网格并删除指定横档测最短绕路，末四行用精确分数检查证明参数。
+
+运行 `tools/run holy_grail_polylog/checks/test_curve_split.py` 核对[成对换基](holy_grail_polylog/curve_split.md)的有理恒等式、分流与代价。运行 `OPENBLAS_NUM_THREADS=1 PYFLAGS=-Bu tools/run holy_grail_polylog/checks/curve_split_grid.py` 对照[整面网格记录](holy_grail_polylog/evidence/curve_split_grid.txt)。
+
+运行 `tools/run holy_grail_polylog/checks/test_curve_split_rails.py` 检查[双通道下界](holy_grail_polylog/curve_split_rails.md)的几何、净流差和常数。
+
+运行 `tools/run holy_grail_polylog/checks/test_curve_boxes.py` 核对[随机网格路由](holy_grail_polylog/curve_boxes.md)的正反查询、两种端面连接、守恒与交叉项。
+
+运行 `tools/run holy_grail_polylog/checks/test_curve_aspect.py` 核对[按方向分层](holy_grail_polylog/curve_aspect.md)的代表原像、稀有事件、转置行和净流守恒。
+
+运行 `tools/run holy_grail_polylog/checks/test_curve_axes.py` 核对[三轴独立尺度](holy_grail_polylog/curve_axes.md)的层概率、原像个数、两种补偿因子、守恒及转置行。
+
+运行 `tools/run holy_grail_polylog/checks/test_curve_axes_cut.py` 核对[同轴分离](holy_grail_polylog/curve_axes.md)的完整网格、源割、内部参考环流和计数。
+
+运行 `tools/run holy_grail_polylog/checks/test_curve_slices.py` 检查[一维核](holy_grail_polylog/curve_slices.md)的吸收、耦合、绝对差和抽样质量界。运行 `tools/run holy_grail_polylog/checks/test_curve_slices_grid.py` 核对有理矩形展开与三维逐段穿越期望，另对取自支撑的具体列验证守恒。
+
+运行 `tools/run holy_grail_polylog/checks/test_curve_detours.py` 核对[替代路](holy_grail_polylog/curve_detours.md)的换路、计数器、路径守恒和出现表转置。
+
+运行 `tools/run holy_grail_polylog/checks/test_curve_catalog.py` 检查[通用抽样表](holy_grail_polylog/curve_catalog.md)的两次压缩。用上下两个有理矩阵作保守消元，`negative pivot` 是预期的欠采样失败见证。
+
+运行 `tools/run holy_grail_polylog/checks/test_curve_verify.py` 检查[抽样表验收](holy_grail_polylog/curve_verify.md)。末五项为完整表的结果，以及分别破坏线性空间、费用阈值、对称性和覆盖后的拒绝阶段。
+
+运行 `tools/run holy_grail_polylog/checks/test_curve_bridge.py` 用整数递推核对[条件方差](holy_grail_polylog/curve_bridge.md)。运行 `tools/run holy_grail_polylog/checks/test_curve_bridge_grid.py` 检查端口打包、闭合游走和全环流空间上的矩阵下界。
+
+运行 `tools/run holy_grail_polylog/checks/test_curve_bridge_reverse.py` 核对[反向提取](holy_grail_polylog/curve_bridge_reverse.md)的边不交性、长度、逐列不等式和总迹收费。
+
+运行 `tools/run holy_grail_polylog/checks/test_curve_joint.py` 检查[同一输入的双侧投影](holy_grail_polylog/curve_joint.md)的局部权重、二进合并和未补偿的反例。另运行 `OPENBLAS_NUM_THREADS=1 tools/run holy_grail_polylog/checks/curve_joint_grid.py` 做稠密数值对照，需 NumPy。
+
+运行 `tools/run holy_grail_polylog/checks/test_curve_joint_slow.py` 在一条和两条弱连接上精确计算[慢方向修正](holy_grail_polylog/curve_joint_slow.md)前后的 Frobenius 误差。
+
+运行 `tools/run holy_grail_polylog/checks/test_curve_pivot.py` 检查[抽样换档](holy_grail_polylog/curve_pivot.md)的近似换档、条件期望下降和带覆盖的区间读数。
+
+运行 `tools/run holy_grail_polylog/checks/test_curve_pivot_blocks.py` 核对[换档列](holy_grail_polylog/curve_pivot_blocks.md)、边界势差、两级能量剪枝和每个操作前缀。
+
+运行 `OPENBLAS_NUM_THREADS=1 tools/run holy_grail_polylog/checks/curve_pivot_grid.py` 在保留代理的三张接线三维网格上数值重放[双侧换档](holy_grail_polylog/curve_pivot.md)，需 NumPy。
+
+运行 `tools/run holy_grail_polylog/checks/test_curve_pivot_sweep.py` 检查[跨换档能量和行和下界](holy_grail_polylog/curve_pivot_sweep.md)的二次账、带回弧的全投影、网格嵌入和串并联计算。
+
+运行 `tools/run holy_grail_polylog/checks/test_curve_balance.py` 核对[单套电导](holy_grail_polylog/curve_balance.md)的物理路由、最坏符号、容量相似变换、电导扰动公式和串联压缩试验。
+
+运行 `tools/run holy_grail_polylog/checks/test_curve_balance_path.py` 核对[固定权重试算](holy_grail_polylog/curve_balance_path.md)的投影残差、区间延伸、环流修复和接受拒绝两种情形。另用 `OPENBLAS_NUM_THREADS=1 tools/run holy_grail_polylog/checks/curve_balance_grid.py` 重放[浮点试验](holy_grail_polylog/evidence/curve_balance_grid.txt)，需要 NumPy，末端验收整数流割。
+
+运行 `tools/run holy_grail_polylog/checks/test_curve_balance_ladder.py` 检查[网格急转附例](holy_grail_polylog/curve_balance_ladder.md)的单元响应、嵌入和权重。
+
+运行 `tools/run holy_grail_polylog/checks/test_curve_forest_pack.py` 检查[独立端点图的两条新边闭环](holy_grail_polylog/curve_forest_pack.md)，含树枝复用限制、独立端点和网格拉回。
+
+运行 `tools/run holy_grail_polylog/checks/test_curve_prefix_pack.py` 检查[逐步公开端点](holy_grail_polylog/curve_prefix_pack.md)的非等分计费、后缀独立性、长短路径权重、取整与边不交拆环，并在三张接线三维网格上检查拉回后的守恒。
+
+运行 `tools/run holy_grail_polylog/checks/test_curve_correlated.py` 检查[联合配对](holy_grail_polylog/curve_correlated.md)的后缀分布、同步选择、盲配对对照与原边验收。较大的实验用 `tools/run holy_grail_polylog/checks/curve_correlated_stress.py` 生成[压力记录](holy_grail_polylog/evidence/curve_correlated_stress.txt)，会存约七百多万个两段对象。
+
+运行 `tools/run holy_grail_polylog/checks/test_curve_lookahead.py` 检查[提前读取窗口](holy_grail_polylog/curve_lookahead.md)的计费、条件概率和共享记录。
+
+运行 `tools/run holy_grail_polylog/checks/test_curve_layered.py` 核对[分层闭环](holy_grail_polylog/curve_layered.md)的连续共享段计数、二阶矩、唯一半程、原边拆环以及网格拉回。另可用 `tools/run holy_grail_polylog/checks/curve_layered_stress.py` 重放[十万标签试验](holy_grail_polylog/evidence/curve_layered_stress.txt)。
+
+运行 `tools/run holy_grail_polylog/checks/test_curve_dialogue.py` 检查[批量交互](holy_grail_polylog/curve_layered_dialogue.md)的等值嵌入、矩形恒等式和按输入分组的权重。矩阵实验用 Frobenius 范数上界做有限检查，未机证谱估计。
+
+运行 `tools/run holy_grail_polylog/checks/test_curve_sieve.py` 检查[全图共享路径表](holy_grail_polylog/curve_sieve.md)的整数表宽、共享段权重、候选清单和网格拉回。最大一组含 2,097,152 条边，需要存储各层的显式路径记录。
+
+运行 `tools/run holy_grail_polylog/checks/test_curve_requests.py` 核对[指定点对路由](holy_grail_polylog/curve_requests.md)的非等宽层、候选筛选、冲突撤回和网格净注入。包含满置换、预选原边闭环、稀疏需求和两组失败退出，有限规模用单独给定的参数。
+
+运行 `tools/run holy_grail_polylog/checks/test_curve_replay.py` 检查[隐藏终点的消息界](holy_grail_polylog/curve_replay.md)中只凭入选槽的终点重放扫描，并枚举自适应选表时可覆盖的终点向量。
+
+运行 `tools/run holy_grail_polylog/checks/test_curve_block_stream.py` 检查[分组找环](holy_grail_polylog/curve_block_stream.md)的开放区间和闭迹计数、分岔增量、贪心平方和、与完整表的逐编号对照、超限退出和网格拉回。
+
+运行 `tools/run holy_grail_polylog/checks/test_curve_chrono.py` 检查[前缀森林](holy_grail_polylog/curve_chrono.md)的时间戳分裂、前缀快照和逐环收费。测试另构造两种强制十层分裂，并保留第一端排序和冗余边。
+
+运行 `tools/run holy_grail_polylog/checks/test_curve_predict.py` 检查[自适应选择起点](holy_grail_polylog/curve_predict.md)的逐时刻预测与持续保留条件。包括所有可能下一终点的广搜比较、两次主动接续、恢复旧边的越界例子及网格验收。
+
+运行 `tools/run holy_grail_polylog/checks/test_curve_router.py` 检查[在线选路](holy_grail_polylog/curve_router.md)的中转条件和、延迟记账、建表失败、网格净注入、删除原边和新弦闭环。网格最大一组存有 794624 条抽象边及其游走。
+
+运行 `tools/run holy_grail_polylog/checks/test_curve_overlay.py` 核对[平均出度为二的随机层](holy_grail_polylog/curve_overlay.md)的游走建表、实际原边共用、删圈前后的在线路由、独立端点图原边覆盖和超限退出。
+
+运行 `tools/run holy_grail_polylog/checks/test_curve_palette.py` 检查[公共着色与顶点集合](holy_grail_polylog/curve_palette.md)的二元方程修正、子表解码、末层命中、唯一匹配剥除、网格拉回和独立端点图完整清单对照。
+
+运行 `tools/run holy_grail_polylog/checks/test_curve_signal.py` 检查[带噪提示和原图探针](holy_grail_polylog/curve_signal.md)的短窗口、完整闭迹对照、网格拉回和独立或共享探针。运行 `tools/run holy_grail_polylog/checks/test_curve_probes.py` 检查[单边改动](holy_grail_polylog/curve_probes.md)的原像数、路径矩、独占终点、联合交换及格点概率小例。
+
+运行 `tools/run holy_grail_polylog/checks/test_curve_hessian.py` 核对[标量恢复](holy_grail_polylog/curve_hessian.md)的路径清单、网格拉回、全部混合导数向量积、次数选择、重复变量和二进有理常数。两层两点穷举 256 张图，行列式均方为 $81/64$。
+
+运行 `tools/run holy_grail_polylog/checks/test_curve_endpoint_rank.py` 核对[端点秩下界](holy_grail_polylog/curve_endpoint_rank.md)的两组条件矩、路径系数、行列式修剪、列缩放和保留列的二次型。测试用精确整数或分数，只检验有限实例。
+
+运行 `tools/run holy_grail_polylog/checks/test_curve_interval.py` 核对[区间高阶矩](holy_grail_polylog/curve_interval_norm.md)的图形重建、逐行积分、[匹配后的区间系数](holy_grail_polylog/curve_interval_rank.md)、[稀疏标记](holy_grail_polylog/curve_marks.md)的定向误报、延长筛选、网格拉回和独立端点验收。标记生成用到已知闭迹，解码时不传入该清单。
+
+运行 `tools/run holy_grail_polylog/checks/test_curve_stagger.py` 检查[无提示交替标记](holy_grail_polylog/curve_stagger.md)的完整编号清单、补层、共享掩码、预算取整、端口网格拉回和独立端点结果。运行 `tools/run holy_grail_polylog/checks/test_curve_feature.py` 用精确分数检查[有符号局部特征](holy_grail_polylog/curve_feature.md)的投影、阈值积分、近似残差及不相接项的计费。
+
+运行 `tools/run holy_grail_polylog/checks/test_curve_switch.py` 检查[联合建表](holy_grail_polylog/curve_switch.md)的所有开关设置、两半配对、网格拉回、实际使用编号及[稀疏开关](holy_grail_polylog/curve_switch_tree.md)的树切分、联合重位置、抽稀二阶矩和逆向集合大小。
+
+运行 `tools/run holy_grail_polylog/checks/test_curve_corridor.py` 检查[有向路径打包](holy_grail_polylog/curve_corridor.md)的整数参数、共享位置计数、候选枚举、跨批替换、原边还原和网格拉回。小例用手选参数，包含因弦数不足而返回空的网格。
+
+运行 `tools/run holy_grail_polylog/checks/test_curve_chord_switch.py` 检查[随机弦接续](holy_grail_polylog/curve_chord_switch.md)的二元零空间公式、正增量事件、即时重放、分段询问、随机盒子、分组枚举及原图简单环逐边还原。
+
+运行 `tools/run holy_grail_polylog/checks/test_curve_ring_batch.py` 核对[批量缩短旧环](holy_grail_polylog/curve_ring_batch.md)的生成树压缩、跨环计数、间隙还原、零长间隙和路径构造补边。有限图用手选参数，不把一次缩短当作可重复的覆盖保证。
+
+运行 `tools/run holy_grail_polylog/checks/test_curve_circle_walk.py` 复核[圆周上的分批游走](holy_grail_polylog/curve_circle_walk.md)的缺口计费、候选多重集、清理和预算、栈上取长环、旧环缩短和独立端点图逐边还原。小例采用手选参数，另验渐近参数的整数等式。
+
+运行 `tools/run holy_grail_polylog/checks/test_curve_fold.py` 核对[共享游走表](holy_grail_polylog/curve_fold.md)的置换矩与配对交换、正则性、固定点、逐槽引用重数、变留点比例的均分、完整游走分段计费、带符号和绝对用量、自适应置换及圆周上的点不交环。程序按有方向的匹配端口统计，抽样后再展开盒内区间。
+
+运行 `tools/run holy_grail_polylog/checks/test_curve_seam.py` 核对[跨记录提取短环](holy_grail_polylog/curve_seam.md)的原路抵消、窗口支撑、森林分隔与两段重接、有限条件概率，以及从独立端点输入到真实原边的还原。
+
+运行 `tools/run holy_grail_polylog/checks/test_curve_suffix.py` 检查[端点未公开部分](holy_grail_polylog/curve_suffix.md)的加权森林分隔、第二端相遇概率、组内替换、整组抽稀、偏移消息、两次配对和指定点对连树。手选参数包括一次求路失败，成功结果在原边编号上验收。
+
+运行 `tools/run holy_grail_polylog/checks/test_curve_monochrome.py` 复核[同色连树](holy_grail_polylog/curve_monochrome.md)的整数配额、末层相遇、四端计费、真实路径、各虚拟位置的负载和独立端点图上的原边还原。小样本包含一次零步游走导致的配额失败。
+
+运行 `tools/run holy_grail_polylog/checks/test_curve_reuse.py` 检查[同色路径共用中间图](holy_grail_polylog/curve_reuse.md)的重叠计数、按组与逐路搜索、私有坐标独立性、超限和两遍重放。手工输入分别验收全色供货和部分供货下的原边简单环。
+
+运行 `tools/run holy_grail_polylog/checks/test_curve_midpoint_bits.py` 检查[末层的隐藏位](holy_grail_polylog/curve_midpoint_bits.md)的右半程重叠、末编号互异、清单编码和按隐藏字查询的索引。运行 `tools/run holy_grail_polylog/checks/test_curve_color_routes.py` 比较[平衡请求](holy_grail_polylog/curve_color_routes.md)的两种路径表，检查在线改路、长序列中的批次替换、截断失败以及原始有向边上的简单环。
+
+运行 `tools/run holy_grail_polylog/checks/test_curve_frontier.py` 检查[半程负载](holy_grail_polylog/curve_frontier.md)的一层高阶矩、双向逐层计数及无截断列表。运行 `tools/run holy_grail_polylog/checks/test_curve_separated.py` 核对[两侧计算](holy_grail_polylog/curve_separated.md)的八次单位根、四阶换接、方差、隐藏字直和及按实际键动态合并。
+
+运行 `tools/run holy_grail_polylog/checks/test_curve_edge_load.py` 检查[内部边负载](holy_grail_polylog/curve_edge_load.md)的逐层记录数、拼接新位、单编号增量替换与极大打包。每次改动后全量重建对照。
+
+运行 `tools/run holy_grail_polylog/checks/test_curve_one_bit.py` 检查[中间编号预测](holy_grail_polylog/curve_one_bit.md)的有限密度和重抽期望、圆周重叠、分桶查询、可见路径恢复与真实简单环。慢速预测器按首编号单独传播计数，解码器看不到完整候选表。
+
+运行 `tools/run holy_grail_polylog/checks/test_curve_open_spectrum.py` 核对[开放区间近似](holy_grail_polylog/curve_open_spectrum.md)的 Gram 递推和两端计数，以及[分批预测](holy_grail_polylog/curve_bit_batches.md)的私有列、交互似然、逐编号得分和等值重标。
+
+运行 `tools/run holy_grail_polylog/checks/test_curve_many_switches.py` 检查[多层开关联合建表](holy_grail_polylog/curve_many_switches.md)的分段舍入、圆周重叠、各版本候选清单和拆环。另强制切换到布尔矩阵保底算法，核对极大打包。
+
+运行 `tools/run holy_grail_polylog/checks/test_curve_row_weight.py` 核对[终点重复检测](holy_grail_polylog/curve_row_weight.md)的二元行重、普通重复检测、末层二次型和六位随机指纹。重抽后只按原图编号验收边不交简单环。
+
+运行 `tools/run holy_grail_polylog/checks/test_curve_slot_probes.py` 检查[末层双向探测](holy_grail_polylog/curve_slot_probes.md)的状态接续、配偶交换、差图奇偶性和联合仿射读数。另把重建结果接入终点重复检测解码器，逐原始边验收。
+
+运行 `tools/run holy_grail_polylog/checks/test_curve_pair_index.py` 核对[共享前缀的配对索引](holy_grail_polylog/curve_pair_index.md)的两侧切点、逆向查祖先、全量枚举、多版本查询、行重和同序贪心。另按整数检查带误报重叠键表的计数不等式。
