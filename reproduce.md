@@ -692,3 +692,5 @@ python3 -BS checks/chain_last.py --triangle
 运行 `python3 -BS checks/test_curve_circle_walk.py` 复核[圆周上的分批游走](curve_circle_walk.md)的缺口计费、候选多重集、清理和预算、栈上取长环、旧环缩短和独立端点图逐边还原。小例采用手选参数，另验渐近参数的整数等式。
 
 运行 `python3 -BS checks/test_curve_fold.py` 核对[共享游走表](curve_fold.md)的置换矩与配对交换、正则性、固定点、逐槽引用重数、变留点比例的均分、完整游走分段计费、带符号和绝对用量、自适应置换及圆周上的点不交环。程序按有方向的匹配端口统计，抽样后再展开盒内区间。
+
+运行 `python3 -BS checks/test_curve_seam.py` 核对[跨记录提取短环](curve_seam.md)的原路抵消、窗口支撑、森林分隔与两段重接、有限条件概率，以及从独立端点输入到真实原边的还原。

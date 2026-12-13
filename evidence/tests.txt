@@ -697,6 +697,20 @@ iid initial minimum 256 2 1
 iid 256 (256, 0, 7, 4639) (209, 7, 7, 4057) (4, 24, 1, 84)
 fresh chords, disjoint cycles, covered abstract edges 126 5 104
 
+checks/test_curve_seam.py
+literal trials, gates, selected in both modes 40 7280 456
+hidden triangle, expanded, reduced, nodes 27670116110564327427 3 169
+unpaired intervals and parallel edges 2
+covered literal windows, selected in both modes 8180 168
+deterministic support, gates, length, cycles 153 9444732965739290427395 1
+conditional endpoint checks 126
+forest directed witnesses, cross only, selected 1478 628 452
+long tree, two chords, length 8192 6
+fold queries, actual, freely reduced 59 989 781
+fold gates, distinct arms, box cycles, covered circle points 196608 28675 25 401
+original input 4096 [('arm_cycles', 28), ('bag_cycles', 32), ('bags', 12194), ('boxes', 128), ('gates', 196608), ('queries', 61)]
+simple cycles, actual coverage, max length 28 676 38
+
 checks/test_curve_separator.py
 grid 3 intervals 31 dense 1798 visited pruned emitted 605 238 80
 grid 4 intervals 31 dense 5146 visited pruned emitted 1779 689 216
