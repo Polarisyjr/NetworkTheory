@@ -44,7 +44,7 @@ def sample(rng,weights,count):
     return Counter(bisect_right(prefix,total*(j+phase)/count) for j in range(count))
 
 
-def test(seed,powers,rate):
+def test(seed,powers,rate,expect_negative=False):
     n,edges = cube(3,seed,True)
     q = len(edges)
     rng = Random(seed)
@@ -99,15 +99,32 @@ def test(seed,powers,rate):
     positive(add(identity(q),G,-1/(2*K)))
     # Now thin individual input entries. Verify both signed and unsigned forms.
     keys = [(t,i) for t in lam for i in cols[t][0]]
-    t2 = [lam[t]*one[t]*abs(cols[t][0][i]) for t,i in keys]
+    h = {}
+    load = [F(0)]*q
+    for t in lam:
+        h[t] = 1
+        while h[t]**2<sq[t]:
+            h[t] *= 2
+        assert sq[t]<=h[t]**2<=4*sq[t]
+        for i,x in cols[t][0].items():
+            load[i] += lam[t]*h[t]*abs(x)
+    assert sum(x*x for x in load)<=16*K*K*q
+    size = [one[t]+h[t]*load[i]/(2*K) for t,i in keys]
+    t2 = [lam[t]*b*abs(cols[t][0][i]) for (t,i),b in zip(keys,size)]
+    assert sum(t2)<=10*K*q
+    diag = [F(0)]*q
+    for (t,i),b in zip(keys,size):
+        diag[i] += lam[t]*sq[t]*abs(cols[t][0][i])/b
+    assert max(diag)<=2*K
     m2 = rate*q
     pairs = sample(rng,t2,m2)
+    total = sum(t2)
     mat = [blank(q),blank(q)]
     bound = blank(q)
     for k,num in pairs.items():
         t,i = keys[k]
         c,cut = cols[t]
-        r = num*sum(t2)/(m2*one[t])
+        r = num*total/(m2*size[k])
         outer(mat[cut],c,{i:1 if c[i]>0 else -1},r)
         outer(bound,{j:abs(x) for j,x in c.items()},{i:1},r)
     sym = add(bound,transpose(bound))
@@ -119,7 +136,7 @@ def test(seed,powers,rate):
                 t = drift[i]*drift[j]
                 M[i][j] = t*mat[0][i][j]+mat[1][i][j]/t
         S = add(M,transpose(M))
-        if rate==16 and powers==2:
+        if expect_negative:
             target = S
             try:
                 positive(target)
@@ -140,12 +157,13 @@ def test(seed,powers,rate):
                 raise AssertionError
         else:
             positive(add(S,identity(q),-1/(16*K)))
-    assert rate!=16 or powers!=2
+    assert not expect_negative
     print('edges exponent columns sampled support contacts',q,powers,len(cols),
           len(keep),len(keys),len(pairs))
 
 
 if __name__=='__main__':
-    for p in (0,1,2):
+    for p in (0,1):
         test(126,p,16)
+    test(126,2,16,expect_negative=True)
     test(126,2,64)

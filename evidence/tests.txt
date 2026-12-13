@@ -255,9 +255,9 @@ L missing ordinary trials peak_row 8 33 1263 2 106
 
 checks/test_curve_catalog.py
 edges exponent columns sampled support contacts 28 0 336 112 597 448
-edges exponent columns sampled support contacts 28 1 336 110 644 408
-negative pivot at rate drift index 16 0 17
-edges exponent columns sampled support contacts 28 2 336 88 521 468
+edges exponent columns sampled support contacts 28 1 336 110 644 409
+negative pivot at rate drift index 16 0 21
+edges exponent columns sampled support contacts 28 2 336 88 521 473
 
 checks/test_curve_chords.py
 L seed P edits chords logit_reports 3 126 17 58 1711 0
