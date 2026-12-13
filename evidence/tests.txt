@@ -645,6 +645,22 @@ checks/test_curve_pair.py
 states signed_trials 16 352
 replay blocks max_count max_level sum_sq 102 16 403 749
 
+checks/test_curve_pair_index.py
+overlapping noisy tables, failed without mean in cubic check 150 96
+versions, matching words, branch pairs 40 19903 9171
+h k entries links lookups matches 0 5 8192 8704 145603 8107
+h k entries links lookups matches 1 5 16384 4608 72480 8107
+h k entries links lookups matches 2 5 32768 2560 35508 8107
+h k entries links lookups matches 3 5 65536 1536 17186 8107
+h k entries links lookups matches 4 5 131072 1024 8275 8107
+h k entries links lookups matches 2 3 8192 3072 68688 8107
+h k entries links lookups matches 3 4 32768 1536 17186 8107
+h k entries links lookups matches 4 4 65536 1024 8275 8107
+h k entries links lookups matches 5 5 262144 1024 8275 8107
+n d and (candidates, covered), sorted 128 3 [(22, 84), (22, 84), (22, 84), (22, 84)] 78
+n d and (candidates, covered), sorted 1024 4 [(58, 400), (58, 400), (58, 400), (58, 400)] 392
+n d and (candidates, covered), sorted 4096 5 [(267, 1960), (267, 1940)] 1940
+
 checks/test_curve_pair_restore.py
 cases moves passes trees 150 288 160 150
 
