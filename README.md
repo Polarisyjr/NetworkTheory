@@ -9,7 +9,7 @@
 | [icml_A_box_sdd_qp](icml_A_box_sdd_qp/README.md) | 盒约束、可缩放对角占优二次规划的近线性算术算法 | 论文候选。筛选一节和限制一节已人工复核，其余为纸笔草稿 |
 | [icml_B_predicted_maxflow](icml_B_predicted_maxflow/README.md) | 带预测的精确最大流，M49–M55 | 论文候选。M51 核心定理已人工复核，缺实验 |
 | [note_random_flow_path](note_random_flow_path/README.md) | 随机分段二次流路径：折点计数、影响界、通用接口的条件下界 | 短文候选。主定理和 OMv 归约已人工复核，不给出更快的算法 |
-| [maxflow_single_chain](maxflow_single_chain/README.md) | 单链对偶割最大流，M97–M282，目标界 $m^{1+o(1)}$ | 纸笔证明待独立复核，不能当作已证 |
+| [maxflow_single_chain](maxflow_single_chain/README.md) | 单链对偶割最大流，M97–M282，目标界 $m^{1+o(1)}$ | 已做一轮逐条独立核对，没有发现错误；尚未经领域专家审阅，也未发表 |
 | [holy_grail_polylog](holy_grail_polylog/README.md) | 面向 $O(m\,\mathrm{polylog}\,n)$ 的研究笔记、条件结果和受限反例 | 目标开放 |
 | [route1_archive](route1_archive/README.md) | route1 其余材料：M01–M48、M56–M96、子定理表、反例表、弃用材料 | 历史存档 |
 | [misc](misc/README.md) | 早期报告、classical_revival、clean_sota、m34 实验 | **未核对，不保证正确**，已知问题列在该目录的说明里 |
