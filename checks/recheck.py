@@ -1,5 +1,6 @@
 """Re-execute the Python evidence, checking every line, without rewriting it."""
 import argparse
+import os
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import subprocess
@@ -8,9 +9,22 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 
 
+NUMPY_TESTS = {
+    'checks/test_curve_balance_group_error.py',
+    'checks/test_curve_balance_stability.py',
+    'checks/test_flow_box_angle.py',
+    'checks/test_flow_order_comparison.py',
+    'checks/test_flow_order_predict.py',
+    'checks/test_flow_order_search.py',
+}
+
+
 def check(args):
     name, expected = args
-    result = subprocess.run([sys.executable, '-BS', *name], cwd=ROOT,
+    numerical = name[0] in NUMPY_TESTS
+    env = dict(os.environ, OPENBLAS_NUM_THREADS='1') if numerical else None
+    flags = '-B' if numerical else '-BS'
+    result = subprocess.run([sys.executable, flags, *name], cwd=ROOT, env=env,
                             text=True, stdout=subprocess.PIPE, check=True)
     compare(name, expected, result.stdout)
 

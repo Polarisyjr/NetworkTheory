@@ -1,0 +1,11 @@
+linear capacities multi-demand and zero budgets 250
+quadratic tick roots and reverse error 350
+known KKT ray tests max_steps 80 130
+bridge depth m pass best_mass dim_lb 8 64 12 0.83888 9
+bridge depth m pass best_mass dim_lb 32 112 15 0.96223 11
+bridge depth m pass best_mass dim_lb 128 304 36 0.72377 10
+bridge depth m pass best_mass dim_lb 512 1072 50 0.78739 9
+wired side m target pass best_mass dim_lb 3 25 4 5 0.89925 5
+wired side m target pass best_mass dim_lb 4 83 6 None 1.43335 12
+wired side m target pass best_mass dim_lb 6 368 21 None 12.19141 34
+wired side m target pass best_mass dim_lb 8 988 37 None 43.99969 100

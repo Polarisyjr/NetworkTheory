@@ -1,0 +1,8 @@
+space_dim=8 steps=39 product_error=5.3e-15 norm=1.434 abs_product_norm=3.53e+08
+space_dim=5 steps=39 product_error=4.1e-15 norm=1.312 abs_product_norm=1.27e+08
+adaptive_menu=5 nodes=255 copies=63 cap_drops=23 identity=2.9e-11 report=1.6e-05 endpoint/delta=40 max_cost_scale=1.0000
+paths=8 copies=5 independent=-0.205 majority=-0.443 least_aligned=0.118 scaled=0.124
+paths=128 copies=9 independent=0.105 majority=-4.982 least_aligned=4.720 scaled=0.117
+paths=384 copies=9 independent=0.078 majority=-14.967 least_aligned=14.786 scaled=0.117
+paths=640 copies=17 independent=0.078 majority=-17.905 least_aligned=17.654 scaled=0.115
+centered changes=42 max_error=5.5e-11 max_raw/centered=18.5 scale_ratio=2^20 transfer=1.069

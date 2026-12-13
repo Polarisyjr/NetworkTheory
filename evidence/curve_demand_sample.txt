@@ -1,0 +1,8 @@
+support 2, energy 1.10516, mean error 5.65e-13, max second/E 517.509, voltage error 8.16e-13
+support 4, energy 8.98871, mean error 8.58e-13, max second/E 630.982, voltage error 8.39e-13
+support 26, energy 2688.68, mean error 1.67e-11, max second/E 815.151, voltage error 3.41e-11
+cycle contamination: edge energy / demand energy 1.394e+13
+r 2, scalar second moment uniform 2, energy-weighted 1
+r 16, scalar second moment uniform 16, energy-weighted 1
+r 128, scalar second moment uniform 128, energy-weighted 1
+r 1024, scalar second moment uniform 1024, energy-weighted 1

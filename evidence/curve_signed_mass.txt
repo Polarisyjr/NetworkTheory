@@ -1,0 +1,10 @@
+column normalization: zeros 480, max ratios d / abs norm / payoff 0.030645 0.954537 0.00799
+storage: edges 252, owned pairs 27361 of 31626, spectral error 0.002375
+post-selected mixed changes: 30 batches, max observed / perturbation bound 0.22265
+weak survivor: mu 0.0099, input 0.00099, output 0.11
+weak survivor: mu 0.0001, input 1e-05, output 0.1111
+weak survivor: mu 1e-06, input 1e-07, output 0.1111
+nonproduct grid: q 1, corrected 0.02297, raw 0.025
+nonproduct grid: q 3, corrected 1.212e-05, raw 0.06239
+nonproduct grid: q 6, corrected 1.47e-10, raw 0.1269
+nonproduct grid: q 9, corrected 7.296e-15, raw 0.1958

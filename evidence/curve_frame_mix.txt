@@ -1,0 +1,12 @@
+ring=8 d=3 missed=24 gram=7.6294e-06 ratio=0.0077369
+recombined_ratio=0.8
+ring=16 d=4 missed=112 gram=1.1921e-07 ratio=0.0019488
+recombined_ratio=0.88889
+ring=32 d=5 missed=480 gram=1.8626e-09 ratio=0.00048803
+recombined_ratio=0.94118
+ring=64 d=6 missed=1984 gram=2.9104e-11 ratio=0.00012205
+recombined_ratio=0.9697
+ring_grad updates=48 rank=63 k=2 r=2 ordinary_null=1 iters=58 singular=[0.50015,1.9951] premature_abs=8062.7
+ring_cycle updates=48 rank=1 k=2 r=1 ordinary_null=0 iters=69 singular=[1,1.0836] premature_abs=0.99997
+grad updates=48 rank=5 k=6 r=4 ordinary_null=2 iters=63 singular=[0.65598,1.8886] premature_abs=1145.4
+cycle updates=48 rank=5 k=6 r=4 ordinary_null=2 iters=61 singular=[0.49704,1.7451] premature_abs=1668.2

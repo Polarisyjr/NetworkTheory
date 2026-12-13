@@ -1,0 +1,3 @@
+K2,350000 H=65600 raw=1.186e+07 residual=0 optimum=0
+K2,350000 H=65600 raw=1.186e+07 residual=1.41421 optimum=1.41421
+weighted versions=14 cuts=5026 max_head=29 worst_residual/optimum=1.00715

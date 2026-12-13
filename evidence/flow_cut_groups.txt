@@ -1,0 +1,25 @@
+enumerated graph/partition pairs 4060
+hidden bundles m, probes, ranks, cut 27 [6, 6, 6, 6, 6, 6, 6] (2, 4, 4) 91
+wired grid L, m, probes, omitted 2 8 [1, 1] 0
+wired grid L, m, probes, omitted 3 43 [1, 1] 16
+wired grid L, m, probes, omitted 4 116 [1, 1] 52
+unit cube L, m, first split 3 47 46
+unit cube L, m, first split 4 127 127
+unit cube L, m, first split 5 261 257
+ladder rungs, m, first split 4 10 6
+ladder rungs, m, first split 8 22 14
+ladder rungs, m, first split 16 46 30
+rank, projection, section and orthogonality checks 100
+ladder rungs, m, groups, projections, all corners feasible 4 10 2 1 True
+ladder rungs, m, groups, projections, all corners feasible 8 22 2 1 True
+ladder rungs, m, groups, projections, all corners feasible 16 46 2 1 True
+ladder rungs, m, groups, projections, all corners feasible 32 94 2 1 True
+three-rung cells, m, negative arcs, value each 1 9 1 -1/5
+three-rung cells, m, negative arcs, value each 4 33 4 -1/5
+three-rung cells, m, negative arcs, value each 12 97 12 -1/5
+cube L seed m k d upper optimum negative overfull certified 3 42 47 3 3 1 1 16 0 False
+cube L seed m k d upper optimum negative overfull certified 3 43 45 2 2 1 1 12 0 False
+cube L seed m k d upper optimum negative overfull certified 3 44 44 3 3 2 1 14 0 False
+cube L seed m k d upper optimum negative overfull certified 4 42 127 3 3 1 1 51 0 False
+cube L seed m k d upper optimum negative overfull certified 4 43 126 2 2 1 1 58 0 False
+cube L seed m k d upper optimum negative overfull certified 4 44 125 3 3 2 2 47 0 False

@@ -1,0 +1,4 @@
+U=256 scaled_gap=0.55616588 prob_bound=0.000122 phases=19 y_steps=944 r=0.59432 response=0.00571
+U=4096 scaled_gap=0.55377983 prob_bound=4.77e-07 phases=27 y_steps=1488 r=0.59991 response=0.0003594
+U=65536 scaled_gap=0.55363186 prob_bound=1.86e-09 phases=35 y_steps=2031 r=0.60028 response=2.247e-05
+U=1048576 scaled_gap=0.55362262 prob_bound=7.28e-12 phases=43 y_steps=2574 r=0.6003 response=1.404e-06

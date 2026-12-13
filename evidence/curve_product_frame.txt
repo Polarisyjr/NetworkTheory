@@ -1,0 +1,18 @@
+apex=path columns=154 spectrum=[0.33943,1.3913]
+apex=ring columns=196 spectrum=[0.29107,1.7127]
+apex=star columns=236 spectrum=[0.29177,1.9519]
+apex=wired columns=298 spectrum=[0.32284,1.9253]
+product=path3,path3,path3 m=54 columns=324 rank=28 spectrum=[1.9306,10.178]
+delete=3 rank=25 spectrum=[2.1921,8.2946]
+product=star5,ring3,path2 m=69 columns=571 rank=40 spectrum=[1,15.726]
+delete=3 rank=37 spectrum=[1,15.726]
+product=ring3,path2,star3,path2 m=96 columns=1035 rank=61 spectrum=[1,14.754]
+delete=3 rank=58 spectrum=[1.014,14.749]
+product=wired3,path3,path3 m=72 columns=729 rank=45 spectrum=[1,17.66]
+two_faces rank=45 spectrum=[1,17.66]
+paired=12 min_mu=0.26242 min_ratio=0.84141
+delete=3 rank=42 spectrum=[1.003,16.762]
+product=wired2,star4,ring3 m=78 columns=830 rank=54 spectrum=[1,17.172]
+two_faces rank=54 spectrum=[1,17.172]
+paired=12 min_mu=0.42581 min_ratio=0.88215
+delete=3 rank=51 spectrum=[1.0015,17.172]

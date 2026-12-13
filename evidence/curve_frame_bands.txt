@@ -1,0 +1,8 @@
+random=100 levels<=5 n=16 m=47 exact_integer_checks=passed
+side=3 m=54 across=9 transfers=36 max_row=6
+side=4 m=144 across=16 transfers=126 max_row=15
+side=5 m=300 across=25 transfers=248 max_row=24
+bundles=500 separated=255
+neck_side=4 m=61 forced_bridge=8
+neck_side=6 m=151 forced_bridge=18
+neck_side=8 m=281 forced_bridge=32

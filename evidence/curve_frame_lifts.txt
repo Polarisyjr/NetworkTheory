@@ -1,0 +1,2 @@
+side=3 m=54 initial_A=6 initial_B=9 states=49 edits=111 max_rows=5 sv=[0.37814,2.388] min_mu=0.16897
+side=4 m=144 initial_A=24 initial_B=32 states=49 edits=152 max_rows=6 sv=[0.34507,2.7319] min_mu=0.13074

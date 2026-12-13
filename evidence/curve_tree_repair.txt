@@ -1,0 +1,5 @@
+side=3 m=54 cases=80 max_swaps=17 max_breaks=17 max_pairs=52 max_segments=26 max_ratio=1.023
+side=4 m=128 cases=80 max_swaps=19 max_breaks=19 max_pairs=56 max_segments=45 max_ratio=1.125
+side=5 m=258 cases=80 max_swaps=19 max_breaks=19 max_pairs=47 max_segments=48 max_ratio=1.197
+side=6 m=458 cases=80 max_swaps=18 max_breaks=18 max_pairs=54 max_segments=66 max_ratio=1.132
+seeds=12 forests_per_layer=3 projection_checks=3717 max_saved=78 cut_ratio=[0.4941,1.7882]

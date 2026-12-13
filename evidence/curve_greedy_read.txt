@@ -1,0 +1,7 @@
+norm_input=1.00e+00 projection_sq=1 steps=307 rising=42 intervals=47278 max_net/drop=0.324 max_coef/drop=0.323 blocks_sq=0.2681
+norm_input=5.24e+05 projection_sq=1 steps=307 rising=42 intervals=47278 max_net/drop=0.324 max_coef/drop=0.323 blocks_sq=0.2681
+packet_trials=12000 max_mean_error=0.0259 max_standardized=2.977
+star n=5 hidden_peak=0.6667 selected_inverse_norm=1
+star n=17 hidden_peak=1.3333 selected_inverse_norm=1
+star n=65 hidden_peak=2.6667 selected_inverse_norm=1
+star n=257 hidden_peak=5.3333 selected_inverse_norm=1

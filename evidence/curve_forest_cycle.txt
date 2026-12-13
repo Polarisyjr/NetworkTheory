@@ -1,0 +1,6 @@
+a=2 trees=6 rows=662 wires=16 widest=8 recovered=8/8
+  edits=24 max_rel=3.9e-11 budget/energy=[1.3017,1.7935] max_input/output=4.98e+09
+a=4 trees=20 rows=17860 wires=128 widest=23 recovered=64/64
+  edits=24 max_rel=3.25e-10 budget/energy=[1.0045,1.1081] max_input/output=5.89e+10
+base=star copies=5 parallels=3 gap=1.0000 centered=175 skipped=529 defect=1.9e-11 max_ratio=1.00000
+base=cube copies=4 parallels=2 gap=0.5000 centered=25 skipped=359 defect=8.3e-12 max_ratio=1.02945
