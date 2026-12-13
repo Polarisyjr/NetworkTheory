@@ -1,0 +1,54 @@
+closure 52 ['M106_Diffusion', 'M112_Grid', 'M151_Moments', 'M174_Heights', 'M175_Bands', 'M176_HeightCut', 'M177_HeightTrace', 'M165_Coins', 'M166_Targets', 'M167_Orders', 'M136_Frozen', 'M152_Flat', 'M168_Departures', 'M178_BlockBill', 'M180_Signs', 'M181_Probe', 'M182_Checkpoints', 'M185_Expansion', 'M190_AdaptiveRound', 'M191_DiffusionRisk', 'M169_Interior', 'M137_Attempt', 'M192_StaticCalls', 'M102_Shift', 'M125_Bank', 'M110_Closure', 'M122_Snapshot', 'M144_Coarea', 'M145_Forest', 'M146_Quiet', 'M183_Terminal', 'M194_Lazy', 'M195_Decision', 'M197_Levels', 'M198_Capture', 'M199_SweepCut', 'M200_Projected', 'M201_Kernel', 'M202_Replay', 'M203_Centered', 'M204_EscapeMass', 'M205_OuterPorts', 'M206_CoreExpansion', 'M207_ActiveRows', 'M208_Evolve', 'M209_NodeLaw', 'M210_NodeBound', 'M211_CutChange', 'M212_Trims', 'M213_Split', 'M214_Recursion', 'M215_StaticNode']
+M106_Diffusion rc 0 decls 4 axiomsets ['propext, Classical.choice, Quot.sound'] ok
+M112_Grid rc 0 decls 5 axiomsets ['propext, Classical.choice, Quot.sound'] ok
+M151_Moments rc 0 decls 5 axiomsets ['propext, Classical.choice, Quot.sound'] ok
+M174_Heights rc 0 decls 11 axiomsets ['propext, Classical.choice, Quot.sound', 'propext, Quot.sound'] ok
+M175_Bands rc 0 decls 4 axiomsets ['propext, Classical.choice, Quot.sound', 'propext, Quot.sound'] ok
+M176_HeightCut rc 0 decls 8 axiomsets ['propext, Classical.choice, Quot.sound'] ok
+M177_HeightTrace rc 0 decls 5 axiomsets ['propext, Classical.choice, Quot.sound'] ok
+M165_Coins rc 0 decls 6 axiomsets ['propext, Classical.choice, Quot.sound'] ok
+M166_Targets rc 0 decls 6 axiomsets ['propext, Classical.choice, Quot.sound'] ok
+M167_Orders rc 0 decls 4 axiomsets ['propext, Classical.choice, Quot.sound'] ok
+M136_Frozen rc 0 decls 8 axiomsets ['propext, Classical.choice, Quot.sound'] ok
+M152_Flat rc 0 decls 5 axiomsets ['propext, Classical.choice, Quot.sound'] ok
+M168_Departures rc 0 decls 4 axiomsets ['propext, Classical.choice, Quot.sound'] ok
+M178_BlockBill rc 0 decls 2 axiomsets ['propext, Classical.choice, Quot.sound'] ok
+M180_Signs rc 0 decls 6 axiomsets ['propext, Classical.choice, Quot.sound'] ok
+M181_Probe rc 0 decls 5 axiomsets ['propext, Classical.choice, Quot.sound'] ok
+M182_Checkpoints rc 0 decls 5 axiomsets ['propext, Classical.choice, Quot.sound'] ok
+M185_Expansion rc 0 decls 2 axiomsets ['propext, Classical.choice, Quot.sound'] ok
+M190_AdaptiveRound rc 0 decls 2 axiomsets ['propext, Classical.choice, Quot.sound'] ok
+M191_DiffusionRisk rc 0 decls 3 axiomsets ['propext, Classical.choice, Quot.sound'] ok
+M169_Interior rc 0 decls 6 axiomsets ['propext, Classical.choice, Quot.sound'] ok
+M137_Attempt rc 0 decls 3 axiomsets ['propext, Classical.choice, Quot.sound'] ok
+M192_StaticCalls rc 0 decls 2 axiomsets ['propext, Classical.choice, Quot.sound'] ok
+M102_Shift rc 0 decls 4 axiomsets ['propext, Classical.choice, Quot.sound'] ok
+M125_Bank rc 0 decls 12 axiomsets ['propext, Classical.choice, Quot.sound'] ok
+M110_Closure rc 0 decls 4 axiomsets ['propext, Classical.choice, Quot.sound'] ok
+M122_Snapshot rc 0 decls 4 axiomsets ['propext, Classical.choice, Quot.sound'] ok
+M144_Coarea rc 0 decls 4 axiomsets ['propext, Classical.choice, Quot.sound'] ok
+M145_Forest rc 0 decls 8 axiomsets ['propext, Classical.choice, Quot.sound'] ok
+M146_Quiet rc 0 decls 8 axiomsets ['propext, Classical.choice, Quot.sound'] ok
+M183_Terminal rc 0 decls 5 axiomsets ['propext, Classical.choice, Quot.sound'] ok
+M194_Lazy rc 0 decls 6 axiomsets ['propext, Classical.choice, Quot.sound'] ok
+M195_Decision rc 0 decls 3 axiomsets ['propext, Classical.choice, Quot.sound'] ok
+M197_Levels rc 0 decls 3 axiomsets ['propext, Classical.choice, Quot.sound'] ok
+M198_Capture rc 0 decls 4 axiomsets ['propext, Classical.choice, Quot.sound'] ok
+M199_SweepCut rc 0 decls 2 axiomsets ['propext, Classical.choice, Quot.sound'] ok
+M200_Projected rc 0 decls 4 axiomsets ['propext, Classical.choice, Quot.sound'] ok
+M201_Kernel rc 0 decls 5 axiomsets ['propext, Classical.choice, Quot.sound'] ok
+M202_Replay rc 0 decls 3 axiomsets ['propext, Classical.choice, Quot.sound'] ok
+M203_Centered rc 0 decls 4 axiomsets ['propext, Classical.choice, Quot.sound'] ok
+M204_EscapeMass rc 0 decls 2 axiomsets ['propext, Classical.choice, Quot.sound'] ok
+M205_OuterPorts rc 0 decls 4 axiomsets ['propext, Classical.choice, Quot.sound'] ok
+M206_CoreExpansion rc 0 decls 2 axiomsets ['propext, Classical.choice, Quot.sound'] ok
+M207_ActiveRows rc 0 decls 6 axiomsets ['propext, Classical.choice, Quot.sound'] ok
+M208_Evolve rc 0 decls 4 axiomsets ['propext, Classical.choice, Quot.sound'] ok
+M209_NodeLaw rc 0 decls 3 axiomsets ['propext, Classical.choice, Quot.sound'] ok
+M210_NodeBound rc 0 decls 3 axiomsets ['propext, Classical.choice, Quot.sound'] ok
+M211_CutChange rc 0 decls 5 axiomsets ['propext, Classical.choice, Quot.sound'] ok
+M212_Trims rc 0 decls 2 axiomsets ['propext, Classical.choice, Quot.sound'] ok
+M213_Split rc 0 decls 4 axiomsets ['propext, Classical.choice, Quot.sound'] ok
+M214_Recursion rc 0 decls 2 axiomsets ['propext, Classical.choice, Quot.sound'] ok
+M215_StaticNode rc 0 decls 4 axiomsets ['propext, Classical.choice, Quot.sound'] ok
+DONE bad = 0
