@@ -276,6 +276,11 @@ checks/test_curve_ranges.py
 windows splits switches changed loads queries new refreshes writes stale
 7714 3849 20 340 36288 7155 15464 30789
 
+checks/test_curve_separator.py
+grid 3 intervals 31 dense 1798 visited pruned emitted 605 238 80
+grid 4 intervals 31 dense 5146 visited pruned emitted 1779 689 216
+grid 5 intervals 31 dense 12090 visited pruned emitted 3353 1286 406
+
 checks/test_curve_stream.py
 trials samples clips flow_reads dual_reads 8 416336 5 128 128
 
