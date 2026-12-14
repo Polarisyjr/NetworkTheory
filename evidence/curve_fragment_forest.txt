@@ -1,0 +1,17 @@
+all_copy_baseline 226600
+allocated 259110
+attachments 35501
+balls 3200
+chain_changes 360
+essential 2724
+first_alone_misses 520
+intact 861
+marks 51460
+max_seams_changed 3
+nonfirst_witness 1887
+owned_alone_misses 544
+recursive 2339
+states 320
+terminal_pairs 8714
+vertices 755237
+wraps 374

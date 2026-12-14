@@ -1,0 +1,13 @@
+single partition, growing distances, exact checks of all grey candidates
+attached 1134
+calls 26654
+demoted 42
+dropped 72
+empty 13233
+grey_hit 621
+reused 982
+same_family 380
+snapshots 564
+splits_0 66
+splits_1 359
+splits_2 127

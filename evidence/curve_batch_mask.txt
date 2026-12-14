@@ -1,0 +1,4 @@
+comb levels 3 peak 3 ('grey_hits', 49) ('groups', 3175) ('near_ordered_pairs', 38) ('passed_again', 57) ('permanent', 5950) ('restored_edges', 138) ('saved_bridge_pairs', 2)
+comb levels 5 peak 5 ('grey_hits', 108) ('groups', 5388) ('near_ordered_pairs', 802) ('passed_again', 187) ('permanent', 9924) ('restored_edges', 422) ('saved_bridge_pairs', 4)
+comb levels 7 peak 7 ('grey_hits', 168) ('groups', 7646) ('near_ordered_pairs', 14078) ('passed_again', 364) ('permanent', 13912) ('restored_edges', 796) ('saved_bridge_pairs', 6)
+80 cyclic or disconnected 3D grid subgraphs, connected piece checks passed

@@ -1,0 +1,4 @@
+two tiers, four deleted chords, overlapping satellite paths, both center checks fail after promotion
+subdivision 1 ('cuts', 72) ('ids', 378) ('reps', 248) ('tree_steps', 576) ('trees', 36) ('walk_steps', 926) ('withdrawals', 178)
+subdivision 4 ('cuts', 72) ('ids', 378) ('reps', 248) ('tree_steps', 2304) ('trees', 36) ('walk_steps', 3704) ('withdrawals', 178)
+subdivision 16 ('cuts', 72) ('ids', 378) ('reps', 248) ('tree_steps', 9216) ('trees', 36) ('walk_steps', 14816) ('withdrawals', 178)

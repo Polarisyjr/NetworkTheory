@@ -1,0 +1,5 @@
+edits 12964
+max_changes 15
+merged 1060
+split 1031
+states 4800

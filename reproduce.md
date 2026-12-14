@@ -661,6 +661,30 @@ python3 -BS checks/test_flow_order_mincost.py
 
 运行 `OPENBLAS_NUM_THREADS=1 python3 -B checks/curve_far_run.py` 重放[批量重建](curve_far_batch.md)的[记录](evidence/curve_far.txt)。稠密对照检查剪枝后投影、旧加项下传、历史版本和位移，另测按颜色探测和电导插值。运行 `OPENBLAS_NUM_THREADS=1 python3 -B checks/curve_far_ground.py` 复核[统一接地与移除](curve_far_ground.md)，含不连通图。两项均需 NumPy，均未实现全部快速数据结构。
 
+运行 `python3 -BS checks/curve_credit_cover.py` 核对[分裂额度](curve_credit_cover.md)的[记录](evidence/curve_credit_cover.txt)。测试抽象嵌套集合上的额度更新，以及高分支树路编号的精确拼接。未连跑全动态距离与推流。
+
+运行 `python3 -BS checks/curve_batch_mask.py` 核对[批内封边](curve_batch_mask.md)的[三维网格记录](evidence/curve_batch_mask.txt)。给定小侧和建树顺序，核对临时封边、永久删除和连通分组。没有模拟远对触发和整套时间区间。
+
+运行 `python3 -BS checks/curve_tier_hops.py` 核对[分档半径](curve_tier_hops.md)的[三维网格记录](evidence/curve_tier_hops.txt)。给定相互隔开的终端块，在三种单位边细分下分别统计实际走法、压缩编号和断边撤回。未连跑外层窗口、分档搜索或精确流。
+
+依次运行 `python3 -BS checks/curve_path_carve.py` 和 `python3 -BS checks/curve_path_birth.py`，核对[长路片段](curve_path_carve.md)的[相交分组记录](evidence/curve_path_carve.txt)和[延迟副本记录](evidence/curve_path_birth.txt)。标记与首次相交按位置扫描，后者用 Dijkstra 树作同根路径，均未实现快速路径查询。
+
+依次运行 `python3 -BS checks/curve_voltage.py` 和 `python3 -BS checks/curve_voltage_tour.py` 核对[循环层归约](curve_voltage.md)的[动态查询记录](evidence/curve_voltage.txt)和[欧拉区间推流记录](evidence/curve_voltage_tour.txt)。前者重算捷径并用隐式 BFS 查层号差，后者逐步扫描树路与欧拉区间。两者都未调用外部森林算法。
+
+运行 `python3 -BS checks/curve_sample_retire.py` 核对[按长度抽样与换版清账](curve_sample_retire.md)的[精确计数记录](evidence/curve_sample_retire.txt)。检查带号下推、重孩子倍增、每个整数秩及重复槽。另运行 `python3 -BS checks/curve_retire_flow.py` 核对[网格整数恢复](evidence/curve_retire_flow.txt)，使用枚举环、浮点价格和试探步长。
+
+依次运行 `python3 -BS checks/curve_fragment_forest.py` 和 `python3 -BS checks/curve_fragment_terminals.py`，核对[断片代表与预留链](curve_fragment_forest.md)的[整球及接头记录](evidence/curve_fragment_forest.txt)和[动态终端记录](evidence/curve_fragment_terminals.txt)。整球检查只展开一层切段和直接子森林。另运行 `python3 -BS checks/curve_fragment_layers.py` 核对[五层分区记录](evidence/curve_fragment_layers.txt)，分别用精确距离闭包和各层基本环切段，检查每份指定副本唯一、从球心查整球和虚边逐步展开。
+
+运行 `python3 -BS checks/curve_terminal_subgraph.py` 核对[小终端集短路子图](curve_terminal_subgraph.md)的[动态网格记录](evidence/curve_terminal_subgraph.txt)，含两种低阈值反例。单档精确分量替代分档覆盖。另运行 `python3 -BS checks/curve_terminal_replay.py` 检查[已知删除历史时的两遍回放](evidence/curve_terminal_replay.txt)。
+
+运行 `python3 -BS checks/curve_decremental_trees.py` 检查[断片接线](curve_decremental_trees.md)的[梯形图记录](evidence/curve_decremental_trees.txt)。前一类保留完整连通分量覆盖，后一类强制分裂以核验历史路径。
+
+运行 `python3 -BS checks/curve_forest_rope.py` 复核[欧拉区间树路](curve_forest_rope.md)的[动态记录](evidence/curve_forest_rope.txt)。显式运行两层 AVL，核对精确树路与编号，不测外部覆盖和完整最大流。另运行 `python3 -BS checks/curve_rope_flow.py` 检查[共享子路和空步的推流计数](evidence/curve_rope_flow.txt)。
+
+运行 `python3 -BS checks/curve_time_steiner.py` 核对[全动态带权捷径](curve_time_steiner.md)的[网格记录](evidence/curve_time_steiner.txt)。单档单分区，另有强制分裂的计数测试，未接入后续环表。
+
+运行 `python3 -BS checks/curve_bucket_cover.py` 复核[分档覆盖](curve_bucket_cover.md)的[单份分区记录](evidence/curve_bucket_cover.txt)。以逐次拉开的点列检查同色复用、交错枚举和后到点保护，另用放宽的壳权重比例触发降级。
+
 运行 `python3 -BS checks/curve_timed_router.py` 检查[在线立方体连接](curve_timed_router.md)的[精确二进计算](evidence/curve_timed_router.txt)，逐步与枚举中点的均值核对，另测集中更新同一端点。
 
 运行 `python3 -BS checks/curve_timed_fill.py` 重放[跨时间填充](curve_timed_fill.md)的[网格快照](evidence/curve_timed_fill.txt)。显式注入标记，每个时刻重建比较连接，不用这些快照估计全程改写量。

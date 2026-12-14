@@ -1,0 +1,13 @@
+4x4 weighted grid, 12 full and 12 forced split traces
+cuts 1168
+input_charge 6520
+later_cuts 574
+max_hops 26
+middle_calls 4432
+moves 1550
+outer_steps 11878
+output_withdrawals 2584
+pairs 22151
+peak_load 20
+shortcut_births 5639
+snapshots 768
