@@ -1,0 +1,3 @@
+DAG pushes 1500 retirements 300 threshold deliveries 85 nonzero forced deliveries 912
+feasible targets 34 infeasible targets 18 accepted steps 37441
+counter identities, circulation, decrease, Euler rounding and exact cuts passed

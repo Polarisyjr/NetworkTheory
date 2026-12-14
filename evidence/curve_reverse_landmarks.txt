@@ -1,0 +1,10 @@
+star: hub restored after load=40
+weighted path n=44 levels=12 load=1.99 l1_ratio=1.006 dual_err=0.0002455 steps=28
+weak bridge n=64 levels=11 load=2.04 l1_ratio=0.3935 dual_err=0.0002509 steps=25
+full box n=64 levels=12 load=1.43 l1_ratio=1.513 dual_err=0.0003185 steps=25
+new edges c=1e-08 normalized_error=1.9e-08
+new edges c=1e+00 normalized_error=8.651e-05
+new edges c=1e+08 normalized_error=1.525e-08
+cross-component point normalized_error=8.417e-06
+cross-component projection normalized_error=8.359e-06
+decrease edges=3 mu>=.51 dual_err=0.0002512

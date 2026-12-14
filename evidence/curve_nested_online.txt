@@ -1,0 +1,8 @@
+theorem seed 0 sizes [12] {'issued': 2680, 'splits': 140} verified cycles 28
+stress seed 0 sizes [46, 41, 38, 34] {'issued': 3425, 'splits': 137, 'marked': 69, 'repairs': 35, 'old large': 28, 'old small': 10} verified cycles 120
+stress seed 1 sizes [46, 20, 18, 18] {'issued': 1998, 'splits': 69, 'marked': 35, 'repairs': 23, 'old large': 99, 'old small': 9} verified cycles 120
+stress seed 2 sizes [46, 19, 16, 16] {'issued': 1944, 'splits': 66, 'marked': 37, 'repairs': 20, 'old large': 97} verified cycles 120
+stress seed 3 sizes [46, 20, 18, 17] {'issued': 1932, 'splits': 70, 'marked': 33, 'repairs': 21, 'old large': 99, 'old small': 2} verified cycles 120
+path boundary checks splits 90 shell visits 180 peak visits 2
+outside theorem: uniform low caps hit last level, size 19
+signed lifts, padding, live slot endpoints and physical loads checked

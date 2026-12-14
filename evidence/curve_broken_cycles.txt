@@ -1,0 +1,2 @@
+graphs 60 current cycles 2159 deleted-edge traversals in reference paths 725
+exact cancellations, compressed balance, lengths and gains passed

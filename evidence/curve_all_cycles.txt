@@ -1,0 +1,4 @@
+vertices 6 edges 15 witnesses 231 simple cycles 197 families used 6 witness factor 18/5 max cost ratio 109/19
+vertices 8 edges 12 witnesses 524 simple cycles 28 families used 5 witness factor 2 max cost ratio 29/9
+vertices 12 edges 20 witnesses 1748 simple cycles 225 families used 8 witness factor 125/51 max cost ratio 379/71
+exact reconstructions, costs and 300 gradient checks passed

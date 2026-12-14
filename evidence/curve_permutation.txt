@@ -1,0 +1,12 @@
+q 1 bit orders 1 peak load 2 peak unit cost 3
+q 2 bit orders 2 peak load 4 peak unit cost 9
+q 3 bit orders 6 peak load 7 peak unit cost 19
+q 4 bit orders 24 peak load 11 peak unit cost 33
+q 5 bit orders 120 peak load 16 peak unit cost 51
+q 6 bit orders 720 peak load 22 peak unit cost 73
+q 6 affine maps 12 peak load 21 peak unit cost 69
+q 8 affine maps 12 peak load 34 peak unit cost 117
+q 10 affine maps 12 peak load 52 peak unit cost 185
+grid chords 18 ports per side 32 max tree projection load 10
+grid chords 50 ports per side 64 max tree projection load 11
+grid chords 117 ports per side 128 max tree projection load 17

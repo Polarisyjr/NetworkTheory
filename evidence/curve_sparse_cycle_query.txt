@@ -1,0 +1,7 @@
+extraction 180 walks of 1024 steps, max levels 10 min ratio relative to input 5.60000
+paths 6 steps 2048 energy/opt initial 8.7979 deterministic 1.0334 random mean 1.0035
+unrepaired divergence deterministic 0.050028 random mean 0.074555, max repaired error 5.773e-15
+paths 12 steps 2048 energy/opt initial 10.9222 deterministic 1.0017 random mean 1.0144
+unrepaired divergence deterministic 0.071375 random mean 0.088039, max repaired error 1.921e-14
+paths 20 steps 4096 energy/opt initial 16.1616 deterministic 1.0026 random mean 1.0063
+unrepaired divergence deterministic 0.023879 random mean 0.049234, max repaired error 4.274e-14

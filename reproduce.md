@@ -661,6 +661,64 @@ python3 -BS checks/test_flow_order_mincost.py
 
 运行 `OPENBLAS_NUM_THREADS=1 python3 -B checks/curve_far_run.py` 重放[批量重建](curve_far_batch.md)的[记录](evidence/curve_far.txt)。稠密对照检查剪枝后投影、旧加项下传、历史版本和位移，另测按颜色探测和电导插值。运行 `OPENBLAS_NUM_THREADS=1 python3 -B checks/curve_far_ground.py` 复核[统一接地与移除](curve_far_ground.md)，含不连通图。两项均需 NumPy，均未实现全部快速数据结构。
 
+运行 `python3 -BS checks/curve_timed_router.py` 检查[在线立方体连接](curve_timed_router.md)的[精确二进计算](evidence/curve_timed_router.txt)，逐步与枚举中点的均值核对，另测集中更新同一端点。
+
+运行 `python3 -BS checks/curve_timed_fill.py` 重放[跨时间填充](curve_timed_fill.md)的[网格快照](evidence/curve_timed_fill.txt)。显式注入标记，每个时刻重建比较连接，不用这些快照估计全程改写量。
+
+运行 `python3 -BS checks/curve_nested_online.py` 复核[在线分区和两类标记](curve_nested_online.md)的[小图记录](evidence/curve_nested_online.txt)。使用精确短路作替代，检查路径失效、旧路保留、分区覆盖和整系数分解。另测人为降低阈值后标记到达底层的情形。
+
+运行 `python3 -BS checks/curve_weighted_partition.py` 复核[确定性带权分区](curve_nested_online.md)的[扫描量记录](evidence/curve_weighted_partition.txt)。在三维网格、两条路径和星图上核对 11 个尺度。
+
+运行 `python3 -BS checks/curve_linear_fill.py` 复核[带权线性分解](curve_linear_fill.md)的[有理数记录](evidence/curve_linear_fill.txt)。用小图全体球和实际最短路代替稀疏覆盖及虚边，检查跨尺度等式、列费用、投影幂等和简单环还原。
+
+运行 `python3 -BS checks/curve_nested_cubes.py` 复核[嵌套填充](curve_nested_cubes.md)的[整数记录](evidence/curve_nested_cubes.txt)。在 46 边梯形图上分别用理论阈值和压力阈值建表，另在多组指定嵌套集合上核对展开坐标。未测大图运行时间。
+
+运行 `python3 -BS checks/curve_permutation.py` 复核[排列构造](curve_permutation.md)的[记录](evidence/curve_permutation.txt)。遍历一至六位的比特次序，另测 36 个可逆仿射映射。小规模换基直接枚举子空间。三张三维网格取起点所在分量，检查两棵树的边负载和基本环投影。
+
+运行 `python3 -BS checks/curve_short_local.py` 复核[局部归约](curve_short_local.md)的[记录](evidence/curve_short_local.txt)。用实际需要的点对和闭走检查随机覆盖，用普通 BFS 基本环表检查系数与端口展开，没有实现低重用量的局部建表。
+
+运行 `python3 -BS checks/curve_cut_product.py` 复核[切段反例](curve_cut_product.md)的[记录](evidence/curve_cut_product.txt)。核对八层三维格点嵌入、全部核心简单环及前三层树覆盖。
+
+运行 `python3 -BS checks/curve_broken_cycles.py` 复核[切段压缩](curve_broken_cycles.md)的[小图记录](evidence/curve_broken_cycles.txt)。核对删边的精确抵消、端口平衡及费用。
+
+运行 `python3 -BS checks/curve_cycle_flow.py` 复核[精确流候选](curve_cycle_flow.md)的[分项记录](evidence/curve_cycle_flow.txt)。分别测试整数拼接计数器和使用枚举环、浮点真梯度及回溯步长的目标判断。
+
+运行 `OPENBLAS_NUM_THREADS=1 python3 -B checks/curve_cube_cycles.py` 复核[立方体分解](curve_cube_cycles.md)的[记录](evidence/curve_cube_cycles.txt)，检查端口平衡、逐位填充、谱界及根路回填。
+
+运行 `python3 -BS checks/curve_all_cycles.py` 复核[固定见证](curve_all_cycles.md)的[记录](evidence/curve_all_cycles.txt)，用小图基本环族枚举检查全部简单环与梯度比值。
+
+运行 `python3 -BS checks/curve_cycle_chain.py` 复核[单次抽链](curve_cycle_chain.md)的[网格记录](evidence/curve_cycle_chain.txt)。用整数环流和有理数比值验证逐层分解、边不交压缩与稀疏梯度更新。未实现渐近建表算法。
+
+运行 `OPENBLAS_NUM_THREADS=1 python3 -B checks/curve_cycle_buckets.py` 复核[块内递归找路](curve_cycle_chain.md)的[分桶记录](evidence/curve_cycle_buckets.txt)。浮点计算逐步条件负载，检查递归展开后的端点。
+
+运行 `OPENBLAS_NUM_THREADS=1 python3 -B checks/curve_sparse_cycle_query.py` 复核[稀疏需求的短环更新](curve_sparse_cycle_query.md)的[记录](evidence/curve_sparse_cycle_query.txt)。分别测试隐式闭走的单支下降、随机抽边和确定性选边。用枚举环与稠密真电流作参照，未实现外部动态图结构。
+
+运行 `OPENBLAS_NUM_THREADS=1 python3 -B checks/curve_single_paths.py` 重放[单图全谱捷径](curve_single_paths.md)的[检查](evidence/curve_single_paths.txt)。包含两档手调门槛，一档触发多次涨价，另一档使总价越界。运行 `OPENBLAS_NUM_THREADS=1 python3 -B checks/curve_exact_support.py` 重放[精确稀疏送流](curve_exact_support.md)的[检查](evidence/curve_exact_support.txt)，包括短环舍入、稀疏测试及误差抽查。两项均使用稠密小图，未实现近线性预处理或多点查询。
+
+运行 `OPENBLAS_NUM_THREADS=1 python3 -B checks/curve_schur_trees.py` 复核[共用 Schur 补选浅树](curve_schur_trees.md)的[记录](evidence/curve_schur_trees.txt)。程序以精确稠密 Schur 补检查选边、点对电阻定价、全方向谱上界和割点拼接，未实现快速近似器和全部分组。
+
+运行 `OPENBLAS_NUM_THREADS=1 python3 -B checks/curve_price_paths.py` 复核[按测试势选捷径](curve_price_paths.md)的[小图记录](evidence/curve_price_paths.txt)。直接枚举小图点对和精确度量，检查每层代表、接线半径、最终跳数及测试势代价，未实现快速建表或极小极大分布。
+
+运行 `OPENBLAS_NUM_THREADS=1 python3 -B checks/curve_fixed_transport.py` 复核[固定图线性送流](curve_fixed_transport.md)的[数值记录](evidence/curve_fixed_transport.txt)。用显式小图与人工分块核对跨块误差、两种收缩率、全方向能量、点对运输费和截断势差。未运行快速稀疏化和扩展分解。
+
+运行 `OPENBLAS_NUM_THREADS=1 python3 -B checks/curve_transport_sample.py` 复核[按需求配平](curve_transport_sample.md)的[记录](evidence/curve_transport_sample.txt)。在小图上直接验证保边际换边的谱界、合并散度、组内费用及抽样二阶矩，未运行快速有向消元。
+
+运行 `OPENBLAS_NUM_THREADS=1 python3 -B checks/curve_star_rows.py` 复核[入口加权消元](curve_star_rows.md)与[支撑和能量](curve_star_tail.md)的[小图记录](evidence/curve_star_rows.txt)。用满足两侧方差界的稠密扰动测试抽样链，核对分档和漏点下界。未运行完整快速预处理器。
+
+运行 `OPENBLAS_NUM_THREADS=1 python3 -B checks/curve_sparse_pivots.py` 复核[逐列压缩](curve_sparse_pivots.md)和[终端流](curve_sparse_lift.md)的[小图记录](evidence/curve_sparse_pivots.txt)。核对外端点耦合、投影误差、整组流和剩余需求能量，未实现快速建表或完整选行。
+
+运行 `OPENBLAS_NUM_THREADS=1 python3 -B checks/curve_resistance_paths.py` 复核[有效电阻捷径图](curve_resistance_paths.md)的[小图记录](evidence/curve_resistance_paths.txt)。使用稠密矩阵、示例参数和真距离的子问题，未实现快速近似 Schur 补。
+
+运行 `OPENBLAS_NUM_THREADS=1 python3 -B checks/curve_resistance_basis.py` 复核[有效电阻运输与正交基](curve_resistance_basis.md)的[小图记录](evidence/curve_resistance_basis.txt)。使用 NumPy 稠密求解核对增量恒等式、嵌套修补、全部点对及换基界。
+
+运行 `OPENBLAS_NUM_THREADS=1 python3 -B checks/curve_common_rows.py` 复核[共同选行](curve_common_rows.md)与[终端 Schur 逆电路](curve_terminal_circuit.md)的[小图记录](evidence/curve_common_rows.txt)。使用 NumPy 的稠密矩阵核对局部损失、支撑并集、全空间谱误差和并联支路的选行限制，未实现快速预处理。
+
+运行 `OPENBLAS_NUM_THREADS=1 python3 -B checks/curve_reverse_landmarks.py` 复核[反向访问分解](curve_reverse_landmarks.md)、[一般终端势](curve_harmonic_read.md)及[新增边](curve_harmonic_rewire.md)的[小图记录](evidence/curve_reverse_landmarks.txt)。使用 NumPy 的稠密消元、势表和已知误差内的扰动。未运行快速拟合程序，也未实测渐近复杂度。
+
+运行 `OPENBLAS_NUM_THREADS=1 python3 -B checks/curve_terminal_particles.py` 复核[终端分流电路](curve_terminal_particles.md)和[事后接线](curve_particle_rewire.md)的[小图记录](evidence/curve_terminal_particles.txt)。使用 NumPy，检查条件二阶矩、整组终端的相对谱误差、混合前后的树例及小图约束迭代。各层用稠密 Schur 补和微扰。
+
+运行 `OPENBLAS_NUM_THREADS=1 python3 -B checks/curve_cross_transfer.py` 复核[跨图转换](curve_cross_transfer.md)、[在线需求](curve_cross_energy.md)和[终端重接](curve_terminal_rewire.md)的[小图记录](evidence/curve_cross_transfer.txt)。使用 NumPy，通过稠密逆和正交换基检查外推误差、环流泄漏、相消、输入抽样矩和跨面割。另在断连和跨面重接时，向三张表注入扰动并运行终端约束迭代。没有实现快速稀疏建表。
+
 运行 `OPENBLAS_NUM_THREADS=1 python3 -B checks/curve_demand_sample.py` 复核[点需求抽样](curve_demand_sample.md)的[二阶矩记录](evidence/curve_demand_sample.txt)。使用 NumPy，枚举小图抽样律，电势表以扰动能量代替，最后一步用稠密投影。
 
 运行 `OPENBLAS_NUM_THREADS=1 python3 -B checks/curve_oblique.py` 复核[森林分布](curve_portal_balance.md)和[递归斜投影](curve_oblique.md)的[分项记录](evidence/curve_oblique.txt)。需要 NumPy。小图以连通分量代替扩张分解，用稠密矩阵检查散度和误差传递。

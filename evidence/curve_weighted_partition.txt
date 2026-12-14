@@ -1,0 +1,5 @@
+n 125 m 232 rounds 17 blocks 135 deferred 34 scanned mass 10103 budget 22529
+n 301 m 300 rounds 16 blocks 77 deferred 160 scanned mass 14848 budget 32436
+n 301 m 300 rounds 18 blocks 952 deferred 81 scanned mass 16570 budget 36490
+n 180 m 179 rounds 16 blocks 900 deferred 75 scanned mass 8758 budget 19368
+all padded centers, rooted blocks, scan budgets and boundary distances passed

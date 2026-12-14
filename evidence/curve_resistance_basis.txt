@@ -1,0 +1,8 @@
+unit_grid        n=64 id_err=1.6e-15 repairs=0/0 load=1.533 lambda=2.324 pair=4.057 plan=1.781 change_1=4.110
+one_bridge       n=64 id_err=4.3e-15 repairs=2/0 load=1.535 lambda=2.353 pair=3.981 plan=1.863 change_1=3.628
+weighted_bridge  n=64 id_err=5.3e-14 repairs=38/0 load=1.679 lambda=2.673 pair=3.194 plan=1.616 change_1=3.056
+leaf insertion positive increment = 1
+star             n=26 id_err=5.4e-15 repairs=0/0 load=1.000 lambda=1.000 pair=1.414 plan=1.000 change_1=1.000
+path             n=40 id_err=1.4e-13 repairs=8/0 load=1.500 lambda=2.000 pair=3.544 plan=1.718 change_1=3.052
+path forced return seed=23 repairs=7/1
+private_branches n=43 id_err=9.2e-15 repairs=0/0 load=1.000 lambda=1.714 pair=2.194 plan=1.606 change_1=1.666

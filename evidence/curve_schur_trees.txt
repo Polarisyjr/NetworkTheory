@@ -1,0 +1,8 @@
+unit_grid        groups=1 rounds= 5 depth= 4 spectral=  4.2924 budget=  321.00 max_cross=0.00000 nearest_ratio=1.1643 sample_max=6.0369
+weak_face        groups=2 rounds= 4 depth= 4 spectral=  3.0459 budget=  313.00 max_cross=0.00039 nearest_ratio=1.1098 sample_max=4.6639
+single_bridge    groups=1 rounds= 5 depth= 5 spectral=  3.1563 budget=  279.75 max_cross=0.00000 nearest_ratio=1.1098 sample_max=4.5574
+variable_radii   groups=3 rounds= 4 depth= 4 spectral=  2.9450 budget=   58.47 max_cross=0.00019 nearest_ratio=1.0000 sample_max=3.2415
+forced_pairs     k=  4 spectral=  2.00000 merged_tree=1.00000
+forced_pairs     k= 16 spectral=  6.00000 merged_tree=1.00000
+forced_pairs     k= 64 spectral= 22.00000 merged_tree=1.00000
+triangle_chain   k= 37 hops=10 stretch=2.8751 added_spectral=6.00000

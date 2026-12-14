@@ -1,0 +1,3 @@
+recursive calls 120 top-level requests 360 maximum expanded steps 8454
+minimum acceptance 0.142182, maximum expected directed load per step 0.700357
+conditioned-load inequalities and all expanded endpoints passed

@@ -1,0 +1,12 @@
+L 5 trees 81 max pair stretch 11/5
+cuts 1 lifted length 30 loss 3
+L 15 trees 9 max pair stretch 31/15
+cuts 2 lifted length 90 loss 9
+L 45 trees 9 max pair stretch 91/45
+cuts 3 lifted length 270 loss 27
+cuts 4 lifted length 810 loss 81
+cuts 5 lifted length 2430 loss 243
+cuts 6 lifted length 7290 loss 729
+cuts 7 lifted length 21870 loss 2187
+cuts 8 lifted length 65610 loss 6561
+11 cycles per core, unit lattice embedding, distinct lifted edges passed

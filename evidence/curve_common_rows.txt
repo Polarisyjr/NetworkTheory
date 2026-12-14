@@ -1,0 +1,9 @@
+identity dim=12 first_loss=1 union_loss=0
+omitting outside constraints: wrong_loss=0 true_loss=0.5
+weighted_path n=70 t=6 rows=17/69 first_loss=0.050987 union_loss=1.7973e-15
+all_demand_relative_error=1.2495e-05 current_op_error=8.5946e-06
+one_bridge n=64 t=6 rows=25/63 first_loss=0.99709 union_loss=0.019359
+all_demand_relative_error=0.017933 current_op_error=0.12605
+bundles=4 required_rows>=16 coarse_scaled_max=0.5
+bundles=8 required_rows>=64 coarse_scaled_max=0.353553
+bundles=16 required_rows>=240 coarse_scaled_max=0.25

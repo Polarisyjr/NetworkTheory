@@ -1,0 +1,4 @@
+vertices 6 edges 14 cube dimension 6 records 314 min nonzero square columns 113 min positive eigenvalue 0.978156
+vertices 9 edges 21 cube dimension 6 records 333 min nonzero square columns 146 min positive eigenvalue 1.195343
+vertices 12 edges 29 cube dimension 7 records 809 min nonzero square columns 491 min positive eigenvalue 1.233923
+cube identity, port balance, cycle reconstruction, retained edges and spectral checks passed

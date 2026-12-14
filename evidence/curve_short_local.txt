@@ -1,0 +1,4 @@
+cycles 28 segments 308 max local steps 71 BFS table peak physical load 394
+cycles 28 segments 308 max local steps 83 BFS table peak physical load 764
+cycles 67 segments 737 max local steps 78 BFS table peak physical load 1239
+tree intervals, port projection, BFS coefficients and signed lifting passed

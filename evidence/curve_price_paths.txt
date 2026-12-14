@@ -1,0 +1,20 @@
+unit_grid        hops= 6 stretch=47.89 price=0.04081 worst_spectral=0.26832
+  t=0.015625 active=  64 reps=   8 t*reps=  0.12 edges=  69 solved=1840
+  t=0.031250 active=  27 reps=   5 t*reps=  0.16 edges=   9 solved= 150
+  t=0.062500 active=   0 reps=   0 t*reps=  0.00 edges=   4 solved=  26
+  8-round mean test max=0.074161
+single_bridge    hops= 9 stretch=77.41 price=0.17643 worst_spectral=0.89830
+  t=0.015625 active= 110 reps=  13 t*reps=  0.20 edges= 135 solved= 940
+  t=0.031250 active=  43 reps=   2 t*reps=  0.06 edges=  13 solved= 961
+  t=0.062500 active=   0 reps=   0 t*reps=  0.00 edges=   1 solved= 115
+  8-round mean test max=0.347301
+weighted_bridge  hops= 5 stretch=67.53 price=0.19923 worst_spectral=1.83985
+  t=0.015625 active= 146 reps=  12 t*reps=  0.19 edges= 258 solved=1875
+  t=0.031250 active=  42 reps=   6 t*reps=  0.19 edges=   9 solved= 102
+  t=0.062500 active=   0 reps=   0 t*reps=  0.00 edges=   3 solved=  39
+  8-round mean test max=0.282307
+heavy_return     hops= 9 stretch=69.15 price=0.16053 worst_spectral=0.94358
+  t=0.015625 active=  76 reps=  23 t*reps=  0.36 edges= 184 solved= 767
+  t=0.031250 active=  42 reps=   4 t*reps=  0.12 edges=  17 solved= 264
+  t=0.062500 active=   0 reps=   0 t*reps=  0.00 edges=   2 solved=  97
+  8-round mean test max=0.519143

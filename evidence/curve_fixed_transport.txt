@@ -1,0 +1,15 @@
+unit_grid        cutoff=0.0120 batches=22 fallback=19 deferred= 8 dropped= 0 loss=0 hash_err=8.1e-16 cross=0
+  N2=4.8855e-15 N1=1.6613e-14 div_err=1.5e-14 energy=1.3945 spectral=5.2161 transport=5.7775
+  clip_lip=2.3538 clip_correction=0.5922
+single_bridge    cutoff=0.0120 batches=19 fallback= 7 deferred= 2 dropped= 2 loss=0.00225 hash_err=4.4e-16 cross=7.8e-05
+  N2=0.007205 N1=0.011179 div_err=7.6e-15 energy=1.3603 spectral=5.5334 transport=5.2996
+  clip_lip=2.5977 clip_correction=0.6680
+weak_loose       cutoff=0.0120 batches=17 fallback= 5 deferred= 0 dropped=44 loss=0.0117 hash_err=5.5e-16 cross=0.00031
+  N2=0.13515 N1=0.093613 div_err=7.4e-15 energy=1.9249 spectral=4.4538 transport=4.7290
+  clip_lip=2.5832 clip_correction=0.6611
+weak_strict      cutoff=0.0030 batches=19 fallback=13 deferred= 4 dropped=25 loss=0.00304 hash_err=4.6e-16 cross=0.00028
+  N2=0.052499 N1=0.035667 div_err=1.1e-13 energy=1.8596 spectral=5.3228 transport=4.8181
+  clip_lip=2.6126 clip_correction=0.6143
+heavy_return     cutoff=0.0120 batches=16 fallback= 3 deferred= 0 dropped= 1 loss=0.00389 hash_err=2.7e-14 cross=0
+  N2=0.062378 N1=0.10483 div_err=8.9e-14 energy=1.0665 spectral=6.4197 transport=3.4383
+  clip_lip=2.5894 clip_correction=0.9989

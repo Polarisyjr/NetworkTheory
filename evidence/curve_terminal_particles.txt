@@ -1,0 +1,15 @@
+two half boxes, one bridge, layers=12
+t=18 Q=2 steps=18 mixed_sends=26 edges=73 gram_error=12.7848
+t=18 Q=32 steps=35 mixed_sends=71 edges=219 gram_error=0.768859
+t=18 Q=512 steps=51 mixed_sends=125 edges=326 gram_error=0.08566
+t=18 Q=8192 steps=64 mixed_sends=173 edges=360 gram_error=0.0230413
+added_conductance=1e-08 proj_error=0.00159406 point_error=0.00279887
+added_conductance=1 proj_error=0.00171791 point_error=0.00279279
+added_conductance=1e+08 proj_error=0.00117539 point_error=1.94897e-07
+leaves=16 Q=16 unmixed_mean=0.25331 theory=0.25 mixed=0
+leaves=64 Q=16 unmixed_mean=0.99601 theory=1 mixed=0
+leaves=256 Q=16 unmixed_mean=3.9955 theory=4 mixed=0
+leaves=1024 Q=16 unmixed_mean=16.006 theory=16 mixed=0
+side=2 box_R=0.833333 spanning_path_R=7
+side=4 box_R=1.12325 spanning_path_R=63
+side=6 box_R=1.22637 spanning_path_R=215
