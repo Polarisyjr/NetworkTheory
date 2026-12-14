@@ -35,8 +35,8 @@
 | 13 | 反向访问分解：能量与电阻运输费的公共坐标 | [paper_resistance_basis](paper_resistance_basis/README.md) | SODA / ICALP | 中 | 逐行核对；查重 |
 | 14 | 事后任选终端的 $1\pm\epsilon$ Schur 逆算子 | [paper_terminal_operator](paper_terminal_operator/README.md) | FOCS / STOC | 低 | 先核第 5、12、13 条，再核本条 |
 | 15 | 固定稀疏图上同时控制能量和运输费的送流 | [paper_resistance_transport](paper_resistance_transport/README.md) | SODA | 低 | 暂不单独推进 |
-| 16 | 静态环表加切段递归：自适应全动态比值环与指数 $3/4$ 的最大流 | [paper_maxflow_cycle_table](paper_maxflow_cycle_table/README.md)（第一组） | FOCS / SODA | 低 | 逐行核对三篇核心稿；查重 |
-| 17 | 静态多对数环族与线性环流投影（2026-12-14 从第 16 条分出） | [paper_maxflow_cycle_table](paper_maxflow_cycle_table/README.md)（第二组） | SODA / ICALP，或并入第 16 条 | 低 | 与一范数遗忘路由的文献逐条对照；逐行核对 |
+| 16 | 静态环表加切段递归：自适应全动态比值环与指数 $3/4$ 的最大流 | [paper_maxflow_cycle_table](paper_maxflow_cycle_table/README.md) | FOCS / SODA | 低 | 逐行核对三篇核心稿；查重 |
+| 17 | 静态多对数环族与线性环流投影（2026-12-14 从第 16 条分出） | [paper_static_cycle_family](paper_static_cycle_family/README.md) | SODA / ICALP，或并入第 16 条 | 低 | 与一范数遗忘路由的文献逐条对照；逐行核对 |
 
 ## 按重要性排序
 
@@ -221,7 +221,7 @@ Goranci、Henzinger、Räcke、Sachdeva、Sricharan（ITCS 2024，arXiv 2303.024
   - 能写成论文的是核心路线：静态表对所有环流同时成立，自适应问题直接消失，改边时切开旧环递归。卖点是数据结构简单。它和第 1 条是两篇，不要合。
   - 全动态那一组如果成立是另一类结果（低改写量），不要塞进同一篇。
   - 第二组（静态多对数环族）单列为第 17 条。
-- **17　静态多对数环族与线性环流投影**（[说明](paper_maxflow_cycle_table/README.md)第二组）。边长固定的任意带权图上，确定性地造一张环表，每条边只出现多对数次，所有环流以多对数倍的带长一范数分解到表上，并有稀疏的线性系数映射。
+- **17　静态多对数环族与线性环流投影**（[说明](paper_static_cycle_family/README.md)）。边长固定的任意带权图上，确定性地造一张环表，每条边只出现多对数次，所有环流以多对数倍的带长一范数分解到表上，并有稀疏的线性系数映射。
   - "线性环流投影"与多对数竞争比的一范数遗忘路由是同一件事，后者已有确定性近线性构造（arXiv 2204.05874）。稿子没有引用，投稿前必须逐条对照。
   - 可能新的是显式环表的低负载和整数系数。
   - 建表时间是 $N^3$ 或调用外部结构后的 $N^{1+o(1)}$，不是近线性。

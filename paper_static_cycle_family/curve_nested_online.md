@@ -115,4 +115,4 @@ $$
 
 [带权分区程序](checks/curve_weighted_partition.py)在带权三维网格、单位路径、带权路径和星图上检查 11 个尺度。用全对距离核对被覆盖中心的原图球及每个点到块外的截断距离，另计所有实际扩展点的度数加一。[记录](evidence/curve_weighted_partition.txt)中的扫描量只计分区的球增长，未把用于对照的全对距离计算计入。
 
-[精确流参数](curve_distance_flow.md)说明如何在切段和推流中单独核算距离调用时间。
+[精确流参数](../paper_maxflow_cycle_table/curve_distance_flow.md)说明如何在切段和推流中单独核算距离调用时间。

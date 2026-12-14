@@ -142,21 +142,21 @@
 
 ## 确定性 $N^{1+o(1)}$ 建表，同时保持多对数负载和分解费用
 
-[只分裂的覆盖与两类标记](paper_maxflow_cycle_table/curve_nested_online.md)将[嵌套填充](paper_maxflow_cycle_table/curve_nested_cubes.md)的三次方建表加速到确定性 $N^{1+o(1)}$。令 $N=m+n+2$，$P=\mathrm{polylog}(N)$。对于多对数位正边长的一般无向图，构造固定简单环表，每条原边在表中至多出现 $P$ 次，任意实环流都能按带长一范数至多 $P$ 倍的费用精确分解。整数流还可用整数系数。建表后单边梯度修改只影响多对数条记录。
+[只分裂的覆盖与两类标记](paper_static_cycle_family/curve_nested_online.md)将[嵌套填充](paper_static_cycle_family/curve_nested_cubes.md)的三次方建表加速到确定性 $N^{1+o(1)}$。令 $N=m+n+2$，$P=\mathrm{polylog}(N)$。对于多对数位正边长的一般无向图，构造固定简单环表，每条原边在表中至多出现 $P$ 次，任意实环流都能按带长一范数至多 $P$ 倍的费用精确分解。整数流还可用整数系数。建表后单边梯度修改只影响多对数条记录。
 
-每一层都从同一个原环取段，费用按原环相加。小块的路径负责证明终端仍然够近，大块只负责填充相邻两层之差。将两类路径的饱和标记错开两层，只修复必要的小路。除无向删边距离与路径报告外，建表的本地工作为 $NP$。距离算法用 Haeupler、Long、Saranurak <https://arxiv.org/pdf/2402.18541> Theorem 12.1。[在线核验](paper_maxflow_cycle_table/evidence/curve_nested_online.txt)以精确短路替代外部算法，含过载对照。[带权分区核验](paper_maxflow_cycle_table/evidence/curve_weighted_partition.txt)检查原图球、边界距离和扫描量。
+每一层都从同一个原环取段，费用按原环相加。小块的路径负责证明终端仍然够近，大块只负责填充相邻两层之差。将两类路径的饱和标记错开两层，只修复必要的小路。除无向删边距离与路径报告外，建表的本地工作为 $NP$。距离算法用 Haeupler、Long、Saranurak <https://arxiv.org/pdf/2402.18541> Theorem 12.1。[在线核验](paper_static_cycle_family/evidence/curve_nested_online.txt)以精确短路替代外部算法，含过载对照。[带权分区核验](paper_static_cycle_family/evidence/curve_weighted_partition.txt)检查原图球、边界距离和扫描量。
 
-[带权线性分解](paper_maxflow_cycle_table/curve_linear_fill.md)进一步给出固定矩阵 $H$。每条输入边只对应多对数个闭走系数，每条物理边在闭走表 $C$ 中也只出现多对数次。$CH$ 在环流空间上恒等，按出现次数计的带长费用只增多对数倍。[有理数检查](paper_maxflow_cycle_table/evidence/curve_linear_fill.txt)核对跨尺度运输和投影。
+[带权线性分解](paper_static_cycle_family/curve_linear_fill.md)进一步给出固定矩阵 $H$。每条输入边只对应多对数个闭走系数，每条物理边在闭走表 $C$ 中也只出现多对数次。$CH$ 在环流空间上恒等，按出现次数计的带长费用只增多对数倍。[有理数检查](paper_static_cycle_family/evidence/curve_linear_fill.txt)核对跨尺度运输和投影。
 
 [确定性精确有向流候选](paper_maxflow_cycle_table/curve_distance_flow.md)将新建表法接到切段和原始势下降上。固定 $\epsilon>0$ 时可保多对数比值误差和 $N\,\mathrm{polylog}_\epsilon N$ 次顶层调权，总时间 $O_\epsilon(N^{1+\epsilon})$。另一组参数给出确定性 $N^{1+o(1)}$ 总时间，未声称改进已有指数。仍缺更快的距离处理和跨时间组合。以上为待独立复核的候选证明，未完成外部距离结构和最大流的端到端实现。
 
 ## 一般带权环表等价于一个排列问题
 
-[两种次序的区间和](paper_maxflow_cycle_table/curve_permutation.md)把静态环表的多对数目标化成一张排列。给每个位置两种二进前缀，找整数列，使每个前缀块在所有列上的区间和绝对值之和都小，同时每个单位向量都能用小的带长系数代价表示。对所有可逆二进仿射排列，换基后作二维差分，每列至多四个非零元，两项界均为 $O(\log^2 s)$。[排列与三维网格检查](paper_maxflow_cycle_table/evidence/curve_permutation.txt)。
+[两种次序的区间和](paper_static_cycle_family/curve_permutation.md)把静态环表的多对数目标化成一张排列。给每个位置两种二进前缀，找整数列，使每个前缀块在所有列上的区间和绝对值之和都小，同时每个单位向量都能用小的带长系数代价表示。对所有可逆二进仿射排列，换基后作二维差分，每列至多四个非零元，两项界均为 $O(\log^2 s)$。[排列与三维网格检查](paper_static_cycle_family/evidence/curve_permutation.txt)。
 
 任意排列也得到上述确定性 $N^{1+o(1)}$ 建表，$NP$ 时间仍未解决。第 6 节证明，在均匀随机排列上，若前缀负载为多对数，则以高概率至少 $s-o(s)$ 列各需 $\Omega(\log s/\log\log s)$ 个位置。几乎每个单位向量的带长系数代价也有同阶下界。
 
-[局部归约](paper_maxflow_cycle_table/curve_short_local.md)先把带权图压成无权、最大度三、小直径的实例。树的遍历区间只保留端点之间的净流，每条原边在同一深度最多付两次。再按 BFS 树的先序把非树边放到两棵满二叉树的叶匹配上。[分段与回填检查](paper_maxflow_cycle_table/evidence/curve_short_local.txt)。上述均为待独立复核的静态结果。
+[局部归约](paper_static_cycle_family/curve_short_local.md)先把带权图压成无权、最大度三、小直径的实例。树的遍历区间只保留端点之间的净流，每条原边在同一深度最多付两次。再按 BFS 树的先序把非树边放到两棵满二叉树的叶匹配上。[分段与回填检查](paper_static_cycle_family/evidence/curve_short_local.txt)。上述均为待独立复核的静态结果。
 
 [切段反例](paper_maxflow_cycle_table/curve_cut_product.md)给出另一项限制。在单位三维网格上，即使每层环表、树覆盖都有常数保证，闭走展开没有反向抵消，嵌套切段的比值损失仍可达 $3^h$。[八层检查](paper_maxflow_cycle_table/evidence/curve_cut_product.txt)。这排除了仅由单层条件推出误差相加，未给具体的随机算法或重建调度下界。
 

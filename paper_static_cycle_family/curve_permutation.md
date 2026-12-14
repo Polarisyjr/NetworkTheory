@@ -1,6 +1,6 @@
 # 两种次序下的区间和与一般带权环表等价
 
-[带权到无权的归约](curve_short_local.md) · [环表定义](curve_all_cycles.md) · [检查程序](checks/curve_permutation.py) · [记录](evidence/curve_permutation.txt)
+[带权到无权的归约](curve_short_local.md) · [环表定义](../paper_maxflow_cycle_table/curve_all_cycles.md) · [检查程序](checks/curve_permutation.py) · [记录](evidence/curve_permutation.txt)
 
 **候选定理，待复核与查重。** 只需要一种输入，即 $s=2^q$ 个位置的任意排列。两棵完全二叉树与一个叶匹配已经能表达一般图的静态问题。对一类可以把每个大块都打散的排列，第 4 节给出显式解。[嵌套填充加速版](curve_nested_online.md)给出任意排列的确定性 $s^{1+o(1)}$ 候选构造，$s\,\mathrm{polylog}(s)$ 时间仍未解决。
 

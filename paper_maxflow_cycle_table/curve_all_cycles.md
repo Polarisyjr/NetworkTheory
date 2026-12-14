@@ -2,11 +2,11 @@
 
 [单次抽链](curve_cycle_chain.md) · [立方体分解](curve_cube_cycles.md) · [精确散度查询](../paper_resistance_transport/curve_sparse_cycle_query.md) · [核查](checks/curve_all_cycles.py) · [记录](evidence/curve_all_cycles.txt)
 
-**后续进展。** [嵌套填充加速版](curve_nested_online.md)给出同时改善环表负载和分解费用到多对数的确定性 $N^{1+o(1)}$ 候选构造。
+**后续进展。** [嵌套填充加速版](../paper_static_cycle_family/curve_nested_online.md)给出同时改善环表负载和分解费用到多对数的确定性 $N^{1+o(1)}$ 候选构造。
 
 **候选定理，待独立复核与查重。** 从固定输入的期望界升级到同时保证，只要一个关于最短路三角形的引理。全部三角形只出现在证明里，预处理甚至不用知道它们的长度。
 
-**后续。** 固定边长下，[嵌套填充](curve_nested_cubes.md)给出多项式时间、多对数负载和费用的候选构造。 [切段压缩](curve_broken_cycles.md)用一张小图补上任意改权及增删边，[精确流候选](curve_cycle_flow.md)给出相应下降与记账。下文单表结论仍针对固定长度。
+**后续。** 固定边长下，[嵌套填充](../paper_static_cycle_family/curve_nested_cubes.md)给出多项式时间、多对数负载和费用的候选构造。 [切段压缩](curve_broken_cycles.md)用一张小图补上任意改权及增删边，[精确流候选](curve_cycle_flow.md)给出相应下降与记账。下文单表结论仍针对固定长度。
 
 ## 1　一般图定理
 

@@ -1,6 +1,6 @@
 # 静态环表、切段递归与最大流 · 论文候选
 
-[仓库入口](../README.md) · [潜力评估](../POTENTIAL.md)（第 16、17 条） · [路线图](../ROADMAP.md)
+[仓库入口](../README.md) · [潜力评估](../POTENTIAL.md)（第 16 条） · [路线图](../ROADMAP.md)
 
 **一句话。** 建一张对**所有**环流同时有效的静态简单环表；边一改，就把旧环在被删处切开，在一张小图上递归。这样得到任意自适应增删边下的近似最小比值环维护，不调用动态扩展图分解或外部动态结构。接上已发表的内点法框架，候选结论是一般有向图精确最大流的 $(m+n)\exp(O((\log N)^{3/4}(\log\log N)^{1/4}))$ 算法。
 
@@ -20,11 +20,8 @@
 
 ## 二　把静态表加强到多对数（确定性）
 
-- [curve_short_local.md](curve_short_local.md)　带权环表归约到无权小直径图上的短环。
-- [curve_nested_cubes.md](curve_nested_cubes.md)　嵌套删边集合上的整数填充：一般带权图的静态环表同时有多对数的单边负载和分解费用，整数环流用整数系数。确定性，建表 $N^3\cdot\mathrm{polylog}$。
-- [curve_nested_online.md](curve_nested_online.md)　改用只分裂的分区，建表只需近线性次删边短路操作；调用外部的删边距离结构（arXiv 2402.18541）后是确定性 $N^{1+o(1)}$。
-- [curve_linear_fill.md](curve_linear_fill.md)　固定的稀疏线性系数映射，即一范数算子范数为多对数的环流投影。
-- [curve_permutation.md](curve_permutation.md)　与"两种次序下的区间和"问题等价。
+静态多对数环族的五篇已拆到 [paper_static_cycle_family](../paper_static_cycle_family/README.md)（潜力评估第 17 条）。这里留下用它得到的最大流推论。
+
 - [curve_distance_flow.md](curve_distance_flow.md)　条件推论：唯一的外部动态结构是无向删边距离时，确定性精确最大流的时间为任意固定 $\epsilon$ 下的 $N^{1+\epsilon}$，或 $N^{1+o(1)}$。稿子写明没有改进已有指数。
 
 ## 三　全动态版本（多数只计改写量，不计时间）

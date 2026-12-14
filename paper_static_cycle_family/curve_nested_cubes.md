@@ -1,6 +1,6 @@
 # 用嵌套删边集合给任意短环作整数填充
 
-[带权局部化](curve_short_local.md) · [排列问题](curve_permutation.md) · [立方体](curve_cube_cycles.md) · [整数检查](checks/curve_nested_cubes.py) · [记录](evidence/curve_nested_cubes.txt)
+[带权局部化](curve_short_local.md) · [排列问题](curve_permutation.md) · [立方体](../paper_maxflow_cycle_table/curve_cube_cycles.md) · [整数检查](checks/curve_nested_cubes.py) · [记录](evidence/curve_nested_cubes.txt)
 
 **后续进展。** [只分裂的分区](curve_nested_online.md)用新的路径维护方式把下文的三次方构造加速到确定性 $N^{1+o(1)}$，保留多对数负载和费用。
 
@@ -13,7 +13,7 @@
 取 $p=\lceil\log_2 N\rceil$，$N\ge n+m+2$，$P$ 表示可增大的 $\mathrm{poly}(p)$。无向边可双向走，向量按固定参考方向计符号。
 
 * 对无权最大度三的简单图和 $h=P$，可用 $(n+m)^3P$ 工作，确定性列出简单环。每条记录长度至多 $P$，每边出现至多 $P$ 次。每条长度至多 $h$ 的简单环都等于这些记录的带符号和，按重数计总长度至多原长的 $P$ 倍。给定这样一条环可用 $P$ 工作写出分解，所用辅助表占 $(n+m)P$ 空间。
-* 对任意正边长为多对数位二进有理数的无向多重图，以同样的时间界得到[一般环表式 (1)](curve_all_cycles.md)中 $A=P$ 的保证。每条原边在全表中分别至多出现 $P$ 次。一般带权图不保证每个记录的步数。对整数输入环流可加上系数必须为整数的限制。
+* 对任意正边长为多对数位二进有理数的无向多重图，以同样的时间界得到[一般环表式 (1)](../paper_maxflow_cycle_table/curve_all_cycles.md)中 $A=P$ 的保证。每条原边在全表中分别至多出现 $P$ 次。一般带权图不保证每个记录的步数。对整数输入环流可加上系数必须为整数的限制。
 * 所以[任意排列](curve_permutation.md)都存在满足两项多对数界的整数列族。还可让单位向量用整数系数表示，每列支撑至多 $P$。这里应用第一条到两棵二叉树加叶匹配，目标为长 $2q+2$ 的基本环。直接处理 $q=0$。第二条由[局部归约](curve_short_local.md)推出，其中二分、投影、拆走法全都保整数。整数环流按符号以整数重数去环即可。对实环流用相同的简单环保证和实重数。
 
 下面证明第一条。用 $S_0=E$，$S_0\supseteq S_1\supseteq\cdots\supseteq S_b=\varnothing$，记 $T_i$ 为 $S_i$ 的端点。先说明要求什么，再构造这些集合。$S_i$ 只影响分区和切段。所有实际存储的路径都允许走原图 $G$ 的任意边。

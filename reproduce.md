@@ -689,17 +689,17 @@ tools/run paper_order_scan/checks/test_flow_order_mincost.py
 
 运行 `tools/run paper_maxflow_cycle_table/checks/curve_timed_fill.py` 重放[跨时间填充](paper_maxflow_cycle_table/curve_timed_fill.md)的[网格快照](paper_maxflow_cycle_table/evidence/curve_timed_fill.txt)。显式注入标记，每个时刻重建比较连接，不用这些快照估计全程改写量。
 
-运行 `tools/run paper_maxflow_cycle_table/checks/curve_nested_online.py` 复核[在线分区和两类标记](paper_maxflow_cycle_table/curve_nested_online.md)的[小图记录](paper_maxflow_cycle_table/evidence/curve_nested_online.txt)。使用精确短路作替代，检查路径失效、旧路保留、分区覆盖和整系数分解。另测人为降低阈值后标记到达底层的情形。
+运行 `tools/run paper_static_cycle_family/checks/curve_nested_online.py` 复核[在线分区和两类标记](paper_static_cycle_family/curve_nested_online.md)的[小图记录](paper_static_cycle_family/evidence/curve_nested_online.txt)。使用精确短路作替代，检查路径失效、旧路保留、分区覆盖和整系数分解。另测人为降低阈值后标记到达底层的情形。
 
-运行 `tools/run paper_maxflow_cycle_table/checks/curve_weighted_partition.py` 复核[确定性带权分区](paper_maxflow_cycle_table/curve_nested_online.md)的[扫描量记录](paper_maxflow_cycle_table/evidence/curve_weighted_partition.txt)。在三维网格、两条路径和星图上核对 11 个尺度。
+运行 `tools/run paper_static_cycle_family/checks/curve_weighted_partition.py` 复核[确定性带权分区](paper_static_cycle_family/curve_nested_online.md)的[扫描量记录](paper_static_cycle_family/evidence/curve_weighted_partition.txt)。在三维网格、两条路径和星图上核对 11 个尺度。
 
-运行 `tools/run paper_maxflow_cycle_table/checks/curve_linear_fill.py` 复核[带权线性分解](paper_maxflow_cycle_table/curve_linear_fill.md)的[有理数记录](paper_maxflow_cycle_table/evidence/curve_linear_fill.txt)。用小图全体球和实际最短路代替稀疏覆盖及虚边，检查跨尺度等式、列费用、投影幂等和简单环还原。
+运行 `tools/run paper_static_cycle_family/checks/curve_linear_fill.py` 复核[带权线性分解](paper_static_cycle_family/curve_linear_fill.md)的[有理数记录](paper_static_cycle_family/evidence/curve_linear_fill.txt)。用小图全体球和实际最短路代替稀疏覆盖及虚边，检查跨尺度等式、列费用、投影幂等和简单环还原。
 
-运行 `tools/run paper_maxflow_cycle_table/checks/curve_nested_cubes.py` 复核[嵌套填充](paper_maxflow_cycle_table/curve_nested_cubes.md)的[整数记录](paper_maxflow_cycle_table/evidence/curve_nested_cubes.txt)。在 46 边梯形图上分别用理论阈值和压力阈值建表，另在多组指定嵌套集合上核对展开坐标。未测大图运行时间。
+运行 `tools/run paper_static_cycle_family/checks/curve_nested_cubes.py` 复核[嵌套填充](paper_static_cycle_family/curve_nested_cubes.md)的[整数记录](paper_static_cycle_family/evidence/curve_nested_cubes.txt)。在 46 边梯形图上分别用理论阈值和压力阈值建表，另在多组指定嵌套集合上核对展开坐标。未测大图运行时间。
 
-运行 `tools/run paper_maxflow_cycle_table/checks/curve_permutation.py` 复核[排列构造](paper_maxflow_cycle_table/curve_permutation.md)的[记录](paper_maxflow_cycle_table/evidence/curve_permutation.txt)。遍历一至六位的比特次序，另测 36 个可逆仿射映射。小规模换基直接枚举子空间。三张三维网格取起点所在分量，检查两棵树的边负载和基本环投影。
+运行 `tools/run paper_static_cycle_family/checks/curve_permutation.py` 复核[排列构造](paper_static_cycle_family/curve_permutation.md)的[记录](paper_static_cycle_family/evidence/curve_permutation.txt)。遍历一至六位的比特次序，另测 36 个可逆仿射映射。小规模换基直接枚举子空间。三张三维网格取起点所在分量，检查两棵树的边负载和基本环投影。
 
-运行 `tools/run paper_maxflow_cycle_table/checks/curve_short_local.py` 复核[局部归约](paper_maxflow_cycle_table/curve_short_local.md)的[记录](paper_maxflow_cycle_table/evidence/curve_short_local.txt)。用实际需要的点对和闭走检查随机覆盖，用普通 BFS 基本环表检查系数与端口展开，没有实现低重用量的局部建表。
+运行 `tools/run paper_static_cycle_family/checks/curve_short_local.py` 复核[局部归约](paper_static_cycle_family/curve_short_local.md)的[记录](paper_static_cycle_family/evidence/curve_short_local.txt)。用实际需要的点对和闭走检查随机覆盖，用普通 BFS 基本环表检查系数与端口展开，没有实现低重用量的局部建表。
 
 运行 `tools/run paper_maxflow_cycle_table/checks/curve_cut_product.py` 复核[切段反例](paper_maxflow_cycle_table/curve_cut_product.md)的[记录](paper_maxflow_cycle_table/evidence/curve_cut_product.txt)。核对八层三维格点嵌入、全部核心简单环及前三层树覆盖。
 
