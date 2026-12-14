@@ -1,0 +1,9 @@
+created 54367
+peak_unseen_milli 1023
+ranks_checked 51177
+repeated_bits 183
+retired 54007
+sampled_versions 6911
+spine_depth 16384
+spine_probes 1
+steps 3000

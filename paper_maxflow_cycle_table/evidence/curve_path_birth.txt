@@ -1,0 +1,10 @@
+compressed 4183
+fresh_would_fail 2
+max_depth 4
+max_load 2
+outside_final_block 61
+point_comparisons 28762
+rounds 72
+splits 868
+terminals 4963
+union_steps 4670

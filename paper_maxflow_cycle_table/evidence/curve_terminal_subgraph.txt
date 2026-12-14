@@ -1,0 +1,12 @@
+exact component model, 5x5 weighted grids, threshold 16
+broken 831
+epochs 131
+max_level 4
+middle 10505
+old_masked 1600
+pairs 33947
+saturations 839
+single 6876
+snapshots 624
+threshold 12: last layer nonempty for seeds [3]
+threshold 1: last layer nonempty, as expected

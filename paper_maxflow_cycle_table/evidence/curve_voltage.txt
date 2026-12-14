@@ -1,0 +1,14 @@
+added 8765
+cycles 2635
+deletions 2329
+detours 107
+failed 7278
+pieces 26913
+pure_delete 24
+queries 192
+same_ticket_new_walk 71
+states 96
+success 172
+tested 7450
+wrapped 199257
+zero 20

@@ -1,0 +1,8 @@
+grid arcs 12 flow and cut 3 cut mask 1
+grid arcs 8 flow and cut 2 cut mask 17
+integer_flows 2
+max_relative_ppm 80990
+refreshed 32283
+rejected_targets 4
+stale_queries 3313
+steps 8429

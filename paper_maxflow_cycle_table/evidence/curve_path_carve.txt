@@ -1,0 +1,5 @@
+grid {'calls': 1594, 'compressed': 161, 'jobs': 16, 'mark_scan': 22876, 'max_runs': 8, 'paths': 96, 'peak_load': 3, 'probe_scan': 3695, 'radius': 2, 'retained_steps': 238, 'rounds': 4, 'steps': 573, 'toggles': 2958}
+shared {'calls': 1354, 'compressed': 161, 'jobs': 1, 'mark_scan': 736048, 'max_runs': 2, 'paths': 80, 'peak_load': 1, 'probe_scan': 83671, 'radius': 1, 'retained_steps': 671, 'rounds': 1, 'steps': 41040, 'toggles': 1432}
+crossing {'calls': 1824, 'compressed': 241, 'jobs': 1, 'mark_scan': 96624, 'max_runs': 4, 'paths': 80, 'peak_load': 1, 'probe_scan': 12442, 'radius': 1, 'retained_steps': 253, 'rounds': 1, 'steps': 5200, 'toggles': 1464}
+chain {'calls': 237, 'compressed': 95, 'jobs': 95, 'mark_scan': 1136, 'max_runs': 1, 'paths': 95, 'peak_load': 1, 'probe_scan': 948, 'radius': 0, 'retained_steps': 285, 'rounds': 2, 'steps': 285, 'toggles': 284}
+branching {'calls': 2434, 'compressed': 127, 'jobs': 1, 'mark_scan': 7676, 'max_runs': 7, 'paths': 127, 'peak_load': 1, 'probe_scan': 3456, 'radius': 6, 'retained_steps': 127, 'rounds': 1, 'steps': 127, 'toggles': 3838}

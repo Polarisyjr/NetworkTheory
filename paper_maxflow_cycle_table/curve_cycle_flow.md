@@ -2,7 +2,7 @@
 
 [静态简单环族](curve_all_cycles.md) · [改权切段](curve_broken_cycles.md) · [整数舍入](../paper_predicted_maxflow/deficit.md) · [小图核查](checks/curve_cycle_flow.py) · [记录](evidence/curve_cycle_flow.txt)
 
-**后续进展。** [确定性版本](curve_distance_flow.md)换用嵌套填充的静态表，沿用本文的势、推流和舍入。
+**后续进展。** [确定性版本](curve_distance_flow.md)换用嵌套填充的静态表，沿用本文的势、推流和舍入。另有[按出现长度抽查并清账](curve_sample_retire.md)的随机替代，可去掉第 4 至 5 节推流对祖先路径数和深度的限制。
 
 **条件候选算法，待独立逐条复核、查重和完整实现。** 若[静态环表](curve_all_cycles.md)及[切段递归](curve_broken_cycles.md)的保证成立，则一般有向图、正整数容量、总容量为规模的多项式时，能以高概率求出精确整数最大流及等值割，工作上限
 $$

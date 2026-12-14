@@ -1,0 +1,10 @@
+36 ladder vertices; component coverage and extra forced splits
+cut_copies 1598
+failed 281
+forced 70
+ghost_pieces 13673
+links_checked 167264
+max_vertex_copies 13
+outside_steps 141
+snapshots 1152
+swapped 22

@@ -1,0 +1,5 @@
+charged_steps 25493
+due 9241
+pushes 7956
+tour_steps 130392
+tree_steps 31716

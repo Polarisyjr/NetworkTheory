@@ -1,0 +1,5 @@
+online nested sets 128 1152 minimum total floor 437 ('cuts', 101718) ('demoted', 44586) ('promoted', 1115289) ('rejected', 52497) ('tail_needed', 570)
+unequal weights, shell paid by outer neighbors ('cuts', 1) ('demoted', 1) ('promoted', 2) ('tail_needed', 1)
+tree fanout 2 pairs 22176 peak hops 11 peak load 9
+tree fanout 4 pairs 22176 peak hops 7 peak load 14
+tree fanout 8 pairs 22176 peak hops 5 peak load 23

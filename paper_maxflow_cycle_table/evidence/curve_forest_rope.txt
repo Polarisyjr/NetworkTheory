@@ -1,0 +1,13 @@
+two AVL levels; direct tree path comparison; weights 1..10^8
+cuts 367
+links 593
+max_tokens 12
+pairs 46905
+path_nodes 33714
+peak_id_edits 65
+peak_use 26
+proper_trims 17439
+snapshots 960
+stable_ids 109462
+tour_nodes 21758
+trimmed_pairs 28977

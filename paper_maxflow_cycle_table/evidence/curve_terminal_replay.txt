@@ -1,0 +1,7 @@
+12 predeclared deletion and arrival histories on 36-vertex ladders
+extra_during_replay 4048
+later_edges 208
+omitted 159
+snapshots 384
+links_checked 30239
+cut_copies 263

@@ -1,0 +1,7 @@
+integer pushes on persistent AVL paths with noninjective projection
+empty_links 33
+flush 1878
+mass 410200
+regular 988
+repeated 1160
+snapshots 1121
