@@ -1,0 +1,7 @@
+d 1 exhaustive prefix checks 28 peak 7
+d 2 exhaustive prefix checks 112 peak 6
+d 3 exhaustive prefix checks 336 peak 6
+d 4 exhaustive prefix checks 896 peak 8
+d 5 exhaustive prefix checks 2240 peak 10
+d 6 exhaustive prefix checks 5376 peak 10
+hot updates 1024 rotations 2 peak endpoint uses 384 peak directed-side load 192

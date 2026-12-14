@@ -1,0 +1,8 @@
+unit_grid          self/exit=1.68 skipped=1866 trace=117.09 op_err=0.0904 used=507 energy_ratio=1.0824 residual_ratio=0.000044
+single_bridge      self/exit=9.30 skipped=1730 trace=117.18 op_err=0.0698 used=384 energy_ratio=0.9948 residual_ratio=0.000043
+weighted_bridge    self/exit=17.75 skipped=1620 trace=119.34 op_err=0.0464 used=351 energy_ratio=1.0403 residual_ratio=0.000009
+heavy_return       self/exit=3095.05 skipped=353 trace=65.01 op_err=0.0023 used=65 energy_ratio=1.0000 residual_ratio=0.000000
+branches=  8 missing=  4 scaled_best_squared_error=0.444444
+branches= 32 missing= 16 scaled_best_squared_error=0.484848
+branches=128 missing= 64 scaled_best_squared_error=0.496124
+branches=256 missing=128 scaled_best_squared_error=0.498054

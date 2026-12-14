@@ -1,0 +1,5 @@
+vertices 8 edges 12 scales 6 cycles 28 partial/full vertical cancellations 48 of 48 max physical cost ratio 3.364
+vertices 8 edges 12 scales 13 cycles 28 partial/full vertical cancellations 59 of 59 max physical cost ratio 3.239
+vertices 8 edges 14 scales 22 cycles 64 partial/full vertical cancellations 169 of 169 max physical cost ratio 1.196
+vertices 6 edges 15 scales 14 cycles 197 partial/full vertical cancellations 104 of 104 max physical cost ratio 1.727
+rational balances, vertical product differences, projection and cycle identities passed

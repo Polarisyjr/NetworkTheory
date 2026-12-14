@@ -1,0 +1,21 @@
+grid n=64 reference=144 target=128 kappa=3.60346
+nodes=1 amplification=16.00 max_error=0.662
+nodes=2 amplification=90.67 max_error=0.0353
+nodes=4 amplification=467.76 max_error=5.51e-05
+nodes=8 amplification=2238.50 max_error=7.06e-11
+steps=1 error_J=0.0393 error_X=0.0369 unfiltered_leak=0.041
+steps=4 error_J=2.4e-06 error_X=2.2e-06 unfiltered_leak=0.0411
+steps=8 error_J=5.75e-12 error_X=5.26e-12 unfiltered_leak=0.0411
+steps=12 error_J=9.47e-15 error_X=1.48e-14 unfiltered_leak=0.0411
+nuisance=0e+00 grad_coeff/grad=1.0703 cycle_coeff/cycle=1.1187
+nuisance=1e+03 grad_coeff/grad=1.0703 cycle_coeff/cycle=1.1187
+nuisance=1e+06 grad_coeff/grad=1.0703 cycle_coeff/cycle=1.1187
+online=100 squared-input moments checked
+disconnected reference: one-sided transfer checked
+side=2 face cut ratio=4
+side=4 face cut ratio=16
+side=6 face cut ratio=36
+rewire edges=0 conductance=1e+00 proj_err=5.81e-06 point_err=3.83e-06
+rewire edges=1 conductance=1e-08 proj_err=6.32e-06 point_err=3.17e-09
+rewire edges=16 conductance=1e+00 proj_err=5.19e-06 point_err=4.38e-06
+rewire edges=16 conductance=1e+08 proj_err=4.09e-06 point_err=4.4e-06

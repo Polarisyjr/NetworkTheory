@@ -1,0 +1,13 @@
+low capacity trial: saturated edges 13 including bridge
+90 full permutations passed congestion and dilation checks
+threshold theorem restarts [] mask sizes [46] {'stored': 126, 'comparisons': 1600, 'faces': 2936, 'cycles': 120}
+threshold 1 restarts [(0, 16), (1, 8)] mask sizes [46, 16, 8] {'stored': 221, 'comparisons': 2456, 'faces': 2665, 'cycles': 120}
+edges 12 nested masks 12 {'stored': 1005, 'comparisons': 5428, 'faces': 2779, 'cycles': 336}
+edges 22 nested masks 12 {'stored': 1883, 'comparisons': 6918, 'faces': 6263, 'cycles': 336}
+leaf pairs 2 {'stored': 29, 'comparisons': 16, 'faces': 3, 'cycles': 2}
+leaf pairs 4 {'stored': 108, 'comparisons': 60, 'faces': 27, 'cycles': 4}
+leaf pairs 8 {'stored': 325, 'comparisons': 168, 'faces': 161, 'cycles': 8}
+leaf pairs 16 {'stored': 934, 'comparisons': 466, 'faces': 775, 'cycles': 16}
+leaf pairs 32 {'stored': 2319, 'comparisons': 1394, 'faces': 3043, 'cycles': 32}
+leaf pairs 64 {'stored': 6651, 'comparisons': 3036, 'faces': 9539, 'cycles': 64}
+all physical signed coordinates agree exactly

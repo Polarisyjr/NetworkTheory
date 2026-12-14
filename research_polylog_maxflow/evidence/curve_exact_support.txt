@@ -1,0 +1,3 @@
+rounding trials 300 terminal pairs 256 circulations 4096 cycle moves 67497 MSE 171.34 bound 3280.4
+max divergence error 5.64e-14, mean error norm 0.9856
+cutoff tests 500, selected entries 373364 max count ratio 0.8169

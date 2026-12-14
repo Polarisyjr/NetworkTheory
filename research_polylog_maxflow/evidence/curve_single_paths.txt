@@ -1,0 +1,5 @@
+split history 278 queries, 4 still together with departed intermediates, max hops 5
+weak cube n 8 pairs=28 edges=1536 cones=0 raises=0 splits=0 hops=4 spectral/(2K^2 load)=0.040093
+terminal subset n 6 pairs=15 edges=896 cones=0 raises=0 splits=0 hops=4 spectral/(2K^2 load)=0.045687
+cube stress n 8 pairs=28 edges=14192 cones=81 raises=17 splits=22180 hops=10 spectral/(2K^2 load)=0.044298
+deliberately small threshold, stopped at total price 5.0

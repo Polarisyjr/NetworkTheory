@@ -1,0 +1,5 @@
+grid              n=64 deleted=89 shared=5 missed_mass=114.945 child=45 stretch=3.228 hops=3
+bridge_grid       n=64 deleted=39 shared=5 missed_mass=131.244 child=47 stretch=3.422 hops=3
+weighted_grid     n=64 deleted=61 shared=5 missed_mass=134.675 child=57 stretch=2.352 hops=3
+path              n=50 deleted=0 shared=5 missed_mass=68.000 child=36 stretch=3.146 hops=3
+dyadic path virtual replacements=153 compressed hops=4

@@ -1,0 +1,4 @@
+side 4 trials 12 updates 900 max edges 120 max layers 3 max cost ratio 2.799981 max occurrences touched 38
+side 5 trials 12 updates 900 max edges 248 max layers 3 max cost ratio 2.794220 max occurrences touched 31
+side 6 trials 12 updates 900 max edges 440 max layers 4 max cost ratio 2.759968 max occurrences touched 54
+exact reconstruction, compression length, single owner and gradient checks passed
