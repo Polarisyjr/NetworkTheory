@@ -18,7 +18,7 @@
 | 目录 | 内容 | 核对到哪一步 | 评估编号 |
 |---|---|---|:---:|
 | [paper_maxflow_single_chain](paper_maxflow_single_chain/README.md) | 单链对偶割最大流，M97–M282，$m\exp(O(\sqrt{\log m\log\log m}))$ | 逐行核对一轮，没有发现错误；未经专家审阅 | 1 |
-| [paper_maxflow_cycle_table](paper_maxflow_cycle_table/README.md) | 静态环表、切段递归、自适应比值环维护，由此得到指数 $3/4$ 的最大流；另有确定性版本、全动态版本和替代归约，共 26 篇 | 三篇读过全文，一条引理重推过；作者已收尾 | 16 |
+| [paper_maxflow_cycle_table](paper_maxflow_cycle_table/README.md) | 静态环表、切段递归、自适应比值环维护，由此得到指数 $3/4$ 的最大流；另有确定性版本、全动态版本和替代归约，共 26 篇 | 三篇读过全文，一条引理重推过；作者已收尾 | 16、17 |
 | [paper_inverse_frame](paper_inverse_frame/README.md) | 拉普拉斯逆的逐行稀疏因子；由它得到的电阻捷径图 | 因子读过主线，捷径图只读了定理 | 5 |
 | [paper_resistance_basis](paper_resistance_basis/README.md) | 反向访问分解：能量与电阻运输费的公共正交坐标、稀疏消元列 | 主稿读过全文，其余只看摘要 | 13 |
 | [paper_graph_recovery](paper_graph_recovery/README.md) | 从逆因子或黑盒乘法恢复显式图、任选终端的粗终端图 | 读过主线 | 12 |
