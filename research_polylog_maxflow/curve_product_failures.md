@@ -1,8 +1,8 @@
 # 高精度逆子块如何支持任意一批边失效
 
-[乘积图的逆与电流报告](curve_product_inverse.md) · [逆乘法恢复图](../paper_inverse_frame/curve_hidden_matvec.md) · [原终端图](../paper_inverse_frame/curve_terminal_graph.md) · [小图记录](evidence/curve_product_inverse.txt)
+[乘积图的逆与电流报告](curve_product_inverse.md) · [逆乘法恢复图](../paper_graph_recovery/curve_hidden_matvec.md) · [原终端图](../paper_graph_recovery/curve_terminal_graph.md) · [小图记录](evidence/curve_product_inverse.txt)
 
-**候选推论，待复核。** 先给出独立于乘积结构的归约。只用原图的高精度逆子块乘法和[隐式点对打包](../paper_inverse_frame/curve_hidden_graph.md)，在改动大小乘多对数工作内，计算改动后任意给定终端的高精度电势。对[乘积图](curve_product_inverse.md)再把影响传回所有原边，按实际电流差分能量报告。可以删到断连，也可跨分量重新接边。
+**候选推论，待复核。** 先给出独立于乘积结构的归约。只用原图的高精度逆子块乘法和[隐式点对打包](../paper_graph_recovery/curve_hidden_graph.md)，在改动大小乘多对数工作内，计算改动后任意给定终端的高精度电势。对[乘积图](curve_product_inverse.md)再把影响传回所有原边，按实际电流差分能量报告。可以删到断连，也可跨分量重新接边。
 
 ## 1　输入精度为什么重要
 
@@ -22,21 +22,21 @@ $$
 
 ## 2　由直接乘法得预条件器
 
-这里补齐[逆乘法恢复](../paper_inverse_frame/curve_hidden_matvec.md)的另一侧。给出 $A\approx_2 H_*$ 的直接乘法，$H_*$ 是未知连通图拉普拉斯，非零谱在 $[1/B_0,B_0]$。所有矩阵在常数上为零。工作为多对数次乘法及点数乘多对数额外工作，参数包括 $\log B_0$。先取 $t=1/B_0$，逐次翻倍至 $B_0$，记
+这里补齐[逆乘法恢复](../paper_graph_recovery/curve_hidden_matvec.md)的另一侧。给出 $A\approx_2 H_*$ 的直接乘法，$H_*$ 是未知连通图拉普拉斯，非零谱在 $[1/B_0,B_0]$。所有矩阵在常数上为零。工作为多对数次乘法及点数乘多对数额外工作，参数包括 $\log B_0$。先取 $t=1/B_0$，逐次翻倍至 $B_0$，记
 $$
               M=\Pi+tA,\qquad H_t=\Pi+tH_* .
 $$
-$H_t$ 仍为图拉普拉斯。第一档用 $\Pi$，以后用上一档稀疏输出 $H$，有 $H\approx_a H_t$，其中 $a$ 只需上一次保证的两倍。取 $F^\top F=H$，令 $V=H^\dagger F^\top$。于是 $VV^\top=H^\dagger$，$V^\top M V$ 非零谱落在 $[1/(2a),2a]$。用[移位稿第 2 节](../paper_inverse_frame/curve_hidden_matvec.md)同一截断多项式 $f$，令
+$H_t$ 仍为图拉普拉斯。第一档用 $\Pi$，以后用上一档稀疏输出 $H$，有 $H\approx_a H_t$，其中 $a$ 只需上一次保证的两倍。取 $F^\top F=H$，令 $V=H^\dagger F^\top$。于是 $VV^\top=H^\dagger$，$V^\top M V$ 非零谱落在 $[1/(2a),2a]$。用[移位稿第 2 节](../paper_graph_recovery/curve_hidden_matvec.md)同一截断多项式 $f$，令
 $$
               D=V f(V^\top M V).
 $$
-将 $M^{1/2}V$ 作奇异值分解得 $M^\dagger/2\preceq DD^\top\preceq M^\dagger$。故调用[点对打包](../paper_inverse_frame/curve_hidden_graph.md)可用固定 $\kappa=16$，新代理质量不乘上一档的 $a$。末档除以 $t$ 即可。需要 $V$ 及转置时，用显式稀疏图的高精度静态求解器，第一档直接用 $\Pi$。根号、截断和数值误差可放宽常数并取 $\kappa=100$。各档打包输入的点对距离由 $M$ 的谱界统一控制。
+将 $M^{1/2}V$ 作奇异值分解得 $M^\dagger/2\preceq DD^\top\preceq M^\dagger$。故调用[点对打包](../paper_graph_recovery/curve_hidden_graph.md)可用固定 $\kappa=16$，新代理质量不乘上一档的 $a$。末档除以 $t$ 即可。需要 $V$ 及转置时，用显式稀疏图的高精度静态求解器，第一档直接用 $\Pi$。根号、截断和数值误差可放宽常数并取 $\kappa=100$。各档打包输入的点对距离由 $M$ 的谱界统一控制。
 
-得到代理后用预条件 Richardson 可把 $A$ 的求解误差压到任意指定的逆指数精度，另付精度位数的多项式。这里所有内层乘法链长度、算子范数对数都为多项式，各步用多项式保护位使累计误差小于[打包第 6 节](../paper_inverse_frame/curve_hidden_graph.md)要求的坐标误差。调用静态解时可按输入幅度把能量误差换成绝对误差。上一档只传稀疏图，误差要求不会沿档数递归嵌套。成功概率按预先给定调用数并合。
+得到代理后用预条件 Richardson 可把 $A$ 的求解误差压到任意指定的逆指数精度，另付精度位数的多项式。这里所有内层乘法链长度、算子范数对数都为多项式，各步用多项式保护位使累计误差小于[打包第 6 节](../paper_graph_recovery/curve_hidden_graph.md)要求的坐标误差。调用静态解时可按输入幅度把能量误差换成绝对误差。上一档只传稀疏图，误差要求不会沿档数递归嵌套。成功概率按预先给定调用数并合。
 
 ## 3　先求逆再相减
 
-令 $C=\Pi G_{TT}\Pi$，取 $2^{-h}\le1/(2B)$。则 $C\approx_2 S^\dagger$。由[逆乘法恢复图](../paper_inverse_frame/curve_hidden_matvec.md)得 $S$ 的稀疏代理，它直接预条件 $C$。把 $C$ 当作固定矩阵求解，得到 $C^\dagger$ 的高精度乘法。由逆差恒等式，
+令 $C=\Pi G_{TT}\Pi$，取 $2^{-h}\le1/(2B)$。则 $C\approx_2 S^\dagger$。由[逆乘法恢复图](../paper_graph_recovery/curve_hidden_matvec.md)得 $S$ 的稀疏代理，它直接预条件 $C$。把 $C$ 当作固定矩阵求解，得到 $C^\dagger$ 的高精度乘法。由逆差恒等式，
 $$
              \|C^\dagger-S\|\le 2B^2 2^{-h}=:e .
 $$

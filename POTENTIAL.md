@@ -1,6 +1,6 @@
 # 论文候选与潜力评估
 
-[仓库入口](README.md) · 评估日期 2026-12-13 · 评估者 Fable
+[仓库入口](README.md) · 评估日期 2026-12-13，2026-12-14 增补第 12–16 条 · 评估者 Fable
 
 本页给仓库里可能单独成文的结果排一个次序，并写明每条的依据。另一份由其他代理写的清单（[原文拷贝](misc/portfolio/TCS_Network_Paper_Portfolio.md)，编号 P1–P8）与本页的判断有出入，差异列在最后一节。
 
@@ -24,13 +24,18 @@
 | 2 | 单套电导的电流路由有对数拥塞竞争比 | [note_single_conductance](note_single_conductance/README.md) | ITCS / ICALP / SOSA 短文 | 高（正确性），中（没人做过） | 彻底查重 |
 | 3 | 带预测的精确最大流，M49–M55 | [paper_predicted_maxflow](paper_predicted_maxflow/README.md) | ICML | 中偏高 | 实验 |
 | 4 | 盒约束有符号对角占优二次规划 | [paper_box_sdd_qp](paper_box_sdd_qp/README.md) | ICML / COLT | 中 | 递归收缩一步逐行核对；完整递归的实验；按已有工作的推广来写 |
-| 5 | 拉普拉斯逆的逐行稀疏因子及其推论 | [paper_inverse_frame](paper_inverse_frame/README.md) | SODA / ICALP，全部成立时可更高 | 第一条定理中，后两条中偏低 | 独立逐行核对恢复图的一篇；补查重；压低近似倍数 |
+| 5 | 拉普拉斯逆的逐行稀疏因子与电阻捷径图 | [paper_inverse_frame](paper_inverse_frame/README.md) | SODA / FOCS | 中 | 两篇逐行核对；捷径图查重 |
 | 6 | 改写一批边后只换少量树边 | [paper_tree_repair](paper_tree_repair/README.md) | ICALP / ESA | 中偏低 | 逐行核对；查重 |
 | 7 | 一般图短环分解与随机图短环打包的互推 | [note_cycle_reduction](note_cycle_reduction/README.md) | 短文，SOSA / RANDOM | 中 | 逐行核对 |
 | 8 | 固定权重的短中心路径（存在性） | [note_single_conductance](note_single_conductance/README.md) | 并入第 2 条，或短文 | 中偏高 | 一般线性规划的表述；说明与已有权重方法的关系 |
 | 9 | 随机分段二次流路径 | [note_random_flow_path](note_random_flow_path/README.md) | 短文 | 高 | 无，写不写都可以 |
 | 10 | 分层低秩表示在电阻网络上的下界 | [note_far_field_lower_bound](note_far_field_lower_bound/README.md) | 短文或期刊短注 | 中 | 与高对比度系数的已有分析对照 |
 | 11 | 按点序一次扫描的对偶步（Block-OrderShare） | [paper_order_scan](paper_order_scan/README.md) | ICML / NeurIPS 优化方向，或 Math. Prog. Comp. | 定理中偏高，实验效果未知 | 一组决定性的对照实验 |
+| 12 | 从逆因子或黑盒乘法恢复显式图（2026-12-14 从第 5 条拆出） | [paper_graph_recovery](paper_graph_recovery/README.md) | SODA / ICALP | 中偏低 | 独立逐行核对；压低近似倍数的指数 |
+| 13 | 反向访问分解：能量与电阻运输费的公共坐标 | [paper_resistance_basis](paper_resistance_basis/README.md) | SODA / ICALP | 中 | 逐行核对；查重 |
+| 14 | 事后任选终端的 $1\pm\epsilon$ Schur 逆算子 | [paper_terminal_operator](paper_terminal_operator/README.md) | FOCS / STOC | 低到中 | 先核第 5、12、13 条，再核本条 |
+| 15 | 固定稀疏图上同时控制能量和运输费的送流 | [paper_resistance_transport](paper_resistance_transport/README.md) | SODA | 低到中 | 暂不单独推进 |
+| 16 | 静态环表、切段递归、指数 $3/4$ 的最大流 | [paper_maxflow_cycle_table](paper_maxflow_cycle_table/README.md) | FOCS / SODA | 低到中 | 等这条线稳定后逐行核对；查重 |
 
 ## 按上限分档
 
@@ -39,9 +44,11 @@
 | 档 | 候选 | 说明 |
 |---|---|---|
 | 一 | 1 | 成立就是近年最大流的主要进展之一 |
-| 二 | 5、2 | 5 是新的基础对象，2 回答别人明确提出的问题 |
-| 三 | 3、4、11、6 | 各自是一篇完整的会议论文；3、4、11 适合 ICML，6 适合 ICALP / ESA |
+| 二 | 14、16、5、2 | 14 是新的基础原语，16 是对一个著名结果的大幅简化，5 是新的基础对象，2 回答别人明确提出的问题 |
+| 三 | 13、12、15、3、4、11、6 | 各自是一篇完整的会议论文 |
 | 四 | 7、8、9、10 | 短文或并入别的稿子 |
+
+第 12–16 条是 2026-12-14 增补的，稿子都只有一两天，核对力度远低于第 1–4 条。第 14 条上限高但把握低：它同时压在第 5、12、13 条上。
 
 ## 逐项说明
 
@@ -84,34 +91,19 @@ Goranci、Henzinger、Räcke、Sachdeva、Sricharan（ITCS 2024，arXiv 2303.024
 - **需要改的说法**：图总变分不在这个矩阵类里，不能列为应用。
 - **下一步**：递归一步逐行核对，补完整递归的实验。
 
-### 5　拉普拉斯逆的逐行稀疏因子
+### 5　拉普拉斯逆的逐行稀疏因子与电阻捷径图
 
-三条相连的结论，分开评估。
+2026-12-14 修订：原来这一条包含三块内容，现在拆开。逐行稀疏因子留在本条，并加上新写的电阻捷径图；恢复显式图成为第 12 条；投影的加性稀疏化成为第 14 条的工具。拆的理由是把握差得远，而且捷径图给了逆因子一个不依赖恢复显式图的直接应用。
 
-- **第一条**（[curve_resolvent_frame.md](paper_inverse_frame/curve_resolvent_frame.md)）：近线性时间构造矩阵 $B$，每行多对数个非零元，使 $\|B^\top b\|^2$ 对全部零和需求同时多对数倍近似 $b^\top L^\dagger b$。
-  - 核对力度：读过主线。期望下界、重叠上界、矩阵 Chernoff 放大三步都成立。另一个代理的[审计](paper_inverse_frame/audits/p3_resolvent_audit/AUDIT_REPORT.md)指出分桶定位一步漏了一个并合界（两个重项落进同一桶），一句话可补；这一点我读的时候没有发现，它的说法是对的。
-  - 查重：没有找到同类结果。已有的稀疏近似逆是多个稀疏矩阵的乘积，展开后每行不稀疏。
-- **第二条**（[curve_terminal_graph.md](paper_inverse_frame/curve_terminal_graph.md)）：预处理后任选 $k$ 个终端，用 $k\cdot\mathrm{polylog}$ 时间输出近似 Schur 补的显式图。能量的近似只需要读 $B$ 的 $k$ 行，这部分直接成立；输出显式图依赖第三条用到的恢复算法。
-- **第三条**（[curve_hidden_graph.md](paper_inverse_frame/curve_hidden_graph.md)、[curve_hidden_matvec.md](paper_inverse_frame/curve_hidden_matvec.md)）：从逆的近似因子或黑盒乘法恢复显式图。
-  - 核对力度：读过主线，没有重推。这是三条里最复杂的一篇，近似倍数是 $\log$ 的几十次方（外层轮数 $128\kappa p^{61}$）。
-  - 查重：多对数次乘法恢复图已有先例（Jambulapati、Shiragur、Sidford，arXiv 1812.06295，约 $n^2$ 时间）。新的只是额外工作量降到近线性，代价是多对数倍而非常数倍近似。上面那份审计的对比表没有列这篇。
-- **那份审计列的八条推论（F1–F8）不值得单拆。** 每条在主定理之后都只有一段话，而且多数在通常比较的指标上不如已有结果，放进一节应用即可：
-  - F1 在线增量有效电阻，摊还 $\widetilde O(\sqrt m)$：审计自己引用的已有结果是 $m^{o(1)}$，这里只多一个"允许对手看内部状态"。
+- **内容、核对力度、查重和需要降调的说法**见[目录说明](paper_inverse_frame/README.md)。
+- **另一份审计列的八条推论（F1–F8）不值得单拆**，放进一节应用即可：
+  - F1 在线增量有效电阻，摊还 $\widetilde O(\sqrt m)$：已有结果是 $m^{o(1)}$，这里只多一个"允许对手看内部状态"。
   - F2 多层嵌套的 $m^{o(1)}$：需要预知未来查询。
-  - F3 批量加边的灵敏度查询：只支持加边。删边从谱近似出发做不到，审计的另一份分析自己证明了这一点。
+  - F3 批量加边的灵敏度查询：只支持加边。
   - F4 任意点对的有效电阻：点对查询 JL 草图本来就对全部点对同时成立；真正新的只有"任意稀疏需求、同时成立"，那就是主定理本身。
   - F5 两次稀疏乘法的预条件器：每行约 $\log^8 n$ 项，不实用。
-  - F6 有符号矩阵的边际协方差：是主定理有符号情形的换一种说法，精度只有多对数倍。
-  - F7 平面图对偶的环流表、F8 平面图删边查询：只对平面图，而平面图另有基于分隔的精确方法。
-- **如果要拆，按"引擎"拆，不按推论拆。** 有三块各自独立：
-  1. 逐行稀疏因子本身，连同有符号情形、平面对偶、任选终端的能量近似（这一条不需要恢复图）。把握最高，可以先成文。
-  2. 从因子或黑盒乘法恢复显式图。输入模型独立于第 1 块，对照的是矩阵字典恢复那条线。把握最低。合在一篇里故事更完整，但会让整篇的正确性押在这一块上；建议等它独立核对完再决定合还是分。
-  3. [curve_signed_fit.md](paper_inverse_frame/curve_signed_fit.md)：近线性时间构造显式稀疏矩阵 $Z$，使 $\|J-Z\|\le\epsilon$。这是另一条定理：对象是投影 $J$ 而不是 $L^\dagger$，误差是加性而不是多对数倍，证明用的是另一套办法（带符号矩阵的拟合引理）。稿子自己写明存在性可由已有的局部化界得到，新的是近线性构造。核对力度：读过主线；它依赖的 `curve_feedback` 第 4–5 节没读。这是延伸稿里我认为唯一可能单独成文的一篇。
-- **不拆的延伸稿**：[curve_harmonic_records.md](paper_inverse_frame/curve_harmonic_records.md) 的"因子内部绝对值界"和 $\Omega(n^{4/3})$ 截断下界适合作主稿的动机一节（前者顺带给出 $O(\log^2 n)$ 局部化界的一个半页证明，但 2605.24130 已有更紧的界）。乘积图三篇（`curve_product_*`）只对外平面图的乘积成立。`curve_frame_lifts`、`curve_frame_bands`、`curve_frame_execute`、`curve_frame_mix` 是为最大流的改权维护服务的条件结论，离开那个目标没有独立读者。
-- **需要降调的说法**：
-  - 对事先固定的查询，JL 草图已经能给 $1\pm\epsilon$。这里的卖点只有"对全部需求同时成立、允许自适应"。
-  - 每行支撑约 $\log^8 n$，谈不上实用的预条件器。
-- **下一步**：独立逐行核对恢复图一篇；把近似倍数的指数压下来；补查重。
+  - F6 有符号矩阵的边际协方差：主定理有符号情形的另一种说法。
+  - F7、F8 平面图的两条：只对平面图，而平面图另有基于分隔的方法。
 
 ### 6　改写一批边后只换少量树边
 
@@ -181,6 +173,16 @@ Goranci、Henzinger、Räcke、Sachdeva、Sricharan（ITCS 2024，arXiv 2303.024
   5. 公开实例（DIMACS 族、视觉最大流基准、路网上的传输），不只用自造网格。
 - **判据**：如果同一方向下迭代数的减少随规模保持在两倍以内、总耗时改进在 1.3 倍以内，它是别的论文里的一个引理；如果在饱和弧多的实例上减少到五分之一以下并随规模保持，就是一篇 ICML / NeurIPS 优化方向的论文。第 1 项对照用现有代码就能跑，建议先做它再决定投入。
 
+### 12–16　2026-12-14 增补的五条
+
+五条都是 2026-12-13 深夜到 12-14 凌晨新写的稿子，各自的内容、依赖、核对力度和风险写在目录说明里，这里只记判断。
+
+- **12　恢复显式图**（[说明](paper_graph_recovery/README.md)）。单独拿出来偏弱：近似倍数的指数很大，多对数次乘法恢复图已有先例。它更可能的归宿是并入第 14 条，在那里近似倍数只影响运行时间。
+- **13　反向访问分解**（[说明](paper_resistance_basis/README.md)）。依赖最浅，只需静态求解器，是第 14、15 条的前提。和第 5 条一起最先核。
+- **14　事后终端的 $1\pm\epsilon$ 算子**（[说明](paper_terminal_operator/README.md)）。五条里上限最高。它解决了第 5 条"多对数倍近似太弱"的问题。风险在依赖链：第 5、12、13 条加圣杯目录的两篇，任何一环出错都要重写。
+- **15　能量与运输费的送流**（[说明](paper_resistance_transport/README.md)）。目前最弱：稀疏精确流只是存在性；大电流查询相对标准的草图做法只是把乘积变成相加，还多一个超多对数因子。
+- **16　静态环表与最大流**（[说明](paper_maxflow_cycle_table/README.md)）。独立于其余四条。指数 $3/4$ 与已发表结果同一量级，不如第 1 条的 $1/2$；卖点是数据结构简单：静态表对所有环流同时成立，自适应问题直接消失，改边时切开旧环递归。它和第 1 条是两篇，不要合。作者自己给了一个反例，说明这个框架的损失会随层数连乘。
+
 ## 不建议单独投的
 
 - [curve_separator.md](research_polylog_maxflow/curve_separator.md)：与有界树宽流的已有工作重合。
@@ -204,7 +206,9 @@ Goranci、Henzinger、Räcke、Sachdeva、Sricharan（ITCS 2024，arXiv 2303.024
 
 1. 第 1 条按算法论文写，同时找专家审稀疏表。
 2. 第 2 条做彻底查重，通过就写短文，把第 8 条并进去。
-3. 第 5 条的第一条定理和第 6 条做独立逐行核对。
-4. 第 3 条补实验，第 4 条补递归核对和实验。
-5. 第 11 条先跑同一方向下的对照实验（现有代码即可），按结果决定是否投入。
-6. 第 7、9、10 条按短文处理。
+3. 逐行核对两个底座：第 5 条（逆因子和捷径图）和第 13 条（反向访问分解）。它们不依赖别的候选稿，后面三条都压在它们上面。
+4. 第 12 条的恢复显式图独立核对；通过后核第 14 条。
+5. 第 16 条等作者那条线稳定后核三篇核心稿。第 6 条逐行核对。
+6. 第 3 条补实验，第 4 条补递归核对和实验。
+7. 第 11 条先跑同一方向下的对照实验（现有代码即可），按结果决定是否投入。
+8. 第 15 条暂不单独推进。第 7、9、10 条按短文处理。

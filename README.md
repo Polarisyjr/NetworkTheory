@@ -1,6 +1,6 @@
 # NetworkTheory · 整理后的分支 `clean`
 
-精确网络流（主要是整数容量有向最大流）的研究仓库。本分支把原来平铺的 route1 仓库和 `TCS_Network/` 下的其他目录按"能写成什么"重新分了目录。它在 2026-12-13 从 `research/low-slack` 分出，目前合并到该分支的提交 `7a23742`，另含当天从该分支工作目录取的一份未提交文件快照（提交 `d6bca58`，139 个新文件、6 个改动，都是作者在写的稿子）。笔记和代码的内容没有改动，只改了位置、相对链接和复核工具的路径。
+精确网络流（主要是整数容量有向最大流）的研究仓库。本分支把原来平铺的 route1 仓库和 `TCS_Network/` 下的其他目录按"能写成什么"重新分了目录。它在 2026-12-13 从 `research/low-slack` 分出，目前合并到该分支的提交 `7a23742`，另含从该分支工作目录取的两份未提交文件快照（2026-12-13 的 `d6bca58` 和 2026-12-14 的 `a1f2788`，合计 236 个新文件，都是作者在写的稿子）。笔记和代码的内容没有改动，只改了位置、相对链接和复核工具的路径。
 
 **哪些结果值得写成论文、先做哪个，见[潜力评估](POTENTIAL.md)。**
 
@@ -18,7 +18,12 @@
 | 目录 | 内容 | 核对到哪一步 | 评估编号 |
 |---|---|---|:---:|
 | [paper_maxflow_single_chain](paper_maxflow_single_chain/README.md) | 单链对偶割最大流，M97–M282，$m\exp(O(\sqrt{\log m\log\log m}))$ | 逐行核对一轮，没有发现错误；未经专家审阅 | 1 |
-| [paper_inverse_frame](paper_inverse_frame/README.md) | 拉普拉斯逆的逐行稀疏因子、恢复显式图、投影的加性稀疏化 | 读过主线 | 5 |
+| [paper_maxflow_cycle_table](paper_maxflow_cycle_table/README.md) | 静态环表、切段递归、自适应比值环维护，由此得到指数 $3/4$ 的最大流；数据结构比已发表的简单 | 两篇读过全文，一条引理重推过；还在快速变化 | 16 |
+| [paper_inverse_frame](paper_inverse_frame/README.md) | 拉普拉斯逆的逐行稀疏因子；由它得到的电阻捷径图 | 因子读过主线，捷径图只读了定理 | 5 |
+| [paper_resistance_basis](paper_resistance_basis/README.md) | 反向访问分解：能量与电阻运输费的公共正交坐标、稀疏消元列 | 主稿读过全文，其余只看摘要 | 13 |
+| [paper_graph_recovery](paper_graph_recovery/README.md) | 从逆因子或黑盒乘法恢复显式图、任选终端的粗终端图 | 读过主线 | 12 |
+| [paper_terminal_operator](paper_terminal_operator/README.md) | 事后任选终端的 $1\pm\epsilon$ Schur 逆算子、终端间重接后的查询 | 主稿读过全文；依赖前三个目录 | 14 |
+| [paper_resistance_transport](paper_resistance_transport/README.md) | 固定稀疏图上同时控制能量和运输费的送流、稀疏精确流、大电流查询 | 只读了定理陈述 | 15 |
 | [paper_predicted_maxflow](paper_predicted_maxflow/README.md) | 带预测的精确最大流，M49–M55（原称 ICML B） | 核心定理 M51 逐行核对；缺实验 | 3 |
 | [paper_box_sdd_qp](paper_box_sdd_qp/README.md) | 盒约束、可缩放对角占优二次规划的近线性算术算法（原称 ICML A） | 筛选和限制两节逐行核对，递归读过主线 | 4 |
 | [paper_order_scan](paper_order_scan/README.md) | 按点序一次扫描的对偶步（Block-OrderShare）及基准程序 | 理论读过主线；实验效果未定 | 11 |

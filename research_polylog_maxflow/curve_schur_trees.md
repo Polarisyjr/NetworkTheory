@@ -1,12 +1,12 @@
 # 从同一张 Schur 补选浅树，每条树边按自身有效电阻定价
 
-[按势选路的期望保证](curve_price_paths.md) · [任意终端图](../paper_inverse_frame/curve_terminal_graph.md) · [先前的一般图捷径](curve_resistance_paths.md) · [小图程序](checks/curve_schur_trees.py) · [记录](evidence/curve_schur_trees.txt)
+[按势选路的期望保证](curve_price_paths.md) · [任意终端图](../paper_graph_recovery/curve_terminal_graph.md) · [先前的一般图捷径](curve_resistance_paths.md) · [小图程序](checks/curve_schur_trees.py) · [记录](evidence/curve_schur_trees.txt)
 
 **候选定理，待独立复核和查重。** 可以对任意一组终端同时实现对数树深和单张图的谱上界。还可以给分隔开的多组终端同时建树，合计只付一次谱代价。这给出一个有条件的全点对捷径构造。一般图上单棵浅树的路径可能相对近点距离太长。
 
 ## 1　结论
 
-给连通正电导无向图 $G$，拉普拉斯 $L$，记 $R_{uv}=(e_u-e_v)^\top L^\dagger(e_u-e_v)$，$d(u,v)=\sqrt{R_{uv}}$。$p$ 含规模、失败率倒数的对数和输入位宽，$P$ 表示多对数。以下先用[终端粒子第 2 节](curve_terminal_particles.md)采用的静态常数精度近似 Schur 补，原始来源为 Durfee 等 <https://arxiv.org/pdf/1611.07451> Theorem 2.2。
+给连通正电导无向图 $G$，拉普拉斯 $L$，记 $R_{uv}=(e_u-e_v)^\top L^\dagger(e_u-e_v)$，$d(u,v)=\sqrt{R_{uv}}$。$p$ 含规模、失败率倒数的对数和输入位宽，$P$ 表示多对数。以下先用[终端粒子第 2 节](../paper_terminal_operator/curve_terminal_particles.md)采用的静态常数精度近似 Schur 补，原始来源为 Durfee 等 <https://arxiv.org/pdf/1611.07451> Theorem 2.2。
 
 给两两不交的非空终端组 $C_i$，各自直径至多 $r_i$，允许各组半径相差很多。假设
 $$
@@ -21,7 +21,7 @@ $$
 $$
 即使把每条边的谱贡献单独白化到范数一，整个森林仍有多对数上界。$L_F$ 在白化后迹恰为 $\sum_i(|C_i|-1)$。这个定义允许输出时只给端点。若要显式长度和电导，可用常数倍电阻上界 $\bar R_e$，取长度 $\sqrt{\bar R_e}$、电导 $1/\bar R_e$。同组两点路长至多 $O(\log(2+n))r_i$。每轮选的父点还是当时活跃点中多对数近似的最近邻。
 
-**事后指定。** 用[粗终端图](../paper_inverse_frame/curve_terminal_graph.md)的预处理，记近似倍数的上界为 $\kappa\le P$。在 (1) 的常数 16 换成 $8\kappa$ 后，每批总共 $t$ 个终端的工作为 $(1+t)P$，输出一片实际森林，合计谱上界仍是针对原图。单组查询仍然无条件。这个版本额外依赖前稿的终端恢复。不同查询的森林没有合并后的统一谱保证。
+**事后指定。** 用[粗终端图](../paper_graph_recovery/curve_terminal_graph.md)的预处理，记近似倍数的上界为 $\kappa\le P$。在 (1) 的常数 16 换成 $8\kappa$ 后，每批总共 $t$ 个终端的工作为 $(1+t)P$，输出一片实际森林，合计谱上界仍是针对原图。单组查询仍然无条件。这个版本额外依赖前稿的终端恢复。不同查询的森林没有合并后的统一谱保证。
 
 ## 2　一轮只看一张图
 

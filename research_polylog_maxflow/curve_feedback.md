@@ -1,6 +1,6 @@
 # 消去有向网络的内部点，每轮只把内部权重减半
 
-[带符号投影](../paper_inverse_frame/curve_signed_fit.md) · [检查](../paper_inverse_frame/checks/curve_signed_fit.py) · [数值记录](../paper_inverse_frame/evidence/curve_signed_fit.txt)
+[带符号投影](../paper_terminal_operator/curve_signed_fit.md) · [检查](../paper_terminal_operator/checks/curve_signed_fit.py) · [数值记录](../paper_terminal_operator/evidence/curve_signed_fit.txt)
 
 **候选引理，待复核及查重。** 需要把非负转移矩阵在指定入口分布下稀疏化。这里允许内部转移近乎不漏出。先证明一般形式。式 (3) 用的是 Peng–Song 第 3.2 节的部分块消元恒等式 <https://arxiv.org/abs/2111.10257>，以外部质量固定的尺度来写。另用 Ahmadinejad 等的二分图奇异值近似算法 <https://arxiv.org/abs/2301.13541> Corollary 4.12。以下单独证明消元、逐轮误差和位宽界。
 

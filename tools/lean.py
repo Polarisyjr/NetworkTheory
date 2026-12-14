@@ -11,8 +11,10 @@ ALLOWED = {'propext', 'Classical.choice', 'Quot.sound'}
 # Topic folders. Each may hold checks/, proofs/ and evidence/; file names are unique across them.
 # paper_*: candidates for a full paper; note_*: candidates for a short note;
 # research_*: open research notes; archive_*: historical material.
-GROUPS = ('paper_maxflow_single_chain', 'paper_inverse_frame', 'paper_predicted_maxflow',
-          'paper_box_sdd_qp', 'paper_order_scan', 'paper_tree_repair',
+GROUPS = ('paper_maxflow_single_chain', 'paper_maxflow_cycle_table',
+          'paper_inverse_frame', 'paper_resistance_basis', 'paper_graph_recovery',
+          'paper_terminal_operator', 'paper_resistance_transport',
+          'paper_predicted_maxflow', 'paper_box_sdd_qp', 'paper_order_scan', 'paper_tree_repair',
           'note_single_conductance', 'note_cycle_reduction', 'note_random_flow_path',
           'note_far_field_lower_bound', 'research_polylog_maxflow', 'archive_route1')
 

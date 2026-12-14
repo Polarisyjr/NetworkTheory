@@ -1,6 +1,6 @@
 # 任意加权图上可双向抽样的近似斜投影
 
-[森林分布](curve_portal_balance.md) · [带符号稀疏表](../paper_inverse_frame/curve_signed_mass.md) · [精度放大](curve_signed_block.md) · [小图程序](checks/curve_oblique.py) · [记录](evidence/curve_oblique.txt)
+[森林分布](curve_portal_balance.md) · [带符号稀疏表](../paper_terminal_operator/curve_signed_mass.md) · [精度放大](curve_signed_block.md) · [小图程序](checks/curve_oblique.py) · [记录](evidence/curve_oblique.txt)
 
 **候选定理，待独立复核及查重。** 使用低伸展树、收缩与稠密图简化的框架，可对照 Kelner、Lee、Orecchia、Sidford 的通用路由算法 <https://arxiv.org/abs/1304.2338>。这里要同时控制归一化电流算子及其转置的抽样二阶矩，特别要控制在线性电路内部先取绝对值的代价。用[双侧森林分布](curve_portal_balance.md)分别控制进入递归和离开递归的均方损失。稠密部分借用 Saranurak–Wang 的扩张图分解 <https://arxiv.org/abs/1812.08958> Theorem 1.2。
 
@@ -75,7 +75,7 @@ $$
 
 ## 6　恢复高精度正交投影
 
-此处依赖另两篇候选稿，[非负核拟合](../paper_inverse_frame/curve_signed_fit.md)及[按稀疏列能量归一化](../paper_inverse_frame/curve_signed_mass.md)。取
+此处依赖另两篇候选稿，[非负核拟合](../paper_terminal_operator/curve_signed_fit.md)及[按稀疏列能量归一化](../paper_terminal_operator/curve_signed_mass.md)。取
 $$
        a=\left\lceil p^{2/3}\log_2^{1/3}(2+p)\right\rceil,\quad
        k=2^a,\quad d=a .

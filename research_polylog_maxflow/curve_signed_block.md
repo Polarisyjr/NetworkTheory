@@ -1,6 +1,6 @@
 # 事后指定一批改动边，按局部规模近似新投影
 
-[投影抽样代价](../paper_inverse_frame/curve_signed_mass.md) · [原始构造](../paper_inverse_frame/curve_signed_fit.md) · [小图程序](../paper_inverse_frame/checks/curve_signed_mass.py) · [记录](../paper_inverse_frame/evidence/curve_signed_mass.txt)
+[投影抽样代价](../paper_terminal_operator/curve_signed_mass.md) · [原始构造](../paper_terminal_operator/curve_signed_fit.md) · [小图程序](../paper_terminal_operator/checks/curve_signed_mass.py) · [记录](../paper_terminal_operator/evidence/curve_signed_mass.txt)
 
 **候选推论，待复核。** 预处理时只看任意正电导底图。查询时允许指定一批改动边，包括把电导直接变为零。第一部分只要求一条谱下界和逐边增幅上界。第二部分说明另一种高精度用法，需要底图有可抽样的斜投影。
 
@@ -29,7 +29,7 @@ $$
 $$
 第二式直接把上面的逆限制到 $U$ 即得，因为 $\Delta$ 在外面为零，矩阵按 $U$ 在前是块上三角。
 
-**稳定性。** 取[稀疏表](../paper_inverse_frame/curve_signed_mass.md)的精度 $\epsilon=\beta/(16(1+r)K^2)$，读 $Z=Z_{UU}$ 作为 $P$ 的近似。$Kr\epsilon<1/2$，故 $M=I+\Delta Z$ 的逆范数至多 $2K$。由
+**稳定性。** 取[稀疏表](../paper_terminal_operator/curve_signed_mass.md)的精度 $\epsilon=\beta/(16(1+r)K^2)$，读 $Z=Z_{UU}$ 作为 $P$ 的近似。$Kr\epsilon<1/2$，故 $M=I+\Delta Z$ 的逆范数至多 $2K$。由
 $$
        Z M^{-1}-P(I+\Delta P)^{-1}
          =(I+P\Delta)^{-1}(Z-P)M^{-1}                              \tag{2}
@@ -44,7 +44,7 @@ $$
 $$
        \widetilde O(1+k+H^2K^2(1+r)^2\|x\|^2/\eta^2).
 $$
-这里 $H$ 是[表的绝对值界](../paper_inverse_frame/curve_signed_mass.md)，不依赖 $\beta^{-1}$ 的幂次。输出误差分为二范数至多 $\beta\|x\|$ 的偏差与最大坐标至多 $\eta$ 的抽样误差。仍然不知道可能漏掉的 $\beta^2\|x\|^2/\eta^2$ 个大项在哪里。只读指定子块时无须这次抽样。
+这里 $H$ 是[表的绝对值界](../paper_terminal_operator/curve_signed_mass.md)，不依赖 $\beta^{-1}$ 的幂次。输出误差分为二范数至多 $\beta\|x\|$ 的偏差与最大坐标至多 $\eta$ 的抽样误差。仍然不知道可能漏掉的 $\beta^2\|x\|^2/\eta^2$ 个大项在哪里。只读指定子块时无须这次抽样。
 
 ## 2　有快速斜投影的底图可以把偏差压到高精度
 
@@ -88,6 +88,6 @@ $$
 
 ## 4　核查范围
 
-[程序](../paper_inverse_frame/checks/curve_signed_mass.py)用已知行列和的两个耦合检查列零质量、极小内积及总收益偏差。局部改边实验从稠密真投影抽取一份近似表，按负载登记，然后看完表再选 30 批改边，检查被读取的子块、式 (2)、最小二乘迭代和直接重算的投影。取经验采样率，未调用矩阵乘权和全局二分图稀疏化。斜投影实验从完整边长三的盒网格删去三条边，对所有保留边随机改权，在近似投影上另外注入范数 $0.025$ 的对称误差，再比较式 (4) 与直接取幂。这些都是代数检验。
+[程序](../paper_terminal_operator/checks/curve_signed_mass.py)用已知行列和的两个耦合检查列零质量、极小内积及总收益偏差。局部改边实验从稠密真投影抽取一份近似表，按负载登记，然后看完表再选 30 批改边，检查被读取的子块、式 (2)、最小二乘迭代和直接重算的投影。取经验采样率，未调用矩阵乘权和全局二分图稀疏化。斜投影实验从完整边长三的盒网格删去三条边，对所有保留边随机改权，在近似投影上另外注入范数 $0.025$ 的对称误差，再比较式 (4) 与直接取幂。这些都是代数检验。
 
 **接近断连。** 在两条平行边上取归一化梯度单位方向 $(\sqrt{1-\mu},\sqrt{\mu})$，删掉第一条边。若只把 $J_{11}$ 增加 $\mu/10$，第二条边从式 (1) 得到的读数为 $\mu+(1-\mu)/0.9$，真值为一。即使原表误差趋于零，新误差也趋于 $1/9$。这说明单靠加性谱误差和这个直接代入公式不能省掉对 $\mu$ 的依赖。

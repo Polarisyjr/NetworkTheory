@@ -32,7 +32,7 @@
 **混合残差与例外弧。** 一轮内允许暂时失去守恒的混合残差方法、把少数大幅改权的弧单独保留、两个反例（容量作参考时的小响应、全一权重下的谱漂移）和一个森林分布引理。单套电导和固定权重的两个存在性定理已拆到 [note_single_conductance](../note_single_conductance/README.md)。
 [curve_soft_balance.md](curve_soft_balance.md) · [curve_soft_ports.md](curve_soft_ports.md) · [curve_soft_scale.md](curve_soft_scale.md) · [curve_soft_turns.md](curve_soft_turns.md) · [curve_portal_balance.md](curve_portal_balance.md)
 
-**逆的稀疏因子的延伸。** 主定理、恢复显式图和投影的加性稀疏化已拆到 [paper_inverse_frame](../paper_inverse_frame/README.md)。这里留下的是乘积图上的版本、事后指定改动边的近似投影，以及为最大流改权维护服务的几条条件结论。
+**逆的稀疏因子的延伸。** 主定理已拆到 [paper_inverse_frame](../paper_inverse_frame/README.md)，恢复显式图拆到 [paper_graph_recovery](../paper_graph_recovery/README.md)，投影的加性稀疏化拆到 [paper_terminal_operator](../paper_terminal_operator/README.md)。这里留下的是乘积图上的版本、事后指定改动边的近似投影，以及为最大流改权维护服务的几条条件结论。
 [curve_product_frame.md](curve_product_frame.md) · [curve_product_inverse.md](curve_product_inverse.md) · [curve_product_failures.md](curve_product_failures.md) · [curve_frame_lifts.md](curve_frame_lifts.md) · [curve_frame_bands.md](curve_frame_bands.md) · [curve_frame_execute.md](curve_frame_execute.md) · [curve_frame_mix.md](curve_frame_mix.md) · [curve_signed_block.md](curve_signed_block.md)
 
 **按真实能量收费的在线报告。** 点需求一侧和环流一侧各一篇。单批修树定理已拆到 [paper_tree_repair](../paper_tree_repair/README.md)。
@@ -52,12 +52,15 @@
 **点序与割族的其他做法。** 前缀扫描和分摊定理已拆到 [paper_order_scan](../paper_order_scan/README.md)。这里留下逐点预算的行进法、容量平均分组和由越界流发现势差的方法。
 [flow_march.md](flow_march.md) · [flow_cut_groups.md](flow_cut_groups.md) · [flow_cut_lift.md](flow_cut_lift.md) · [flow_box_angle.md](flow_box_angle.md)
 
+**2026-12-14 并入、没有拆走的四篇。** 这一天并入的其余稿子都拆到了 [paper_resistance_basis](../paper_resistance_basis/README.md)、[paper_terminal_operator](../paper_terminal_operator/README.md)、[paper_resistance_transport](../paper_resistance_transport/README.md) 和 [paper_maxflow_cycle_table](../paper_maxflow_cycle_table/README.md)。前三篇是电阻捷径图的早期版本，已被 `paper_inverse_frame` 里的 `curve_single_paths` 取代；第四篇只对乘积图成立。
+[curve_resistance_paths.md](curve_resistance_paths.md) · [curve_price_paths.md](curve_price_paths.md) · [curve_schur_trees.md](curve_schur_trees.md) · [curve_cross_energy.md](curve_cross_energy.md)
+
 **其余。**
 [curve_demand_sample.md](curve_demand_sample.md) · [curve_expander_cancel.md](curve_expander_cancel.md) · [curve_feedback.md](curve_feedback.md) · [curve_greedy_read.md](curve_greedy_read.md) · [curve_oblique.md](curve_oblique.md) · [curve_read_grid.md](curve_read_grid.md) · [curve_transport.md](curve_transport.md)
 
 ## 可以拆出去的独立结果
 
-2026-12-13 把本目录过了一遍，按是否值得单独成文分档。标"已拆到"的八项都有了自己的目录。全库的排序见[潜力评估](../POTENTIAL.md)。
+2026-12-13 把本目录过了一遍，按是否值得单独成文分档。标"已拆到"的各项都有了自己的目录。全库的排序见[潜力评估](../POTENTIAL.md)。
 
 | 结果 | 去向 | 判断 |
 |---|---|---|
@@ -69,7 +72,12 @@
 | `walk_waves`、`scale_limits`、`price_barrier` 等下界 | 留在这里 | 每条只针对一个具体的算法变体 |
 | `local_reversal`、`budget_shore`、`hall_split`、`pivot` | 留在这里 | 特定图族上的改进，没有一般保证 |
 | 单套电导的电流路由、固定权重的短中心路径 | 已拆到 [note_single_conductance](../note_single_conductance/README.md) | 短文候选，待彻底查重 |
-| 拉普拉斯逆的逐行稀疏因子、恢复显式图、投影的加性稀疏化 | 已拆到 [paper_inverse_frame](../paper_inverse_frame/README.md) | 论文候选，第一块可先成文 |
+| 拉普拉斯逆的逐行稀疏因子、电阻捷径图 | 已拆到 [paper_inverse_frame](../paper_inverse_frame/README.md) | 论文候选，依赖最浅，先核 |
+| 从逆因子或黑盒乘法恢复显式图 | 已拆到 [paper_graph_recovery](../paper_graph_recovery/README.md) | 论文候选，可能并入终端算子一篇 |
+| 反向访问分解、能量与运输费的公共坐标 | 已拆到 [paper_resistance_basis](../paper_resistance_basis/README.md) | 论文候选，依赖最浅，先核 |
+| 事后任选终端的 $1\pm\epsilon$ 算子 | 已拆到 [paper_terminal_operator](../paper_terminal_operator/README.md) | 论文候选，上限最高、依赖最深 |
+| 固定稀疏图上的能量与运输费送流 | 已拆到 [paper_resistance_transport](../paper_resistance_transport/README.md) | 论文候选，目前最弱 |
+| 静态环表、切段递归、指数 $3/4$ 的最大流 | 已拆到 [paper_maxflow_cycle_table](../paper_maxflow_cycle_table/README.md) | 论文候选，卖点是简单 |
 | 改写一批边后只换少量树边 | 已拆到 [paper_tree_repair](../paper_tree_repair/README.md) | 论文候选，待逐行核对 |
 | 短环分解与随机图短环打包的互推 | 已拆到 [note_cycle_reduction](../note_cycle_reduction/README.md) | 短文候选 |
 | 分层低秩表示的下界 | 已拆到 [note_far_field_lower_bound](../note_far_field_lower_bound/README.md) | 短文候选 |
@@ -77,4 +85,4 @@
 
 ## 状态
 
-本目录没有 Lean 证明。`checks/` 里一部分是有理数精确检查，一部分是需要 NumPy 的浮点诊断，后者的运行方式见[复核说明](../reproduce.md)。约定的试金石是单位容量三维网格子图。上游分支 `research/low-slack` 仍在更新。本目录目前对应它的提交 `7a23742`，外加 2026-12-13 从它的工作目录取的一份未提交文件快照（139 个新文件、6 个改动）。快照里的稿子是作者的在写版本，上游正式提交后以上游为准，同步方法见[仓库入口](../README.md)。
+本目录没有 Lean 证明。`checks/` 里一部分是有理数精确检查，一部分是需要 NumPy 的浮点诊断，后者的运行方式见[复核说明](../reproduce.md)。约定的试金石是单位容量三维网格子图。上游分支 `research/low-slack` 仍在更新。本目录目前对应它的提交 `7a23742`，外加从它的工作目录取的两份未提交文件快照（2026-12-13 和 2026-12-14，合计 236 个新文件）。快照里的稿子是作者的在写版本，上游正式提交后以上游为准，同步方法见[仓库入口](../README.md)。

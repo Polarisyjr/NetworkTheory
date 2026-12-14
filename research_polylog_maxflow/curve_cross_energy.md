@@ -1,12 +1,12 @@
 # 谱等价参考图上的在线需求压缩
 
-[两图转换](curve_cross_transfer.md) · [乘积图逆](curve_product_inverse.md) · [一般点需求](curve_demand_sample.md) · [程序](checks/curve_cross_transfer.py) · [记录](evidence/curve_cross_transfer.txt)
+[两图转换](../paper_terminal_operator/curve_cross_transfer.md) · [乘积图逆](curve_product_inverse.md) · [一般点需求](curve_demand_sample.md) · [程序](../paper_terminal_operator/checks/curve_cross_transfer.py) · [记录](../paper_terminal_operator/evidence/curve_cross_transfer.txt)
 
 **候选推论，依赖带符号表和参考图的高精度逆，待独立复核。** 目标图可以破坏乘积结构。对于固定目标图，在参考图上每次只改少量系数，查询按目标图上相消后的电流能量付费。无需展开参考图上的整条电流，也不调用一般图的递归森林。
 
 ## 1　条件与结果
 
-沿用[两图转换](curve_cross_transfer.md)的符号，增设
+沿用[两图转换](../paper_terminal_operator/curve_cross_transfer.md)的符号，增设
 $$
         \kappa^{-1}L_H\preceq L_G\preceq\kappa L_H,\qquad
         1\le\kappa\le P,\quad P=\operatorname{poly}(p).
@@ -41,7 +41,7 @@ $$
 $$
 关键是 **$D$ 及转置都有廉价电路**。由假设 $D^\top\simeq W(ZF_G)$。即使 $G$ 一条边的两端在 $H$ 上很远，$ZF_G$ 每列也只有 $2P$ 项。因 $W$ 最小奇异值至少 $\sqrt{3}/2$，$\|ZF_G\|\le 2(\sqrt\kappa+1)$。对每行至多 $s$ 项的矩阵 $M$，逐行 Cauchy 给出 $\|\,|M|\,\|^2\le s\max_j\sum_i M_{ij}^2\le s\|M\|^2$，每列稀疏时取转置。故这两个门以及它们的转置绝对值范数均至多 $P$。先把 $ZF_G$ 合并成显式列，避免分开取绝对值。用 $F_H$ 代替 $F_G$ 也得到 $J_H$ 的同类电路。
 
-令 $d=\lceil\sqrt{p\log_2(2+p)}\rceil$。用[两图转换第 1 节](curve_cross_transfer.md)的显式版本求对称 $K_0$，误差 $\delta=2^{-d}/(2\kappa)$，$\|\,|K_0|\,\|\le P$。置
+令 $d=\lceil\sqrt{p\log_2(2+p)}\rceil$。用[两图转换第 1 节](../paper_terminal_operator/curve_cross_transfer.md)的显式版本求对称 $K_0$，误差 $\delta=2^{-d}/(2\kappa)$，$\|\,|K_0|\,\|\le P$。置
 $$
              B=D K_0 D^\top,\qquad R=I-B .
 $$

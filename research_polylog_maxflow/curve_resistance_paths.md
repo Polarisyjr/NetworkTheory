@@ -1,6 +1,6 @@
 # 有效电阻距离的短路和整张捷径图的谱上界
 
-[正交基与运输费](curve_resistance_basis.md) · [抽查程序](checks/curve_resistance_paths.py) · [记录](evidence/curve_resistance_paths.txt)
+[正交基与运输费](../paper_resistance_basis/curve_resistance_basis.md) · [抽查程序](checks/curve_resistance_paths.py) · [记录](evidence/curve_resistance_paths.txt)
 
 **候选定理，依赖正交基分解，待独立复核与查重。** 在任意正电导无向图上同时压缩两种几何。给每条捷径长度 $\ell$，走它的单位流要付 $\ell^2$ 能量。要求每对点既有一条短路，又能把所有捷径以电导 $1/\ell^2$ 同时加入图而只付次多项式的谱代价。捷径允许连接原图不相邻的点。
 
@@ -30,7 +30,7 @@ $$
 
 ## 2　完整的分层图上有同时控制两个费用的流
 
-使用[正交基第 3 至 4 节](curve_resistance_basis.md)的嵌套边界 $A_i$、去点集 $U_i$ 和精确 Schur 补 $S_i$。将所有非平凡 $S_i$ 的边按层分别保留，合图记为 $K$，边电导为 $c_e$。记 $h$ 为层数。由能量最小延拓，
+使用[正交基第 3 至 4 节](../paper_resistance_basis/curve_resistance_basis.md)的嵌套边界 $A_i$、去点集 $U_i$ 和精确 Schur 补 $S_i$。将所有非平凡 $S_i$ 的边按层分别保留，合图记为 $K$，边电导为 $c_e$。记 $h$ 为层数。由能量最小延拓，
 $$
         L\preceq L_K\preceq hL,\qquad \sum_{e\in K}c_e d_e^2\le hn,
         \qquad d_e=d(u,v)\quad(e=uv).

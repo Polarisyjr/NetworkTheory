@@ -1,6 +1,6 @@
 # 按测试势选电阻捷径，逐层只加路长
 
-[固定图上的截断势差](curve_fixed_transport.md) · [原来的递归捷径](curve_resistance_paths.md) · [小图核查](checks/curve_price_paths.py) · [数值记录](evidence/curve_price_paths.txt)
+[固定图上的截断势差](../paper_resistance_transport/curve_fixed_transport.md) · [原来的递归捷径](curve_resistance_paths.md) · [小图核查](checks/curve_price_paths.py) · [数值记录](evidence/curve_price_paths.txt)
 
 **条件候选结果，待独立复核与查重。** 每层回到原端点判断哪些需求还没有解决。用测试势的变化幅度划分层次，代表点只负责连接相邻两层。因此每层路长都按原距离计。代价控制有两个版本，单张图对给定的一组测试势，或者随机图在期望下对所有势。尚缺单张图的统一谱上界。
 
@@ -39,9 +39,9 @@ $$
        |\psi_u-\psi_v|\le P_0 d(u,v),\qquad
        \|f-\psi\|_L^2\le P_0/t.                                    \tag{3}
 $$
-其中 $\|u\|_L^2=u^\top Lu$。直接由[固定图第 8 节](curve_fixed_transport.md)式 (9) 在门槛一处应用，右边只需用固定图上的 $z$ 的能量。
+其中 $\|u\|_L^2=u^\top Lu$。直接由[固定图第 8 节](../paper_resistance_transport/curve_fixed_transport.md)式 (9) 在门槛一处应用，右边只需用固定图上的 $z$ 的能量。
 
-**更短的依赖。** (3) 其实只需[电阻基](curve_resistance_basis.md)。取其分层全部精确 Schur 边的并图 $K$，$L_K\preceq P L$。对任意平衡需求 $b$，按[递归捷径第 2 节](curve_resistance_paths.md)式 (2) 在 $K$ 上走一份流，能量为 $E(b)=b^\top L^\dagger b$，运输费至多 $P T(b)$，$T$ 用 $d$ 计价。逐边用 $|\Delta f|\le d_e+\|\Delta z\|/\sqrt t$ 和 Cauchy，得
+**更短的依赖。** (3) 其实只需[电阻基](../paper_resistance_basis/curve_resistance_basis.md)。取其分层全部精确 Schur 边的并图 $K$，$L_K\preceq P L$。对任意平衡需求 $b$，按[递归捷径第 2 节](curve_resistance_paths.md)式 (2) 在 $K$ 上走一份流，能量为 $E(b)=b^\top L^\dagger b$，运输费至多 $P T(b)$，$T$ 用 $d$ 计价。逐边用 $|\Delta f|\le d_e+\|\Delta z\|/\sqrt t$ 和 Cauchy，得
 $$
            |b^\top f|\le P T(b)+\sqrt{P E(b)/t}.                   \tag{4}
 $$
