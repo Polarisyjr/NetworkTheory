@@ -6,7 +6,7 @@
 
 **定位。** 指数 $3/4$ 与已发表的最好随机结果（arXiv 2407.10830）同一量级，不如本仓库 [单链算法](../paper_maxflow_single_chain/README.md)的 $1/2$。卖点是数据结构简单得多，不是复杂度。这条线独立于逆因子那几个目录，也独立于单链算法。
 
-**这条线已经收尾。** 作者在 2026-12-14 02:28 到 05:58 之间写了 26 篇，中途换过几次路线，最后一篇写明"精确最大流仍未达到多对数额外时间，本轮在这里收尾"。下面按路线分组。**能写成论文的是第一组**，其余三组是它的加强、替代和后续。
+**这条线已经收尾。** 作者在 2026-12-14 02:28 到 05:58 之间写了 26 篇，中途换过几次路线，最后一篇写明"精确最大流仍未达到多对数额外时间，本轮在这里收尾"。其中 8 篇属于本目录（潜力评估第 16 条），5 篇拆到了 [paper_static_cycle_family](../paper_static_cycle_family/README.md)（第 17 条），13 篇移到了 [research_dynamic_shortcuts](../research_dynamic_shortcuts/README.md)。
 
 ## 一　核心路线：静态表加切段（随机，指数 $3/4$）
 
@@ -24,46 +24,29 @@
 
 - [curve_distance_flow.md](curve_distance_flow.md)　条件推论：唯一的外部动态结构是无向删边距离时，确定性精确最大流的时间为任意固定 $\epsilon$ 下的 $N^{1+\epsilon}$，或 $N^{1+o(1)}$。稿子写明没有改进已有指数。
 
-## 三　全动态版本（多数只计改写量，不计时间）
+## 三、四　全动态版本与替代归约（已移出）
 
-- [curve_timed_fill.md](curve_timed_fill.md)、[curve_timed_router.md](curve_timed_router.md)、[curve_bucket_cover.md](curve_bucket_cover.md)　任意增删边下的短环表：负载、分解费用和记录改写量都是多对数；算上找路的时间是 $(N+q)N^{o(1)}$。
-- [curve_time_steiner.md](curve_time_steiner.md)　一般带权图的全动态低拥塞捷径：伸长、负载和捷径编号的增撤量都是多对数。按编号计，未解决快速建造长路。
-- [curve_forest_rope.md](curve_forest_rope.md)　动态森林上把树路精确拆成 $O(\log^2N)$ 个稳定编号。
-- [curve_decremental_trees.md](curve_decremental_trees.md)、[curve_terminal_subgraph.md](curve_terminal_subgraph.md)、[curve_fragment_forest.md](curve_fragment_forest.md)、[curve_path_carve.md](curve_path_carve.md)　只删边图上的短距离森林、按终端数压缩短路的真实子图、从静态环表到全动态带权森林覆盖、长路相交时只保留少量原路片段。
-- [curve_tier_hops.md](curve_tier_hops.md)、[curve_batch_mask.md](curve_batch_mask.md)、[curve_credit_cover.md](curve_credit_cover.md)　多轮压缩：实际找路的步数只付一次；去掉颜色数；任意长路的总伸长降到 $(\log N)^{o(1)}$，时间和负载仍是 $N^{o(1)}$。
+全动态版本的 12 篇和替代归约 `curve_voltage` 已移到 [research_dynamic_shortcuts](../research_dynamic_shortcuts/README.md)。它们是另一条路：换掉本目录的数据结构，只借用这里的推流。本目录的 8 篇不引用它们。
 
-## 四　替代的归约
+## 候选指数
 
-- [curve_voltage.md](curve_voltage.md)　把梯度取整成循环群里的层号，比值环变成"从一个点的零层走到同一点的另一层"；只需两处无向森林覆盖，不用动态短环表，也不用对所有环流同时有效的分解。用已发表的动态森林结构（arXiv 2311.18295 定理 4.1）得到指数 $41/42$。若该接口能做到多对数的时间、伸长和负载，则得到 $N\cdot\mathrm{polylog}$；现在没有这样的结构。
+| 路线 | 指数 |
+|---|---|
+| 第一组（随机） | $3/4$ |
+| 加 `curve_distance_flow`（确定性） | 任意固定 $\epsilon$ 下的 $N^{1+\epsilon}$，或 $N^{1+o(1)}$ |
 
-## 各条路线的候选指数
-
-| 路线 | 指数 | 额外前提 |
-|---|---|---|
-| 第一组（随机） | $3/4$ | 无 |
-| 第二组加 `curve_distance_flow`（确定性） | $N^{1+\epsilon}$ 或 $N^{1+o(1)}$ | 无 |
-| `curve_voltage` 加已发表的森林结构（确定性） | $41/42$ | 无 |
-| `curve_tier_hops`（确定性） | $3/4$ | 假设距离结构的开销和伸长是多对数 |
-| `curve_batch_mask`（确定性） | $2/3$ | 同上，这样的距离结构现在没有 |
-
-没有一条超过已发表的结果，也都不如 [单链算法](../paper_maxflow_single_chain/README.md)的 $1/2$。
+与已发表的最好随机结果（arXiv 2407.10830）同一量级，不如 [单链算法](../paper_maxflow_single_chain/README.md)的 $1/2$。
 
 ## 状态（2026-12-14）
 
 - **重推过**：`curve_all_cycles.md` 第 2 节的见证引理，成立。
 - **读过全文，没有逐行重推**：`curve_all_cycles.md`、`curve_broken_cycles.md`、`curve_distance_flow.md`。切段的关键等式（`curve_broken_cycles.md` 第 4 节）跟着读了一遍，没有看出问题。
-- **读了一部分**：`curve_cycle_chain.md` 第 1–3 节；`curve_linear_fill.md` 大部分；`curve_cube_cycles.md`、`curve_cycle_flow.md`、`curve_nested_cubes.md`、`curve_nested_online.md`、`curve_voltage.md`、`curve_sample_retire.md`、`curve_credit_cover.md` 只读了定理陈述。
-- **只看了摘要**：其余十三篇，包括第三组的大部分。
-- **成文建议**：
-  - 论文写第一组：主定理是自适应全动态比值环的数据结构，最大流作应用，卖点是简单。
-  - 第二组可以作为一节，把静态表的参数换成多对数并给出确定性版本。
-  - 第三组如果成立，是另一类结果（低改写量的动态结构），不要塞进同一篇。它"只数改写、不算时间"这一点必须在标题和摘要里说清楚。
-  - 第四组是把困难重新表述：已发表的几乎线性算法本来就建在动态森林或动态比值环结构上。
+- **读了一部分**：`curve_cycle_chain.md` 第 1–3 节；`curve_cube_cycles.md`、`curve_cycle_flow.md`、`curve_sample_retire.md` 只读了定理陈述。
+- **只看了摘要**：`curve_cut_product.md`。
+- **成文建议**：主定理是自适应全动态比值环的数据结构，最大流作应用，卖点是简单。静态表的多对数加强（第 17 条）可以作为一节。
 - **最可能藏错的地方**：`curve_cycle_chain.md` 第 4 节静态稀疏子图的拥塞计数；`curve_cycle_flow.md` 第 4–5 节的懒惰记账与清账。
 - **打折扣的地方**：复杂性挪到了静态表里，没有消失；是摊还界；只做了最大流，没做最小费用流。
-- **查重**：没有做系统查重。已知两点：
-  - 第二组的"线性环流投影"与多对数竞争比的一范数遗忘路由是同一件事，后者已有确定性近线性构造（Rozhoň、Grunau、Haeupler、Zuzic、Li，arXiv 2204.05874，基于低直径分解和稀疏邻域覆盖）。可能新的是"每条边只出现多对数次的显式环表"和整数系数。稿子没有引用这篇。这一条我只看了那篇论文摘要一级的信息。
-  - 要对照 arXiv 2609.23852 和 arXiv 2311.18295，看它们是否已经用了类似的"静态表加切段"。
+- **查重**：没有做系统查重。要对照 arXiv 2609.23852 和 arXiv 2311.18295，看它们是否已经用了类似的"静态表加切段"。"对所有环流同时成立"本身可由一范数遗忘路由得到（见第 17 条的说明）；这里真正需要的是每条边出现次数少。
 - **下一步**：逐行核对第一组的三篇（`curve_cycle_chain.md`、`curve_all_cycles.md`、`curve_broken_cycles.md`），它们决定数据结构是否成立；然后是 `curve_cycle_flow.md`。
 
 ## 复核

@@ -1,6 +1,6 @@
 # 全动态短环表的多对数改写量
 
-[静态分层填充](../paper_static_cycle_family/curve_nested_cubes.md) · [两类路径](../paper_static_cycle_family/curve_nested_online.md) · [连接路的在线维护](curve_timed_router.md) · [原切段反例](curve_cut_product.md)
+[静态分层填充](../paper_static_cycle_family/curve_nested_cubes.md) · [两类路径](../paper_static_cycle_family/curve_nested_online.md) · [连接路的在线维护](curve_timed_router.md) · [原切段反例](../paper_maxflow_cycle_table/curve_cut_product.md)
 
 **候选定理，待独立复核。** 本文控制表的改写量，寻找改动的计算时间另计。每个时刻都对当时的原环直接作分解，上一时刻的系数和上层的绕路都不用作下一次的输入。
 

@@ -18,7 +18,7 @@
 | 目录 | 内容 | 核对到哪一步 | 评估编号 |
 |---|---|---|:---:|
 | [paper_maxflow_single_chain](paper_maxflow_single_chain/README.md) | 单链对偶割最大流，M97–M282，$m\exp(O(\sqrt{\log m\log\log m}))$ | 逐行核对一轮，没有发现错误；未经专家审阅 | 1 |
-| [paper_maxflow_cycle_table](paper_maxflow_cycle_table/README.md) | 静态环表、切段递归、自适应比值环维护，由此得到指数 $3/4$ 的最大流；另有确定性版本、全动态版本和替代归约，共 26 篇 | 三篇读过全文，一条引理重推过；作者已收尾 | 16 |
+| [paper_maxflow_cycle_table](paper_maxflow_cycle_table/README.md) | 静态环表加切段递归：自适应全动态比值环，由此得到指数 $3/4$ 的最大流；数据结构比已发表的简单 | 两篇读过全文，一条引理重推过 | 16 |
 | [paper_static_cycle_family](paper_static_cycle_family/README.md) | 静态多对数环族与线性环流投影：每条边出现多对数次、所有环流多对数倍分解的确定性环表 | 一篇读过大部分，其余只读定理或摘要；待文献对照 | 17 |
 | [paper_inverse_frame](paper_inverse_frame/README.md) | 拉普拉斯逆的逐行稀疏因子；由它得到的电阻捷径图 | 因子读过主线，捷径图只读了定理 | 5 |
 | [paper_resistance_basis](paper_resistance_basis/README.md) | 反向访问分解：能量与电阻运输费的公共正交坐标、稀疏消元列 | 主稿读过全文，其余只看摘要 | 13 |
@@ -34,6 +34,7 @@
 | [note_random_flow_path](note_random_flow_path/README.md) | 随机分段二次流路径：折点计数、影响界、条件下界 | 主定理和归约逐行核对 | 9 |
 | [note_far_field_lower_bound](note_far_field_lower_bound/README.md) | 分层低秩表示在电阻网络上的下界 | 两篇读过主线，三篇没读 | 10 |
 | [research_polylog_maxflow](research_polylog_maxflow/README.md) | 面向 $O(m\,\mathrm{polylog}\,n)$ 精确最大流的研究笔记（"圣杯"目录）：条件结果、受限模型里的上下界 | 目标开放 | — |
+| [research_dynamic_shortcuts](research_dynamic_shortcuts/README.md) | 全动态的捷径、森林覆盖与环表（13 篇）：第 16 条之外的另一条路，结论大多只计改写量 | 只看过摘要；未排名 | — |
 | [archive_route1](archive_route1/README.md) | route1 其余材料：M01–M48、M56–M96、子定理表、反例表、弃用材料 | 历史存档 | — |
 | [misc](misc/README.md) | 早期报告、classical_revival、clean_sota、m34 实验、另一份论文清单 | **未核对，不保证正确**，已知问题列在该目录的说明里 | — |
 | [tools](tools/run) | Lean 重放、链接与索引校验、测试回放、文件移动与同步 | 随布局更新 | — |
